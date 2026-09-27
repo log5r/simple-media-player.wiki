@@ -1,0 +1,31 @@
+# 追加音声形式のデコーダーとキャッシュ
+
+Issue #4（WMA、WavPack、APE、Musepack）で確認した設計と検証方法。実装と対応範囲はリポジトリの `docs/extended-audio-formats.ja.md` を参照。
+
+## デコーダーの選択
+
+- WavPack、Monkey's Audio、Musepackは [SFBAudioEngine](https://github.com/sbooth/SFBAudioEngine) 0.14.0 の `AudioDecoder` で、出力PCMを `AVAudioFile` に書く。
+- WMAは [FFmpegBuild](https://github.com/superuser404notfound/FFmpegBuild) 3.6.0 の ASF demuxer・WMA decoder・swresampleを使う。Objective-Cブリッジ内で `AVAudioFile` に浮動小数点PCMを書き込む。WMA Standard（WMAv2）を実音源で検証。DRMには対応しない。
+- ライブラリへは元ファイルをコピーして保持する。再生、音量正規化、解析、変換書き出しはCAFキャッシュを読み、元ファイル書き出しは元の符号化ファイルをコピーする。埋め込みタグ編集はこの4形式では行わない。
+- ビルド成果物で動的フレームワークの合計はmacOS Debugで約29 MB。FFmpegBuildのLGPLライブラリは動的リンクで同梱し、ライセンス文書もバンドルへ入れる。配布前には依存先すべてのライセンスを再確認する。
+
+## キャッシュの不変条件
+
+- キーは正規化したパス、ファイルサイズ、更新日時のSHA-256。ソース更新時は新しいキーになり、古いデコード結果を誤使用しない。
+- 途中出力はランダム名の一時CAFに書き、検証後に完成名へ移動する。エラー・キャンセル時は一時ファイルを削除する。
+- 1件4 GiBまで。全体8 GiBを超えたら更新日時が古いファイルから削除する。ライブラリ項目削除時は現行キーのキャッシュを削除する。
+- デコードはUIの主スレッド外で行う。曲切り替え時は前の準備タスクをキャンセルし、世代番号で遅れて終了した結果を破棄する。
+
+## 検証
+
+`SimpleMediaPlayerTests/ExtendedAudioSourceTests.swift` で各形式の検出とデコード、WMA/WavPackの取り込み・元ファイル書き出し、キャッシュ再使用・更新無効化、破損ファイル、キャンセルを検証する。WMA/WavPackは1秒の合成音、APEはOxideAVの合成テスト音源、Musepackは既存WAVテスト音源から生成する。
+
+```sh
+xcodebuild -project SimpleMediaPlayer.xcodeproj -scheme SimpleMediaPlayer \
+  -destination 'platform=macOS' \
+  -only-testing:SimpleMediaPlayerTests/ExtendedAudioSourceTests test
+xcodebuild -project SimpleMediaPlayer.xcodeproj -scheme SimpleMediaPlayer \
+  -destination 'generic/platform=iOS Simulator' build
+```
+
+iOS実機での再生と、WMA Pro／Lossless、WavPackハイブリッドの`.wvc`サイドカーは未検証。テストのAPEエンコードはCXXMonkeysAudioのエンコーダーでクラッシュしたため、既存のAPE音源をデコードする方法に変更した。APE再生経路とAPEエンコード経路は別である。
