@@ -29,3 +29,7 @@ xcodebuild -project SimpleMediaPlayer.xcodeproj -scheme SimpleMediaPlayer \
 ```
 
 iOS実機での再生と、WMA Pro／Lossless、WavPackハイブリッドの`.wvc`サイドカーは未検証。テストのAPEエンコードはCXXMonkeysAudioのエンコーダーでクラッシュしたため、既存のAPE音源をデコードする方法に変更した。APE再生経路とAPEエンコード経路は別である。
+
+## CIの単体テスト
+
+PR #6の初回CIではmacOS・iOSビルドが成功したが、全単体テストの並列実行で、既存の歌詞読み込みと音量正規化の非同期テストが複数タイムアウトした。追加形式のテストは成功した。ローカルで`-parallel-testing-enabled NO`を指定した全単体テストは成功したため、CIも逐次実行に変更した。非同期処理の待機条件を検証するときは、ランナーの負荷と並列実行の影響を切り分ける。
