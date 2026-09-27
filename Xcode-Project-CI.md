@@ -46,3 +46,11 @@ Xcode 27.0（27A266a）、macOS 27.0 で、ワークフローと同じ `xcodebui
 根本原因の有力候補は、音量測定のテスト用処理による Swift Concurrency のスレッド占有である。`Task.detached` から呼ばれる `ControlledLoudnessMeasurement.measure()` は `NSCondition.wait` で待機し、その解除にはテスト側の非同期処理が進む必要がある。スイート単独でも内部のテストは並列実行されるため、今回の単独実行は直列実行の検証にはならない。Swift の[実装者による説明](https://forums.swift.org/t/concurrency-blocking-a-detached-task/52870)でも、detached task は共有の協調スレッドプールを使い、別の処理による解除を待つブロッキングに注意が必要とされている。
 
 ただし、今回の結果だけではスレッド枯渇まで確定しない。次の検証は音量正規化スイートの直列化、またはテスト用の同期ブロッキングを非同期の待機に変更したうえで、単独実行と全体実行を比較する。歌詞テストの失敗が音量テストによる二次的な影響かどうかも、その全体実行で確認する。
+
+### 音量正規化テストの直列化
+
+`AudioLoudnessNormalizationTests` に `@Suite(.serialized)` を追加した。同期的に待機する測定スタブを複数のテストから同時に動かさないための変更である。この指定は引数別ケースにも適用される。他スイートとの並列実行、アプリの音量測定処理、待機期限は変更していない。指定の適用範囲は [Swift Testing の公式資料](https://developer.apple.com/documentation/testing/parallelization)で確認した。
+
+ローカルの Xcode 27.0（27A266a）では、音量正規化スイート単独の 21 ケースと、macOS 単体テスト全体の 402 ケースがすべて成功した。iOS Simulator 向けの `build-for-testing` も成功し、SwiftLint は既存の警告 34 件、重大な違反 0 件、`git diff --check` は問題なしだった。ベースラインは変更していない。
+
+この結果はローカルでの検証であり、CI 環境でのタイムアウト解消は変更反映後に確認する。CI の `.xcresult` 保存と失敗時のスイート単独実行は引き続き利用できる。直列化後も CI で失敗する場合は、保存された結果を確認し、同期ブロッキングを避ける待機方式への変更を検討する。
