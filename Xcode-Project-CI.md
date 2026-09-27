@@ -36,3 +36,13 @@ Xcode 27.0（27A266a）、macOS 27.0 で、ワークフローと同じ `xcodebui
 次回の失敗時は artifact をダウンロードし、Xcode で各 `.xcresult` を開いて、失敗行、assertion、所要時間を比較する。単独実行だけが成功する場合は、スイート間の競合や実行負荷を調べる。単独実行でも失敗する場合は、スイート内の並列実行や実装上の不具合も候補になる。いずれも単独実行の成否だけで原因を断定しない。
 
 今回の設定変更では YAML の構文、全シェルブロックの `bash -n`、失敗時の実行条件、`git diff --check` を確認した。SwiftLint は終了コード 0（既存の警告 34 件、重大な違反 0 件）。Swift コードとビルド設定は変更しておらず、アプリのビルドとテストの再実行は省略した。
+
+### 結果バンドルによるタイムアウトの確認
+
+[後続の CI 実行](https://github.com/log5r/simple-media-player/actions/runs/36290748492/job/108540224006)（コミット `2e2b2c37a58e7c14ef17e666c7197e6538d3e93c`）では、artifact 内の 3 個の `.xcresult` を取得し、Xcode 27 の `xcresulttool get test-results summary --path <bundle>` で失敗内容を確認した。引数別の実行ケース数で比較すると、全体実行は 402 件中 26 件失敗、歌詞スイートの単独実行は 11 件すべて成功、音量正規化スイートの単独実行は 21 件中 7 件失敗だった。
+
+全体実行の失敗は、歌詞 5 件と音量正規化 21 件である。歌詞は `waitForReads` の 3 秒待機後に `Expectation failed: await probe.readCount >= count`、音量正規化は `waitFor` の 5 秒待機で `Timed out waiting for the controlled loudness measurement.` と `.timeout` が記録されている。音量正規化の単独実行での 7 件も同じ待機タイムアウトだった。これにより直接の失敗理由は確認できた。
+
+根本原因の有力候補は、音量測定のテスト用処理による Swift Concurrency のスレッド占有である。`Task.detached` から呼ばれる `ControlledLoudnessMeasurement.measure()` は `NSCondition.wait` で待機し、その解除にはテスト側の非同期処理が進む必要がある。スイート単独でも内部のテストは並列実行されるため、今回の単独実行は直列実行の検証にはならない。Swift の[実装者による説明](https://forums.swift.org/t/concurrency-blocking-a-detached-task/52870)でも、detached task は共有の協調スレッドプールを使い、別の処理による解除を待つブロッキングに注意が必要とされている。
+
+ただし、今回の結果だけではスレッド枯渇まで確定しない。次の検証は音量正規化スイートの直列化、またはテスト用の同期ブロッキングを非同期の待機に変更したうえで、単独実行と全体実行を比較する。歌詞テストの失敗が音量テストによる二次的な影響かどうかも、その全体実行で確認する。
