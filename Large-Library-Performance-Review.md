@@ -2,6 +2,8 @@
 
 2026-10-02、main の `56e39dc320ba72b0c53208d9618464055df42e9c` を対象に確認した。アプリのソースは変更していない。実装のレビューと、実ソースを抽出した小規模な測定に基づく記録であり、3000曲を入れたアプリ全体の操作試験ではない。
 
+修正用のIssue: [#9 一覧再計算](https://github.com/log5r/simple-media-player/issues/9)、[#10 画像メモリ](https://github.com/log5r/simple-media-player/issues/10)、[#11 アルバム集計](https://github.com/log5r/simple-media-player/issues/11)、[#12 一括編集の同期I/O](https://github.com/log5r/simple-media-player/issues/12)、[#13 拡張形式のキャッシュ生成](https://github.com/log5r/simple-media-player/issues/13)。#9・#10をP1、残りをP2として記録した。
+
 ## 確認した問題
 
 ### 一覧更新時に検索と並べ替えを繰り返す
