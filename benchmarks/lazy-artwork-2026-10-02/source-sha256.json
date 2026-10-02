@@ -1,0 +1,9 @@
+{
+  "Benchmark.swift": "8aaea4910c6865070a910d76c80cfe20e203c6e19b03f5db5d8632cc64b258da",
+  "before/Localization.swift": "c0e81c171969253016029acd5b831038652bc4448e76318d010278fc2d73c2d0",
+  "before/MediaItem.swift": "d0edbfca969541c9680a40e845a8789ffe508e3d6079d23bb45ee4e6265acc17",
+  "after/Localization.swift": "c0e81c171969253016029acd5b831038652bc4448e76318d010278fc2d73c2d0",
+  "after/LibraryArtworkStorage.swift": "91aa4f1dc603ddee11abb8815b60ac105b460b3ea6c1d610c979b33aa400bbbe",
+  "after/LibraryArtworkLoader.swift": "181778328de9a39a24db1c493619155cf7efd44c51472b6383310eb403cafd87",
+  "after/MediaItem.swift": "f521109cf8a0916b1202b10587bfbe353b480d2a9b3c6748cacb6357907647ce"
+}

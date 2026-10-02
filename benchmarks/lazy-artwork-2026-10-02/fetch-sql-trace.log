@@ -1,0 +1,15 @@
+CoreData: annotation: Connecting to sqlite database file at "/tmp/smp-real-artwork-benchmark/stores/after-random/store.sqlite"
+CoreData: sql: SELECT TBL_NAME FROM SQLITE_MASTER WHERE TBL_NAME = 'Z_METADATA'
+CoreData: sql: pragma recursive_triggers=1
+CoreData: sql: pragma journal_mode=wal
+CoreData: sql: SELECT Z_VERSION, Z_UUID, Z_PLIST FROM Z_METADATA
+CoreData: sql: SELECT TBL_NAME FROM SQLITE_MASTER WHERE TBL_NAME = 'Z_METADATA'
+CoreData: sql: SELECT TBL_NAME FROM SQLITE_MASTER WHERE TBL_NAME = 'Z_MODELCACHE'
+CoreData: sql: SELECT TBL_NAME FROM SQLITE_MASTER WHERE TBL_NAME = 'ACHANGE'
+CoreData: sql: SELECT TBL_NAME FROM SQLITE_MASTER WHERE TBL_NAME = 'ATRANSACTION'
+CoreData: debug: Remote Change Notification - registered core observer for E660ED75-1EB2-4AB8-A282-EA5EA04221E0
+CoreData: sql: SELECT 0, t0.Z_PK, t0.Z_OPT, t0.ZADDEDAT, t0.ZALBUM, t0.ZALBUMARTIST, t0.ZARTIST, t0.ZARTWORKID, t0.ZBOOKMARKDATA, t0.ZCOMMENT, t0.ZCOMPOSER, t0.ZDISCNUMBER, t0.ZDURATION, t0.ZFILENAME, t0.ZGENRE, t0.ZID, t0.ZIMPORTFINGERPRINT, t0.ZISCOMPILATION, t0.ZISVIDEO, t0.ZLEGACYARTWORKDATA, t0.ZLYRICSRAW, t0.ZTITLE, t0.ZTRACKNUMBER, t0.ZYEAR, t0.ZARTWORK FROM ZMEDIAITEM t0 ORDER BY t0.ZTITLE COLLATE NSCollateFinderlike
+CoreData: annotation: sql connection fetch time: 0.0190s
+CoreData: annotation: total fetch execution time: 0.0237s for 3000 rows.
+CoreData: annotation: Disconnecting from sqlite database.
+{"artwork_key_count":3000,"artwork_presence_count":3000,"checkpoints":{"after_fetch":{"peak_resident_bytes":24166400,"resident_bytes":24166400},"after_open":{"peak_resident_bytes":11681792,"resident_bytes":11681792},"after_titles_and_artwork_presence":{"peak_resident_bytes":24231936,"resident_bytes":24231936},"before_open":{"peak_resident_bytes":7143424,"resident_bytes":7143424}},"count":3000,"elapsed":"0.073923792 seconds","format":"random","mode":"after","operation":"fetch","title_checksum":28890}

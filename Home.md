@@ -4,3 +4,4 @@
 - [CI の単体テスト失敗（exit code 65）](https://github.com/log5r/simple-media-player/wiki/Xcode-Project-CI)
 - [追加音声形式のデコーダーとキャッシュ](https://github.com/log5r/simple-media-player/wiki/Extended-Audio-Decoder-and-Cache)
 - [3000曲規模のライブラリ性能レビュー](https://github.com/log5r/simple-media-player/wiki/Large-Library-Performance-Review)
+- [ライブラリのアートワーク分離とメモリ使用量](https://github.com/log5r/simple-media-player/wiki/Lazy-Library-Artwork)
