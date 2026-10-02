@@ -40,11 +40,13 @@ The UI fixture is guarded by `DEBUG && os(iOS)` and the explicit `--ui-testing-p
 
 Verified on October 3, 2026:
 
-- iPhone 17e (iOS 27): all four appearance/LED-style deck tests passed. Playlist create/add/rename/remove and settings/multiple editing passed in targeted runs.
+- iPhone 17e (iOS 27): all four appearance/LED-style deck tests passed. The final English/dark regression rerun also passed with the full-row touch fix and Up Next selection check. Playlist create/add/rename/remove and settings/multiple editing passed in targeted runs.
 - iPad Pro 11-inch M5 (iOS 27): main screen and settings smoke test passed.
 - macOS 27: application build, localization unit tests, marquee hit-testing regression test, and two main-screen/settings/sidebar UI tests passed.
 - Normal repository lint passed with existing unrelated warnings. Strict lint on all 31 changed Swift files passed with no new violations; `git diff --check` passed.
 
 iPhone 17 Pro Max (iOS 27): English/dark and Japanese/light/backlit deck tests passed, including center-of-row taps and Up Next track changes. Export naming, native share-sheet presentation and dismissal, and availability of a subsequent export also passed.
+
+The final phone test commands exited successfully. Xcode result collection stalled in child `simctl diagnose` processes after the test suites had passed; terminating only those diagnostic collectors allowed both result bundles to finalize with exit code 0. Test runners and apps were not interrupted. The optional diagnostic archives are incomplete.
 
 Manual checks still needed: physical-device VoiceOver speech and AirPlay routing, video full-screen playback on hardware, very large Dynamic Type sizes, and interactive playlist drag reordering. The automated fixtures contain audio only.
