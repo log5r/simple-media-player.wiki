@@ -1,6 +1,6 @@
 # iPhone の LED Dock レイアウト
 
-設計の参照元は、作業ツリー内の `docs/iphone-layout.md`。実装・検証日は 2026 年 10 月 3 日、使用環境は Xcode 27・Swift 6。検証時点では、仕様書と実装はメインリポジトリに未コミットだった。
+設計の参照元は、[PR #16](https://github.com/log5r/simple-media-player/pull/16) の `docs/iphone-layout.md`。実装・検証日は 2026 年 10 月 3 日、使用環境は Xcode 27・Swift 6。初回検証後に、仕様書と実装をコミット `9071417` に保存した。
 
 ## 画面の切り替えと既存機能の再利用
 
@@ -51,3 +51,35 @@ UI テスト用データは、`DEBUG && os(iOS)` と明示的な起動引数 `--
 最終版の iPhone テストコマンドは正常終了した。テストスイートの通過後、Xcode の結果収集が子プロセスの `simctl diagnose` で滞留した。この診断収集プロセスだけを終了すると、両方の結果バンドルの保存が完了し、終了コードは 0 になった。テストランナーとアプリは中断していない。任意の診断アーカイブは未完成。
 
 手動確認が残っている項目は、実機での VoiceOver の読み上げと AirPlay の出力先選択、実機での動画の全画面再生、非常に大きな Dynamic Type の文字サイズ、プレイリストのドラッグによる並べ替え。自動テスト用データは音声のみを含む。
+
+## PR #16 のレビューで確認した歌詞編集とミュートの不具合
+
+修正コミットは [7748247](https://github.com/log5r/simple-media-player/commit/7748247)。
+
+歌詞エディターは、iPhone でも最小幅 420 pt を要求していた。デッキのツールバーと歌詞パネルの編集ボタンの両方から同じシートを開くため、エディター自身で `usesPhoneLayout` を読み、iPhone では最小寸法と推奨寸法の指定を外す。macOS と iPad では従来の寸法を使用する。[歌詞エディターの指摘](https://github.com/log5r/simple-media-player/pull/16#discussion_r4167479989)を確認し、ほかの編集シートでも同じ寸法制約が残っていないか調べた。
+
+ミュートボタンは、状態に応じてアイコンを更新する一方、アクセシビリティラベルを常に `Mute` にしていた。`IPhoneTransportButton` のタイトルを `isMuted` に応じて `Unmute`／`Mute` に切り替え、既存の日本語訳「ミュート解除」／「ミュート」を使用する。[ミュートの指摘](https://github.com/log5r/simple-media-player/pull/16#discussion_r4167479993)と同じ原因は、Play／Pause ボタンや macOS のメニューにはなかった。
+
+幅 420 pt 未満の iPhone 17e（iOS 27）の回帰テストでは、歌詞編集欄、保存・キャンセル、保存先ピッカーが画面内に収まることと、保存・キャンセルでシートを閉じられることを日英で確認する。ミュートの回帰テストでは、ボタンを2回タップし、読み上げに使うラベルが `Mute → Unmute → Mute`、日本語では「ミュート → ミュート解除 → ミュート」と変わることを確認する。実機の VoiceOver による音声出力は、この UI テストの確認範囲に含めない。
+
+2026 年 10 月 3 日の iPhone 17e（iOS 27）での検証では、該当する修正を外した状態で、ミュート後のラベルが `Mute` のままという比較エラーと、`App Only` が画面外にあるという検査エラーをそれぞれ再現した。修正後は、日英のデッキテスト2件と日英の歌詞エディターテスト2件がすべて通過した。iOS アプリとテストターゲットのビルドも、この実行で完了した。
+
+歌詞編集の回帰テストは `IPhoneLibraryWorkflowUITests/testEnglishLyricsEditorFitsPhoneScreen` と `testJapaneseLyricsEditorFitsPhoneScreen`。ミュートの確認は既存の `IPhoneLayoutUITests` に追加した。今回実行した対象を再検証するコマンドは次のとおり（端末 ID は実行環境に合わせる）。
+
+```sh
+xcodebuild -project SimpleMediaPlayer.xcodeproj -scheme SimpleMediaPlayer \
+  -destination 'platform=iOS Simulator,id=88FD8DBD-CE09-4851-9262-B1173156FE17' \
+  -derivedDataPath .build/DerivedData -clonedSourcePackagesDirPath .build/SourcePackages \
+  -skipPackagePluginValidation -parallel-testing-enabled NO -collect-test-diagnostics never \
+  -only-testing:SimpleMediaPlayerUITests/IPhoneLayoutUITests/testEnglishDarkDeck \
+  -only-testing:SimpleMediaPlayerUITests/IPhoneLayoutUITests/testJapaneseLightBacklitDeck \
+  -only-testing:SimpleMediaPlayerUITests/IPhoneLibraryWorkflowUITests/testEnglishLyricsEditorFitsPhoneScreen \
+  -only-testing:SimpleMediaPlayerUITests/IPhoneLibraryWorkflowUITests/testJapaneseLyricsEditorFitsPhoneScreen \
+  CODE_SIGNING_ALLOWED=NO test
+```
+
+最初のミュート再現テストでは、テストが失敗した後の `simctl diagnose` が滞留した。テスト終了をログで確認してから、この診断収集プロセスだけを終了すると、失敗結果の保存が完了し、コマンドは終了コード 65 を返した。以後の対象テストでは、Xcode 27 のヘルプに記載された `-collect-test-diagnostics never` で任意の詳細診断収集を無効にし、テスト結果は通常どおり保存した。
+
+macOS のビルド、`LocalizationTests` の6件、`PlayerViewModelTests` の20件も通過した。日英のリソース検査には `Mute`／`Unmute` を追加し、再生モデルでは既存の `volumeClampsAndMuteRestoresLastAudibleVolume` の通過を確認した。変更した Swift ファイル5件の厳格モードの lint は違反なし、全体の通常モードの lint は既存の警告46件・重大な違反0件で通過した。ベースラインは変更していない。`git diff --check` も通過した。
+
+今回の検証では、iPad の UI テストと実機での VoiceOver の音声確認は実行していない。iPad の寸法指定が変更前と同じであることは差分で確認し、iOS ターゲットのビルドでコンパイルを検証した。
