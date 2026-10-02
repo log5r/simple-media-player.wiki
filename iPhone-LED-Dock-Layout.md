@@ -1,52 +1,53 @@
-# iPhone LED dock layout
+# iPhone の LED Dock レイアウト
 
-Design source: the supplied working-tree document `docs/iphone-layout.md` (not yet published in the main repository). Implementation and verification: October 3, 2026, using Xcode 27 and Swift 6. The implementation is currently in the working tree, awaiting a main-repository commit.
+設計の参照元は、作業ツリー内の `docs/iphone-layout.md`。実装・検証日は 2026 年 10 月 3 日、使用環境は Xcode 27・Swift 6。検証時点では、仕様書と実装はメインリポジトリに未コミットだった。
 
-## Routing and shared behavior
+## 画面の切り替えと既存機能の再利用
 
-`MainView` uses the phone shell for the iOS phone idiom. iPad and macOS continue to use the existing split navigation and bottom panel. Library, Playlists, Videos, and Search each have a navigation stack. Album, artist, and genre browsing drill down to track lists.
+`MainView` は、iOS のデバイス種別が iPhone の場合に専用画面を表示する。iPad と macOS では、既存の分割ナビゲーションと下部パネルを使用する。iPhone の「ライブラリ」「プレイリスト」「ビデオ」「検索」は、それぞれにナビゲーションスタックを持つ。アルバム・アーティスト・ジャンルを選ぶと、その曲一覧へ移動する。
 
-The iOS app build settings generate `UILaunchScreen`. Generated Info.plist inspection and simulator screenshots confirmed native full-screen sizing without compatibility-mode bars.
+iOS アプリのビルド設定で `UILaunchScreen` を生成する。生成された Info.plist とシミュレーターのスクリーンショットで、互換モードの上下の黒帯がなく、画面全体を使用することを確認した。
 
-The phone shell uses `tabViewBottomAccessory` for a dock while `player.currentItem` exists. The dock opens a full-screen deck. The four deck pages are Display, Lyrics, Info, and Up Next. Up Next displays the existing playback queue and permits choosing a track; it does not create a second queue or support queue reordering. Landscape keeps this scrollable phone layout; a separate landscape design remains open.
+`player.currentItem` が存在する間は、`tabViewBottomAccessory` に LED Dock を表示する。Dock をタップすると、全画面の再生デッキを開く。デッキのページは「表示」「歌詞」「情報」「次に再生」の 4 つ。「次に再生」では、既存の再生キューを表示し、再生する曲を選べる。別のキューは作成せず、キューの並べ替えには対応しない。横向きでも、このスクロール可能な iPhone 用レイアウトを使用する。横向き専用のデザインは未決定。
 
-Playback, library mutations, playlist persistence, metadata editing, lyrics editing, transformed export, AAC creation, and search filters reuse existing model and service paths. Library navigation does not replace the playback queue. Deleting a library track removes it from the playback queue and clears the current item when necessary.
+再生、ライブラリの変更、プレイリストの保存、メタデータ・歌詞の編集、調整後の書き出し、AAC 版の作成、検索フィルターには、既存のモデルとサービスを使用する。ライブラリの画面を移動しても、再生キューは置き換えない。ライブラリから曲を削除すると、その曲を再生キューから除き、再生対象の曲だった場合は現在の項目もクリアする。
 
-LED colors and glass settings remain independent of the system appearance. The faceplate and controls use `BottomPanelPalette`. `VolumeSlotView` supports both orientations; desktop callers keep the vertical default. Phone lamps open a form containing key, speed, EQ, preamp, reverb, and presets. Video uses the existing player layer and full-screen video presentation with key and speed disabled. Output selection uses `AVRoutePickerView`.
+LED の色とガラス表示の設定は、システムの外観設定から独立している。パネルと操作ボタンの配色には `BottomPanelPalette` を使用する。`VolumeSlotView` は縦横の両方向に対応し、デスクトップ側では従来どおり縦方向を既定とする。iPhone ではインジケーターランプから調整フォームを開き、キー、速度、EQ、プリアンプ、リバーブ、プリセットを操作する。動画には既存のプレイヤーレイヤーと全画面表示を使用し、キーと速度の変更を無効にする。出力先の選択には `AVRoutePickerView` を使用する。
 
-## Presentation and lifecycle lessons
+## 画面表示と非同期処理で得た知見
 
-The `usesPhoneLayout` environment value must be applied **outside all sheet modifiers** at the root. Applying it only to the underlying phone content does not configure sheets presented by a parent modifier. A regression test reproduced the naming dialog's Export button outside the phone screen; moving the environment modifier after all sheets fixes the dialog.
+`usesPhoneLayout` の環境値は、ルートビューの**すべてのシート修飾子の外側**で設定する。下層の iPhone 用コンテンツだけに設定しても、親の修飾子から表示するシートには反映されない。回帰テストでは、書き出し名の入力画面の「書き出し」ボタンが画面外になる問題を再現した。環境値の設定をすべてのシート修飾子の後に移すことで修正した。
 
-Use `contentShape(Rectangle())` inside plain row-button labels containing a spacer. On Pro Max, a centered tap landed in blank space and did not start playback; the same test passed on the narrower 17e because its center coincided with the label. The library and Up Next now make the full row tappable.
+スペーサーを含む行を `.plain` スタイルのボタンにする場合は、ラベル内に `contentShape(Rectangle())` を設定する。Pro Max では、行の中央が余白になり、そこをタップしても再生が始まらなかった。幅の狭い 17e では中央に文字があったため、同じテストが通過していた。ライブラリと「次に再生」は、行全体をタップ対象に変更した。
 
-Place accessibility identifiers on individual page buttons. An identifier on their outer stack can replace the identifiers exposed for every descendant button. UI tests reproduced this after replacing the segmented picker with 44-point page buttons.
+アクセシビリティ識別子は、ページ切り替えボタンごとに設定する。外側のスタックに設定すると、配下の各ボタンで公開される識別子が置き換わる場合がある。セグメント型のピッカーを 44 pt のページボタンに変更した際、UI テストでこの現象を再現した。
 
-Export preparation snapshots the requested items and prevents duplicate export preparation. On iOS, a single enum-backed sheet route presents either the missing-title dialog or the native share sheet. The captured plan and edited names start file copying only after the naming sheet dismisses; independent sheet modifiers failed to present the share sheet reliably. Exports use a unique temporary directory. File enumeration and temporary-directory cleanup run outside MainActor. The share controller's completion and dismantling both clean up its own directory. Partial export errors are shown after the share sheet closes, avoiding simultaneous alert and sheet presentation.
+書き出しの準備では、要求された項目のスナップショットを取得し、準備処理の重複実行を防ぐ。iOS では、列挙型の状態に基づく単一のシートで、タイトルがないファイルの名前入力画面か、標準の共有シートを表示する。取得済みの書き出し計画と編集後の名前を保持し、名前入力のシートを閉じてからファイルのコピーを開始する。独立したシート修飾子を使っていたときは、共有シートが安定して表示されなかった。
 
-The multiple-edit action uses a bottom safe-area inset. A navigation toolbar with `.bottomBar` was hidden behind the containing tab bar; the inset keeps the action above the dock and tab bar. Native share actions such as Copy are accessibility cells, not buttons, and available actions differ by device. Tests should verify the native sheet, dismissal, and subsequent export availability rather than a specific activity.
+書き出しごとに固有の一時ディレクトリを使用する。ファイルの列挙と一時ディレクトリの削除は MainActor の外で実行する。共有コントローラーの完了時と破棄時のどちらでも、その書き出しに属するディレクトリを削除する。一部のファイルで書き出しに失敗した場合は、共有シートを閉じてからエラーを表示し、アラートとシートの同時表示を避ける。
 
-The adjustment sheet hands a save request to the deck only after dismissal. AAC results invoked from the deck are presented inside the deck. Information loading retains the existing item/request validation. Timed lyrics are parsed when the raw lyrics change and use stable line indices for highlighting and scrolling; clock ticks do not reparse the entire document.
+複数編集の操作ボタンは、下部のセーフエリアへの追加表示で配置する。ナビゲーションツールバーの `.bottomBar` に置くと、外側のタブバーに隠れていた。セーフエリアへの追加表示なら、Dock とタブバーの上にボタンを配置できる。標準共有シートの「コピー」などは、アクセシビリティ上ではボタンではなくセルとして公開され、使用できる操作も端末によって異なる。テストでは特定の共有操作の存在ではなく、標準シートの表示、終了、その後に再度書き出せることを確認する。
 
-## Verification
+調整シートでの保存要求は、シートを閉じてからデッキへ渡す。デッキから実行した AAC 版の作成結果は、デッキ内で表示する。情報の読み込みでは、既存の項目と要求の有効性判定を維持する。時刻付き歌詞は元の歌詞が変わったときに解析し、行のインデックスを安定した識別子として強調表示とスクロールに使用する。再生時刻の更新ごとに歌詞全体を再解析することはない。
 
-The UI fixture is guarded by `DEBUG && os(iOS)` and the explicit `--ui-testing-phone-layout` launch argument. It inserts local WAV files and a playlist into an in-memory model container. It does not affect production data.
+## 検証方法と結果
 
-- Phone display tests exercise the library, dock, deck, adjustment sheet, lyrics, information, and Up Next, and assert 44-point transport/lamp targets and screen containment.
-- Workflow tests exercise settings visibility, multiple selection and the metadata editor, playlist creation/add/rename/remove, and export naming followed by the native share sheet.
-- iPad smoke tests verify the split layout, desktop controls, and settings.
-- macOS checks cover localized main-screen/settings interactions, sidebar focus, localization unit tests, and marquee hit testing.
-- Strict lint is run on every changed Swift file. The baseline is not expanded. Whole-repository normal lint also runs; unrelated existing warnings remain.
+UI テスト用データは、`DEBUG && os(iOS)` と明示的な起動引数 `--ui-testing-phone-layout` の両方で有効にする。ローカルの WAV ファイルとプレイリストを、メモリ内のモデルコンテナーに追加する。通常の利用データには影響しない。
 
-Verified on October 3, 2026:
+- iPhone の表示テスト：ライブラリ、Dock、デッキ、調整シート、歌詞、情報、「次に再生」を操作し、再生操作ボタンとランプの操作領域が 44 pt 以上で、画面内に収まることを確認する。
+- 操作のテスト：設定項目の表示、複数選択とメタデータ編集画面、プレイリストの作成・曲の追加・名前変更・曲の除去、書き出し名の入力から標準共有シートの表示までを確認する。
+- iPad の基本操作テスト：分割レイアウト、デスクトップ側と共通の操作ボタン、設定画面を確認する。
+- macOS の検証：ローカライズされた主画面・設定画面の操作、サイドバーのフォーカス、ローカライズの単体テスト、スクロール文字のクリック判定を確認する。
+- lint：変更したすべての Swift ファイルを厳格モードで検査する。ベースラインは追加しない。リポジトリ全体の通常モードの lint も実行する。変更と無関係な既存の警告は残っている。
 
-- iPhone 17e (iOS 27): all four appearance/LED-style deck tests passed. The final English/dark regression rerun also passed with the full-row touch fix and Up Next selection check. Playlist create/add/rename/remove and settings/multiple editing passed in targeted runs.
-- iPad Pro 11-inch M5 (iOS 27): main screen and settings smoke test passed.
-- macOS 27: application build, localization unit tests, marquee hit-testing regression test, and two main-screen/settings/sidebar UI tests passed.
-- Normal repository lint passed with existing unrelated warnings. Strict lint on all 31 changed Swift files passed with no new violations; `git diff --check` passed.
+2026 年 10 月 3 日の検証結果は次のとおり。
 
-iPhone 17 Pro Max (iOS 27): English/dark and Japanese/light/backlit deck tests passed, including center-of-row taps and Up Next track changes. Export naming, native share-sheet presentation and dismissal, and availability of a subsequent export also passed.
+- iPhone 17e（iOS 27）：外観と LED スタイルの組み合わせ 4 通りのデッキテストが通過した。行全体をタップ対象にする修正と「次に再生」の選曲確認を含む最終版でも、英語・ダークの回帰テストが通過した。対象を絞ったテストで、プレイリストの作成・曲の追加・名前変更・曲の除去、設定・複数編集も通過した。
+- iPhone 17 Pro Max（iOS 27）：英語・ダークと日本語・ライト・バックライトのデッキテストが通過した。行の中央のタップと「次に再生」での曲の切り替えを含む。書き出し名の入力、標準共有シートの表示と終了、その後の再書き出しも通過した。
+- iPad Pro 11 インチ M5（iOS 27）：主画面と設定画面の基本操作テストが通過した。
+- macOS 27：アプリのビルド、ローカライズの単体テスト、スクロール文字のクリック判定の回帰テスト、主画面・設定・サイドバーに関する 2 件の UI テストが通過した。
+- リポジトリ全体の通常モードの lint は、変更と無関係な既存の警告を残して通過した。変更した Swift ファイル 31 件の厳格モードの lint は、新たな違反なしで通過した。`git diff --check` も通過した。
 
-The final phone test commands exited successfully. Xcode result collection stalled in child `simctl diagnose` processes after the test suites had passed; terminating only those diagnostic collectors allowed both result bundles to finalize with exit code 0. Test runners and apps were not interrupted. The optional diagnostic archives are incomplete.
+最終版の iPhone テストコマンドは正常終了した。テストスイートの通過後、Xcode の結果収集が子プロセスの `simctl diagnose` で滞留した。この診断収集プロセスだけを終了すると、両方の結果バンドルの保存が完了し、終了コードは 0 になった。テストランナーとアプリは中断していない。任意の診断アーカイブは未完成。
 
-Manual checks still needed: physical-device VoiceOver speech and AirPlay routing, video full-screen playback on hardware, very large Dynamic Type sizes, and interactive playlist drag reordering. The automated fixtures contain audio only.
+手動確認が残っている項目は、実機での VoiceOver の読み上げと AirPlay の出力先選択、実機での動画の全画面再生、非常に大きな Dynamic Type の文字サイズ、プレイリストのドラッグによる並べ替え。自動テスト用データは音声のみを含む。
