@@ -1,0 +1,200 @@
+[
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 3000,
+      "mainThreadMetadataProbeCalls" : 3000,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 1,
+    "mainActorHeartbeatMaxDelayMs" : 927.382667,
+    "mainActorHeartbeatSamples" : 11,
+    "path" : "before",
+    "scenario" : "warm-local-files",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 925.723333
+  },
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 0,
+      "mainThreadMetadataProbeCalls" : 0,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 1,
+    "mainActorHeartbeatMaxDelayMs" : 1.108333,
+    "mainActorHeartbeatSamples" : 459,
+    "mainActorSnapshotDurationMs" : 0.106083,
+    "path" : "after",
+    "scenario" : "warm-local-files",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 896.054542
+  },
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 0,
+      "mainThreadMetadataProbeCalls" : 0,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 2,
+    "mainActorHeartbeatMaxDelayMs" : 13.761083,
+    "mainActorHeartbeatSamples" : 488,
+    "mainActorSnapshotDurationMs" : 0.120416,
+    "path" : "after",
+    "scenario" : "warm-local-files",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 984.291375
+  },
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 3000,
+      "mainThreadMetadataProbeCalls" : 3000,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 2,
+    "mainActorHeartbeatMaxDelayMs" : 884.606417,
+    "mainActorHeartbeatSamples" : 11,
+    "path" : "before",
+    "scenario" : "warm-local-files",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 884.815958
+  },
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 3000,
+      "mainThreadMetadataProbeCalls" : 3000,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 3,
+    "mainActorHeartbeatMaxDelayMs" : 939.22375,
+    "mainActorHeartbeatSamples" : 11,
+    "path" : "before",
+    "scenario" : "warm-local-files",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 937.487042
+  },
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 0,
+      "mainThreadMetadataProbeCalls" : 0,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 3,
+    "mainActorHeartbeatMaxDelayMs" : 20.223125,
+    "mainActorHeartbeatSamples" : 937,
+    "mainActorSnapshotDurationMs" : 0.106667,
+    "path" : "after",
+    "scenario" : "warm-local-files",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 2141.670209
+  },
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 3000,
+      "mainThreadMetadataProbeCalls" : 3000,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 1,
+    "mainActorHeartbeatMaxDelayMs" : 8503.483583,
+    "mainActorHeartbeatSamples" : 10,
+    "path" : "before",
+    "scenario" : "injected-1ms-per-probe",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 8503.706334
+  },
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 0,
+      "mainThreadMetadataProbeCalls" : 0,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 1,
+    "mainActorHeartbeatMaxDelayMs" : 19.099167,
+    "mainActorHeartbeatSamples" : 2832,
+    "mainActorSnapshotDurationMs" : 0.146875,
+    "path" : "after",
+    "scenario" : "injected-1ms-per-probe",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 5507.67125
+  },
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 0,
+      "mainThreadMetadataProbeCalls" : 0,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 2,
+    "mainActorHeartbeatMaxDelayMs" : 1.2368329999999998,
+    "mainActorHeartbeatSamples" : 2577,
+    "mainActorSnapshotDurationMs" : 0.113584,
+    "path" : "after",
+    "scenario" : "injected-1ms-per-probe",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 4804.064625
+  },
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 3000,
+      "mainThreadMetadataProbeCalls" : 3000,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 2,
+    "mainActorHeartbeatMaxDelayMs" : 6224.513125,
+    "mainActorHeartbeatSamples" : 11,
+    "path" : "before",
+    "scenario" : "injected-1ms-per-probe",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 6224.618791
+  },
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 3000,
+      "mainThreadMetadataProbeCalls" : 3000,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 3,
+    "mainActorHeartbeatMaxDelayMs" : 6311.925334,
+    "mainActorHeartbeatSamples" : 10,
+    "path" : "before",
+    "scenario" : "injected-1ms-per-probe",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 6309.079458
+  },
+  {
+    "counts" : {
+      "bookmarkResolutionCalls" : 3000,
+      "mainThreadBookmarkResolutionCalls" : 0,
+      "mainThreadMetadataProbeCalls" : 0,
+      "metadataProbeCalls" : 3000
+    },
+    "editableFileCount" : 3000,
+    "iteration" : 3,
+    "mainActorHeartbeatMaxDelayMs" : 4.195375,
+    "mainActorHeartbeatSamples" : 3375,
+    "mainActorSnapshotDurationMs" : 0.166542,
+    "path" : "after",
+    "scenario" : "injected-1ms-per-probe",
+    "selectedFileCount" : 3000,
+    "totalDurationMs" : 6564.895125
+  }
+]

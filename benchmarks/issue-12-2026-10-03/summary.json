@@ -1,0 +1,96 @@
+[
+  {
+    "scenario": "warm-local-files",
+    "path": "before",
+    "runs": 3,
+    "totalDurationMs": {
+      "min": 884.815958,
+      "median": 925.723333,
+      "max": 937.487042
+    },
+    "mainActorHeartbeatMaxDelayMs": {
+      "min": 884.606417,
+      "median": 927.382667,
+      "max": 939.22375
+    },
+    "countsEachRun": {
+      "bookmarkResolutionCalls": 3000,
+      "mainThreadBookmarkResolutionCalls": 3000,
+      "mainThreadMetadataProbeCalls": 3000,
+      "metadataProbeCalls": 3000
+    }
+  },
+  {
+    "scenario": "warm-local-files",
+    "path": "after",
+    "runs": 3,
+    "totalDurationMs": {
+      "min": 896.054542,
+      "median": 984.291375,
+      "max": 2141.670209
+    },
+    "mainActorHeartbeatMaxDelayMs": {
+      "min": 1.108333,
+      "median": 13.761083,
+      "max": 20.223125
+    },
+    "mainActorSnapshotDurationMs": {
+      "min": 0.106083,
+      "median": 0.106667,
+      "max": 0.120416
+    },
+    "countsEachRun": {
+      "bookmarkResolutionCalls": 3000,
+      "mainThreadBookmarkResolutionCalls": 0,
+      "mainThreadMetadataProbeCalls": 0,
+      "metadataProbeCalls": 3000
+    }
+  },
+  {
+    "scenario": "injected-1ms-per-probe",
+    "path": "before",
+    "runs": 3,
+    "totalDurationMs": {
+      "min": 6224.618791,
+      "median": 6309.079458,
+      "max": 8503.706334
+    },
+    "mainActorHeartbeatMaxDelayMs": {
+      "min": 6224.513125,
+      "median": 6311.925334,
+      "max": 8503.483583
+    },
+    "countsEachRun": {
+      "bookmarkResolutionCalls": 3000,
+      "mainThreadBookmarkResolutionCalls": 3000,
+      "mainThreadMetadataProbeCalls": 3000,
+      "metadataProbeCalls": 3000
+    }
+  },
+  {
+    "scenario": "injected-1ms-per-probe",
+    "path": "after",
+    "runs": 3,
+    "totalDurationMs": {
+      "min": 4804.064625,
+      "median": 5507.67125,
+      "max": 6564.895125
+    },
+    "mainActorHeartbeatMaxDelayMs": {
+      "min": 1.2368329999999998,
+      "median": 4.195375,
+      "max": 19.099167
+    },
+    "mainActorSnapshotDurationMs": {
+      "min": 0.113584,
+      "median": 0.146875,
+      "max": 0.166542
+    },
+    "countsEachRun": {
+      "bookmarkResolutionCalls": 3000,
+      "mainThreadBookmarkResolutionCalls": 0,
+      "mainThreadMetadataProbeCalls": 0,
+      "metadataProbeCalls": 3000
+    }
+  }
+]

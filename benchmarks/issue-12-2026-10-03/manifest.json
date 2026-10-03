@@ -1,0 +1,93 @@
+{
+  "baseline_commit": "ca98ef4dd63c3f098bb72f76bf54247e18f0063f",
+  "repo": "/Users/judau/dev/github/log5r/simple-media-player",
+  "origins": [
+    {
+      "path": "SimpleMediaPlayer/Services/EmbeddedMetadataEditabilityChecker.swift",
+      "revision": "working tree",
+      "sha256": "df38e33656cdc496d95713359d85b81e8868b9018e9914615685cf6a0ae433df"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/ID3TagWriter.swift",
+      "revision": "ca98ef4dd63c3f098bb72f76bf54247e18f0063f",
+      "sha256": "031e1609174e0509b8470feb35569ce14fb1c3b62c4c5d78e14990fb547ffe5a"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/MP4MetadataWriter.swift",
+      "revision": "ca98ef4dd63c3f098bb72f76bf54247e18f0063f",
+      "sha256": "70e7cb1f74133c42e6f2271178ae1ec17764827ddf6c9ed5e80cc9db79d63824"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/AIFFMetadataWriter.swift",
+      "revision": "ca98ef4dd63c3f098bb72f76bf54247e18f0063f",
+      "sha256": "02dad7ec01ea7ab75c9557bc1b1b2f909e0032efd94ca03667c58795231972e8"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/AdditionalAudioMetadata.swift",
+      "revision": "ca98ef4dd63c3f098bb72f76bf54247e18f0063f",
+      "sha256": "143de535ef0423e84c757c9b092a12a46efdca075576f342a9c3ea101134f0cd"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/OggMetadataWriter.swift",
+      "revision": "ca98ef4dd63c3f098bb72f76bf54247e18f0063f",
+      "sha256": "604ac1da4f972834c4051377b46265b30404204b022d76fabbf148c04267670b"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/MediaFileRewriter.swift",
+      "revision": "ca98ef4dd63c3f098bb72f76bf54247e18f0063f",
+      "sha256": "2d1c677ed195af142033b62c8cf8e078a540222f62cab1c68637568d8ea6a960"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/XiphMetadata.swift",
+      "revision": "ca98ef4dd63c3f098bb72f76bf54247e18f0063f",
+      "sha256": "493385cd0ff327dd67459708dff8265e3a13ad97268c091c409790c6aa9530de"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/LibraryService.swift",
+      "revision": "ca98ef4dd63c3f098bb72f76bf54247e18f0063f",
+      "sha256": "6745c0299ef5c88976d6031c7d78756158b36ecf71f6a002acf42dfdab76872f"
+    },
+    {
+      "path": "SimpleMediaPlayer/Views/Top/MediaListView.swift",
+      "revision": "ca98ef4dd63c3f098bb72f76bf54247e18f0063f",
+      "sha256": "5b86ecce5c72f4a4a31441cc7cc44f6f1eb761a6576cb93d37da9e1c642a8e5f"
+    }
+  ],
+  "fixtures": {
+    "SimpleMediaPlayerTests/Fixtures/tag-test.flac": {
+      "bytes": 12815,
+      "sha256": "a313db18a9f120a8163bfd651c1af12a13da15470fcfb1781d47ad774c0bb8ee"
+    },
+    "SimpleMediaPlayerTests/Fixtures/tag-test.wav": {
+      "bytes": 30966,
+      "sha256": "b6315c74ce1c9ab08e58ecfcce6a3be2520e45679e13b6d19a4f2e8813c0ac43"
+    },
+    "SimpleMediaPlayerTests/Fixtures/tag-test.ogg": {
+      "bytes": 4205,
+      "sha256": "c9566a802c146e9b40a416f554abcc7a78a02c16e41385f54fe48dd6f85e8398"
+    },
+    "SimpleMediaPlayerTests/Fixtures/tag-test.opus": {
+      "bytes": 3739,
+      "sha256": "06533ebb7dffa4f08b366dfdf46d92d49976581456a3e61b6ee8b8768f2813a5"
+    }
+  },
+  "extracts": {
+    "PredicateExtracts.swift": "ebeaddedf27a05bdd2b26bdb289e67dbd7e5ab33fa83f2d2aae1d64547f1ab68",
+    "EmbeddedMetadataEditabilityChecker.swift": "df38e33656cdc496d95713359d85b81e8868b9018e9914615685cf6a0ae433df",
+    "OldLibraryService.swift": "80748f48cf58b131b05fc4c1aa141792cd872a41a178494c3dec59ece8554ad7"
+  },
+  "benchmark_sha256": "2519b98d866182dbc83203550694c4a2142eaf7975bffef3baaeb1dc6530a786",
+  "artifacts_sha256": {
+    "Benchmark.swift": "2519b98d866182dbc83203550694c4a2142eaf7975bffef3baaeb1dc6530a786",
+    "summary.json": "11e7e1669afe49d3281c3103e6d571491ef44f14b3c7db9781a033870836d101",
+    "PredicateExtracts.swift": "ebeaddedf27a05bdd2b26bdb289e67dbd7e5ab33fa83f2d2aae1d64547f1ab68",
+    "results.json": "77715bb3e8d32ce3ddd6e1b5ac63328b4ab20005165d176f5f7ac2032a96b778",
+    "EmbeddedMetadataEditabilityChecker.swift": "df38e33656cdc496d95713359d85b81e8868b9018e9914615685cf6a0ae433df",
+    "run.sh": "3f60e89141a5b00b63a885a31a1111b78e40590d00d9da600c5fd42b5eadaeba",
+    "README.md": "3074652386c5d64cfe5e9a6a15d417f81994a3d04fb69673d97dbec0bd8754fe",
+    "OldLoopSource.txt": "90f1ed1ebd88eab8959df87eb1759b7f1b0b3ae3c2b4b83f21c8e082eaef5f7c",
+    "OldLibraryService.swift": "80748f48cf58b131b05fc4c1aa141792cd872a41a178494c3dec59ece8554ad7",
+    "environment.txt": "82e2eb02f13526b398daffc9ba9dab6d7615911dd442c534b5e43ecc173c2486",
+    "extract.py": "094a90111b1df2f2d8ff7999166790c34827328abd3cda4fb19461744418ed55"
+  }
+}

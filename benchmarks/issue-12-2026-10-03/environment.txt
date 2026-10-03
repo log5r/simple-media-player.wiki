@@ -1,0 +1,20 @@
+Recorded UTC: 2026-10-03T09:06:19.515128+00:00
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+
+$ uname -m
+arm64
+
+$ xcrun swift --version
+Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+Target: arm64-apple-macosx27.0.0
+swift-driver version: 1.168.6 
+$ xcrun xcodebuild -version
+Xcode 27.0
+Build version 27A266a
+
+$ sysctl -n machdep.cpu.brand_string
+sysctl: sysctl fmt -1 1024 1: Operation not permitted

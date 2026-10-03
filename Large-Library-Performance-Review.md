@@ -33,6 +33,8 @@
 
 ### 一括編集の開始時にMainActorで全件の同期I/Oを行う
 
+2026-10-03 の修正と検証結果は [一括編集の非同期編集可否判定](Async-Metadata-Editability) に記録した。
+
 `MediaListView.swift:1866–1867` の `.task` は、選択した全曲へ同期的に `LibraryService.canEditEmbeddedMetadata` を呼ぶ。`LibraryService` はMainActorに属し、ブックマーク解決は全形式で行う。FLAC/WAV/Ogg/Opusでは `AdditionalAudioMetadata.swift:7–14` がファイルを開いてヘッダーを読む。Ogg系では追加のページ読み込みもある。
 
 途中にawaitやyieldがなく、選択数とストレージ応答時間に応じてUIを占有する。停止時間は未測定。モデルからブックマーク等の値を取り出して、解決・形式検証をバックグラウンドで行い、閉じた画面や前の選択に属する結果を適用しないようにする必要がある。

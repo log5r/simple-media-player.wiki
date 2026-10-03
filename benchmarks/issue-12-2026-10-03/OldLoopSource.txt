@@ -1,0 +1,1 @@
+editableItemIDs = Set(items.filter { libraryService.canEditEmbeddedMetadata(for: $0) }.map(\.id))

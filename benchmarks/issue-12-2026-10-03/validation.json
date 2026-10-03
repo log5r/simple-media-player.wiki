@@ -1,0 +1,52 @@
+{
+  "macos-unit": [
+    "Test Case '-[SimpleMediaPlayerTests.MarqueeTextHitTestingTests testClippedTextDoesNotInterceptAdjacentButtonClicks]' started.",
+    "Test Case '-[SimpleMediaPlayerTests.MarqueeTextHitTestingTests testClippedTextDoesNotInterceptAdjacentButtonClicks]' passed (0.030 seconds).",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.030 (0.031) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.030 (0.031) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.030 (0.032) seconds",
+    "􁁛 Test run with 422 tests in 67 suites passed after 16.812 seconds.",
+    "** TEST SUCCEEDED **"
+  ],
+  "macos-ui": [
+    "Test Case '-[SimpleMediaPlayerUITests.BulkMetadataEditabilityUITests testClosingDuringEditabilityCheckAndReopeningAnotherSelection]' started.",
+    "Test Case '-[SimpleMediaPlayerUITests.BulkMetadataEditabilityUITests testClosingDuringEditabilityCheckAndReopeningAnotherSelection]' passed (65.683 seconds).",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 65.683 (65.684) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 65.683 (65.685) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 65.683 (65.686) seconds",
+    "** TEST SUCCEEDED **"
+  ],
+  "iphone-ui": [
+    "Test Case '-[SimpleMediaPlayerUITests.BulkMetadataEditabilityUITests testClosingDuringEditabilityCheckAndReopeningAnotherSelection]' started.",
+    "Test Case '-[SimpleMediaPlayerUITests.BulkMetadataEditabilityUITests testClosingDuringEditabilityCheckAndReopeningAnotherSelection]' passed (52.099 seconds).",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 52.099 (52.190) seconds",
+    "Test Case '-[SimpleMediaPlayerUITests.IPhoneLibraryWorkflowUITests testSettingsAndBulkEditing]' started.",
+    "Test Case '-[SimpleMediaPlayerUITests.IPhoneLibraryWorkflowUITests testSettingsAndBulkEditing]' passed (31.047 seconds).",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 31.047 (31.047) seconds",
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 83.146 (83.238) seconds",
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 83.146 (83.241) seconds",
+    "** TEST SUCCEEDED **"
+  ],
+  "ios-build": [
+    "** BUILD SUCCEEDED **"
+  ],
+  "lint": {
+    "errors": 0,
+    "warnings": 43,
+    "command": "./scripts/lint.sh --reporter json",
+    "baseline": "Only two pre-existing findings were relocated; no findings added."
+  },
+  "fixCommit": "01375b4e88f742a5e3e7ecfedd91f211742e7cda",
+  "ipad-unit-ui": [
+    "\t Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds",
+    "\t Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds",
+    "✔ Test run with 8 tests in 1 suite passed after 0.602 seconds.",
+    "Test Case '-[SimpleMediaPlayerUITests.BulkMetadataEditabilityUITests testClosingDuringEditabilityCheckAndReopeningAnotherSelection]' started.",
+    "Test Case '-[SimpleMediaPlayerUITests.BulkMetadataEditabilityUITests testClosingDuringEditabilityCheckAndReopeningAnotherSelection]' passed (98.099 seconds).",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 98.099 (98.619) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 98.099 (98.634) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 98.099 (98.654) seconds",
+    "** TEST SUCCEEDED **"
+  ],
+  "ipad-diagnostics": "The first run passed every test but waited in Simulator diagnostic collection. It was terminated after tests completed; the same tests passed again with -collect-test-diagnostics never and xcodebuild exit 0."
+}
