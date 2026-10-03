@@ -1,0 +1,20 @@
+{
+  "after_alias": {
+    "abandoned_partial_removed_on_hit": true,
+    "return_to_open_succeeded": true
+  },
+  "after_canonical": {
+    "abandoned_partial_removed_on_hit": true,
+    "return_to_open_succeeded": true
+  },
+  "after_commit": "ba9b596422371fc44a42330f7df3f2a4e39e4aeb",
+  "baseline_commit": "4494b07b97f48e7fcfc2a2ac457c20a18b8f704f",
+  "before_canonical": {
+    "abandoned_partial_removed_on_hit": false,
+    "return_to_open_succeeded": false
+  },
+  "cache_source_sha256": {
+    "after": "bd28638416617764a6bf23f45254f54b0cbf8608aedefb15ad2f111d12ea1f39",
+    "before": "8fa8f411aad7aa5e9f75ac273e6f66a918c4e652309c8b3a3117923c60cd2228"
+  }
+}

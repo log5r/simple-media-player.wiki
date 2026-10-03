@@ -1,0 +1,16 @@
+{
+  "ExtendedAudioCacheBenchmark.swift": "5b8f861c8f609bcdee8a8ecc0be69f382a023a87fce49c7f1a7715ff4a6795c3",
+  "README.md": "7489485f057923ee3c01b93e7fd5c6665728acd659001949707f04a5c82fe684",
+  "ReviewHarness.swift": "64211ef90ff77bb4db0444026813aa722d12d0f76fa81b1a999c0a533820314c",
+  "after/ExtendedAudioCache.swift": "bd28638416617764a6bf23f45254f54b0cbf8608aedefb15ad2f111d12ea1f39",
+  "after/ExtendedAudioSource.swift": "65c72b032719f0da36d7cb88b237cfea7cef947fb05d2f97eb4c4637841421f0",
+  "after/FFmpegAudioBridge.h": "ee4e6fa5b066d4789e1fe5ee956e86e729df8ea30b4bb832821b28093b19b1a3",
+  "after/FFmpegAudioBridge.m": "890292a36d8bbe82cd4caa3f814ab8e176afce1e5fda62f63763daee7df5fa2e",
+  "before/ExtendedAudioSource.swift": "b543f4b75d51be7b3ecea20a47171d181569c32048d94a40594a58530e73822a",
+  "before/FFmpegAudioBridge.h": "77305e22fbdc30c8407cd22e0d8ef69c5975d7e990d826363321490689366437",
+  "before/FFmpegAudioBridge.m": "d39161e5b668323f8326a572e65b45ffa4c7bd2eacf13c3bdb22f6c0c6e066a3",
+  "benchmark-extended-audio-cache.sh": "febd658b8b939ce8172a61ffc895fd6e88ab6fd2a9f25484259466c249315f63",
+  "reproduce-review.sh": "c879f44657973be8a64d578eeb70a8e3eef448b7f12e3b79b309f4f3ac70782e",
+  "results.jsonl": "16f37abf401f726284e7ec61c25327215e059ef9656acf220c60a09709121004",
+  "review-results.json": "8eb8611634317055bb8154e5b3ec0cbdb857c8c88ce0060f07628955d0762232"
+}
