@@ -212,3 +212,45 @@ macOS の対象 UI 2 件は、Xcode 27.1 Beta と 27.0 の両方で runner が�
 Duo 実機での可聴音切れ、AirPlay、左右の Split View・動画との上下分割、内側カメラ使用中の occlusion、VoiceOver／Reduce Motion／Transparency、Instruments の MainActor・hitches 計測は未実施。予約領域の矩形計算は単体試験を通したが、これらの実表示条件の代わりにはならない。
 
 最終の Open 横長画像は作業環境の `.build/DuoValidation/iphone-duo-open-landscape.png`、実姿勢と再生の診断ログは `duo-probe-closed.log`／`duo-probe-book.log`／`duo-probe-open-restored.log` に保存した。再現のコマンドと追加の確認方法は日英の Duo ドキュメントを参照する。
+
+## 展開した再生画面のデザイン変更（2026 年 10 月 4 日）
+
+この節は `8baed34`（iPhone duo 対応）を基準にした追加変更の記録である。上の初期実装の結果とは分けて記録する。アプリの変更は作業ツリーに反映した。
+
+### 配置と適用範囲
+
+横向きの再生パネルは、安全な領域の右 50% を LED、左 50% を操作部に割り当てる。左側の音量を幅 188 pt 以下・高さ 44 pt の横一列にし、再生・調整ボタンとメーターの余白を詰めた。幅が不足する場合は操作列を増やし、スクロールで操作を残す。
+
+縦向きは再生中心の画面にする。画面上半分を幅いっぱいの上下 2 段に等分し、上段に LED、下段にメーターとランプを配置する。画面下半分はシーク・再生・音量・調整・画面移動の操作部である。これは Open と Book の両方に適用する。Book では active な横方向の division と margins を境界にし、表示部をヒンジより上、操作部を下に収める。Library ボタンで同じ View 内の一覧へ切り替え、Close で再生画面へ戻る。
+
+機種名や物理ピクセル数は条件に使わない。regular size class と、inactive も含めた division の有無で展開した Duo の機能を判定する。展開した Duo の表示では保存済みの Classic／LED 左配置よりこの配置を優先するが、保存値は上書きしない。iPad と macOS の設定選択は維持する。
+
+Closed で Now Playing を開いたまま展開する経路も調べ、全画面デッキの Display ページに同じ縦・横の構成を適用した。ページ・編集シート・全画面表示の所有者を維持し、ミュート／ミュート解除と出力先（AirPlay）選択も残した。レイアウト変更で PlayerViewModel を再生成したり再読み込みしたりしない。
+
+最終の手動確認で、Portrait 起動→Landscape の実回転後に、再生は続いているのに一覧が空になるケースを再現した。縦横それぞれの枝に付けた LibraryListUpdates が同じ listProjection を所有し、古い枝の onDisappear が新しい枝の更新を cancel し得る構成だった。cancel は入力・スナップショット・表示項目を消すため、次の入力変更まで空の一覧が残る。更新 modifier を縦横の分岐より上の共通親に 1 つだけ置き、同じ原因が各枝で起きる配置を除いた。キャンセルと再計算の所有者は View の切り替えより長く保つ必要がある。
+
+### 今回の確認結果
+
+Xcode 27.1 Beta（27A9269）、Duo の iOS 27.1 Simulator を使用した。UI テストは Device Hub で実際の向き・姿勢を選んでから実行し、XCTest の向きの通知では代用していない。以下の Duo 3 実行は skip ではなく成功である。
+
+| 確認 | 結果 |
+| --- | --- |
+| Open・Landscape | `testLandscapeLEDConsumesRightHalf` 成功。root の content 幅 867 pt に対し LED と操作部は各 433.5 pt。右配置、隣接、高さの一致、音量幅、44 pt の再生・調整・音量・ミュートボタンを確認 |
+| Open・Portrait | `testPortraitVisualsStayAboveControlsAndLibraryReturns` 成功。content は 669 × 835 pt。上半分の LED とメーターを各 208.75 pt、下半分を操作部に割り当てることを確認 |
+| Book・Portrait | 同じ Portrait ケースが成功。division は y 373.5 pt・高さ 40 pt、上下 margins 各 20 pt。表示部は y 353.5 pt まで、操作部は y 433.5 pt から配置。LED とメーターは表示部を等分 |
+| 一覧・設定と再生 | Open／Book の両方で Library→Close、Settings→Close を UI 操作。同じ項目 ID・queue・generation・volume・pitch・rate、playing true、時刻の進行と正の左右 RMS を確認 |
+| 実回転後の一覧 | `testLibrarySurvivesRealRotationFromPortrait` 成功。Portrait→Landscape→Portrait を Device Hub で操作し、横向きの一覧と縦向きから開いた Library の両方に同じ fixture の曲があること、同じ項目・queue・generation と再生状態を確認 |
+| 共通デッキの展開経路 | Closed の Now Playing→Open を手動操作し、全画面デッキの横向き表示を確認。そのまま Portrait／Book へ変えた画面も確認。一覧更新の修正後は Closed の Now Playing→Open Portrait→Library→Close も操作し、3 曲の一覧と再生画面への復帰を確認 |
+| 関連単体テスト | AdaptiveBottomPanel、DuoPortraitPlayerLayout、LibraryBrowsingState、LibraryLayoutPolicy の 33 test definitions・4 suites が成功。幅の境界、追加の出力操作列、ヒンジとカメラの矩形、既存の状態対応を確認 |
+| 既存プラットフォーム | macOS ビルド・上記単体テストが成功。iPhone 17e の iOS 27.0 で `testEnglishDarkDeck`、iPad Pro 11-inch の iPadOS 27.0 で `testMainScreenAndSettingsKeepTabletLayout` が成功。一覧更新の所有者を移した後も macOS ビルド・33 単体テストと iPad の UI を再実行し成功 |
+| lint・差分 | `scripts/lint.sh --quiet`、`git diff --check` 成功。既存 warning 42 件、新しい違反や baseline 追加なし |
+
+Portrait の Close は、Button の外側だけに高さを付ける実装ではアクセシビリティの操作領域が約 20.3 pt だった。テストの失敗を確認後、ラベルの内側で 44 pt の高さと contentShape を確保し、実際の操作とフレームの再検証が成功した。
+
+パネルの配分は、割り当てた frame に付けた GeometryReader のグローバル座標を使って検証する。SwiftUI のアクセシビリティグループの矩形は、clipped な子要素の範囲まで含むことがあり、領域の幅を測る根拠にはできなかった。DEBUG かつ `--ui-testing-duo-layout` の起動に限って、`<regionID>Metrics` に `x/y/width/height` を返す。通常表示と Release には診断要素を出さない。ボタンのタッチ領域は個々のアクセシビリティフレームで確認する。
+
+最終結果は `/private/tmp/DuoRedesignLandscapeMeasuredUITests.xcresult`、`DuoRedesignPortraitMeasuredOpenUITests.xcresult`、`DuoRedesignPortraitMeasuredBookUITests.xcresult`、`DuoRedesignLibraryRotationUIComplete.xcresult`、`DuoRedesignRotationFixUnitTests.xcresult`、`DuoRedesignIPhoneRegression.xcresult`、`DuoRedesignIPadRotationFixRegression.xcresult` に保存した。画面画像とテスト添付資料は `.build/DuoDesignValidation/` に保存する。展開画面を simctl で撮影するときは `io <device> enumerate` で表示先を確認する。この環境では `screenshot --display=LCD-1` を指定する。既定の LCD は外側画面であり、展開中は黒い画像になる。再現方法は日英の `docs/iphone-duo` を参照する。
+
+実回転の最初の試行では、Landscape の一覧保持まで成功したが、Device Hub の一時的な `noWindowsAvailable` と再取得の遅延により Portrait に戻す操作が 45 秒の待機期限を超えた。往復ケースだけ操作者の待機を 120 秒にして再実行し、両方向と一覧操作の最後まで成功した。ほかの回転ケースの待機時間は変更していない。
+
+今回の集中 UI テストは、root の安全領域と画面座標が一致する Open／Book を対象にした。領域内に active な occlusion がある場合、複数または横方向以外の active division がある場合は別ケースが必要であり、skip する。これらの矩形処理は単体テストの確認範囲にとどめる。実機での音切れ、実際の AirPlay 接続、VoiceOver と最大文字での全操作は今回の確認には含めない。毎秒の再生診断と正の RMS だけで実機の可聴品質を確認済みとはしない。
