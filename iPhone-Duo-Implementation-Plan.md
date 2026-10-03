@@ -1,0 +1,151 @@
+# iPhone Duo 対応の実装計画
+
+iPhone Duo を開いた全画面では、macOS 版と同じ「サイドバー、一覧、歌詞／情報、シークバー、LED と再生操作」の構成を目標にする。閉じた画面では既存のタブ、再生ドック、デッキを使う。表示の切り替え中も、再生、ライブラリの選択、編集、書き出しを継続できるようにする。
+
+2026 年 10 月 3 日の調査に基づく実装前の計画。アプリの調査対象は [3a8d74d](https://github.com/log5r/simple-media-player/tree/3a8d74d7778fc2dd5440b095763a9f3313133b96)。今回アプリのソースは変更していない。以下の配置と工程は本アプリ向けの設計案であり、Apple が指定するアプリ構成ではない。
+
+## Apple の仕様と設計への影響
+
+| 確認した仕様 | 本アプリへの影響 | 根拠 |
+| --- | --- | --- |
+| 内側は 7.6 インチ・1878×2670 pixels、外側は 5.4 インチ・1398×2034 pixels | 物理解像度から SwiftUI の幅を計算しない。実際のビューの pt 寸法を使う | [Apple 技術仕様](https://www.apple.com/iphone-duo/specs/) |
+| Duo の端末種別は開いても `.phone` | 現在の端末種別による大画面／小画面の分岐を改める | [Apple Frameworks Engineer の回答](https://developer.apple.com/forums/thread/848023) |
+| 内側の全画面は縦横 regular。外側の縦表示は横 compact・縦 regular、横表示は両方 compact | size class と局所的な利用可能寸法を併用する | [Prepare your app for iPhone Duo、2:46](https://developer.apple.com/videos/play/tech-talks/111461/?time=166) |
+| iOS 27.1 SDK でビルドすると全面表示と縦方向の標準バーが有効になる。内側では対応方向の指定に依存できず、safe area は左右非対称になり得る | Xcode 27.1 を使用し、回転の名前よりビューの寸法を参照する。前景は各辺の safe area に従う | [Prepare your app for iPhone Duo、0:30、3:57、6:06](https://developer.apple.com/videos/play/tech-talks/111461/) |
+| 内側／外側の画面を直接判別する API は意図的に提供されない | 機種名、画面 ID、特定の inset 数値から内外を推定しない | [Apple Frameworks Engineer の回答](https://developer.apple.com/forums/thread/847995) |
+| 半折りのヒンジは division region、カメラは occlusion region。ArrangementView と reserved regions は iOS 27.1 のレイアウト手段 | 独自デッキの重要な表示・操作を折り目やカメラから避ける | [Strike a pose with adaptive layouts on iPhone Duo](https://developer.apple.com/videos/play/tech-talks/111463/) |
+| 標準バーは縦方向に適応する。独自 toolbar item は縦配置への適合を確認する必要がある | iOS の toolbar、TabView、ドックを標準コンテナに任せ、独自アイテムを点検する | [Raise the bar with iPhone Duo](https://developer.apple.com/videos/play/tech-talks/111462/) |
+| Split View、動画とアプリを上下に置く表示、複数 scene を利用できる | 開いた画面でも狭い／低い表示を扱い、scene ごとの選択と既存の再生モデルの所有を区別する | [Leverage multiple displays and scenes on iPhone Duo](https://developer.apple.com/videos/play/tech-talks/111464/) |
+| 単一の全画面 scene では開閉だけで scenePhase が変わらない。複数窓では閉じると副 scene が background へ移る場合がある | scenePhase を開閉の検出に使わない。通常の lifecycle とレイアウト変更を別々に扱う | [Apple DTS Engineer の回答](https://developer.apple.com/forums/thread/847838) |
+
+新 API の採用候補は `GeometryProxy.reservedRegions`、`ArrangementView`、`toolbarVerticalEdge`。ヒンジ角を操作や効果に用いる `onHingeChange` は、今回のレイアウト判定には使わない。Apple もレイアウトには arrangement と region API を案内している。[Leverage multiple displays and scenes、2:35](https://developer.apple.com/videos/play/tech-talks/111464/?time=155)
+
+`ArrangementView`、`GeometryProxy.reservedRegions`、`toolbarVerticalEdge` は iOS 27.1 以降である。iOS 側に使用箇所を限定し、実行時の availability を確認する。macOS の既存構成と iOS／iPadOS 27.0 の fallback を保つ。Xcode 27.1 beta は iOS 27.1 SDK を含むが、macOS／iPadOS SDK の版は同一とは限らないため、他 OS に新 API を無条件で導入しない。[ArrangementView](https://developer.apple.com/documentation/swiftui/arrangementview)、[reservedRegions](https://developer.apple.com/documentation/swiftui/geometryproxy/reservedregions(kind:options:layoutdirectionbehavior:))、[toolbarVerticalEdge](https://developer.apple.com/documentation/swiftui/environmentvalues/toolbarverticaledge)、[Xcode 27.1 Beta Release Notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_1-release-notes)
+
+## 現行実装で変更が必要な箇所
+
+| 箇所 | 現状 | 変更する理由 |
+| --- | --- | --- |
+| [PlayerLibraryView.swift、48・169 行](https://github.com/log5r/simple-media-player/blob/3a8d74d7778fc2dd5440b095763a9f3313133b96/SimpleMediaPlayer/Views/Top/PlayerLibraryView.swift#L48) | `.phone` なら常に専用 UI。iPad と macOS は `desktopView` を共有 | Duo 内側でも小画面 UI になる |
+| [desktopView、178 行](https://github.com/log5r/simple-media-player/blob/3a8d74d7778fc2dd5440b095763a9f3313133b96/SimpleMediaPlayer/Views/Top/PlayerLibraryView.swift#L178) | NavigationSplitView と DetailAreaView、下に SeekBarView と BottomPanelView | 開いた時の構成として再利用できる |
+| [IPhoneLibraryView.swift、4・54 行](https://github.com/log5r/simple-media-player/blob/3a8d74d7778fc2dd5440b095763a9f3313133b96/SimpleMediaPlayer/Views/Top/IPhoneLibraryView.swift#L4) | `usesPhoneLayout` が小画面、操作領域、シート寸法、設定表示を兼用。タブ・検索・経路は子ビューの State | 大画面の iPhone でもタッチと iOS の操作を保ち、切り替えで検索等を失わないようにする |
+| [DetailAreaView.swift、97 行](https://github.com/log5r/simple-media-player/blob/3a8d74d7778fc2dd5440b095763a9f3313133b96/SimpleMediaPlayer/Views/Top/DetailAreaView.swift#L97) | 歌詞／情報は幅 280–320 pt。EQ は別ビューで高さ 200 pt | 一覧が狭くなる場合や高さ不足を扱う |
+| [LEDHalfBottomPanelView.swift、23 行](https://github.com/log5r/simple-media-player/blob/3a8d74d7778fc2dd5440b095763a9f3313133b96/SimpleMediaPlayer/Views/Bottom/LEDHalfBottomPanelView.swift#L23) | 左右 50:50、高さ 170 pt 固定。再生列幅が全幅に比例 | 操作部と LED の必要幅に応じて配分する |
+| [BottomPanelView.swift](https://github.com/log5r/simple-media-player/blob/3a8d74d7778fc2dd5440b095763a9f3313133b96/SimpleMediaPlayer/Views/Bottom/BottomPanelView.swift#L164)、PitchSpeedControlsView、SeekBarView | 音量増減の幅 24 pt、調整列の高さ 34 pt、シークバーの高さ 30 pt | 表示の見た目を保ちながらタッチ領域を確保する |
+| [DetailAreaView.swift、166 行](https://github.com/log5r/simple-media-player/blob/3a8d74d7778fc2dd5440b095763a9f3313133b96/SimpleMediaPlayer/Views/Top/DetailAreaView.swift#L166) | 書き出しボタンは macOS 限定 | 広い iOS の UI に共有シートへの入口が必要 |
+| [IPhoneTrackListView](https://github.com/log5r/simple-media-player/blob/3a8d74d7778fc2dd5440b095763a9f3313133b96/SimpleMediaPlayer/Views/Top/IPhoneTrackListView.swift#L19)、[IPhoneDeckView](https://github.com/log5r/simple-media-player/blob/3a8d74d7778fc2dd5440b095763a9f3313133b96/SimpleMediaPlayer/Views/Bottom/IPhoneDeckView.swift#L25) | 選択、ソート、編集提示、デッキのページ等を子ビューが所有 | 構成の交換で操作途中の状態を破棄しない |
+
+広い iOS の曲一覧は、既存の横・縦スクロール対応の一覧を使う。macOS の SwiftUI Table と AppKit の入力ブリッジや、Finder の保存画面を iOS に移植する必要はない。LED、VU、ビジュアライザー、配色、歌詞／情報、EQ、編集・書き出しサービスを共有し、OS 固有の入出力と表示だけを分ける。
+
+## 画面構成の設計案
+
+開いた全画面の横長配置を最優先とする。macOS 版のパネルの関係と LED の意匠を再現し、タッチ領域と文字の可読性は iOS に合わせる。
+
+```text
+┌──────────┬──────────────────────────┬────────────┐
+│ ライブラリ │ 曲一覧／アルバム／動画       │ 歌詞・情報   │
+│ プレイリスト│ EQ（表示する場合）          │            │
+├──────────┴──────────────────────────┴────────────┤
+│ シークバー                                        │
+├───────────────────────┬──────────────────────────┤
+│ 再生・調整・音量・VU     │ LED・曲名・時刻・解析・可視化 │
+└───────────────────────┴──────────────────────────┘
+```
+
+LED の左右、classic／LED half は既存の設定に従う。図は LED を右に置いた場合の構成であり、固定寸法や最終デザインを示すものではない。
+
+| 利用可能な領域 | 配置 |
+| --- | --- |
+| 十分な幅と高さの全画面 | 上の構成。サイドバー、曲一覧、右パネル、下部デッキを同時表示 |
+| 縦長、文字拡大、幅がやや不足 | 右パネルを呼び出し式にし、さらに不足する場合はサイドバーを overlay／折りたたみ表示へ。下部操作は段組を変更 |
+| compact 幅、狭い Split View | 既存の 4 タブ＋再生ドック＋デッキ。情報、EQ、編集はシートやデッキから到達 |
+| 高さ不足、動画との上下分割 | 一覧／動画の領域を優先し、EQ と補助情報を呼び出し式に。再生操作とシークは維持 |
+| 半折りの横向き設置 | 上の領域に動画や LED、下の領域に操作。重要な文字、時刻、シーク、ボタンが division region を跨がないよう配置 |
+| 本のような半折り | 標準ナビゲーションの適応を使い、独自デッキの操作群を利用可能な領域内に配置 |
+
+一時的なパネルの非表示は、ユーザーの保存済み表示設定を書き換えない。領域が広がれば元の設定に従って戻す。regular 幅を大画面 UI の候補とし、各パネルの必要寸法と Dynamic Type を照合する。分割表示の閾値とデッキの配分は、工程 1 の計測後に決める。
+
+## 実装の順序と各工程の完了条件
+
+### 1 Xcode 27.1 で寸法と標準コンテナを確認する
+
+Xcode 27.1 と Duo Simulator を用意し、現行アプリを iOS 27.1 SDK でビルドする。Debug の計測で局所ビューの pt 寸法、両 size class、各辺の safe area、縦バーの edge、division／occlusion region と active 状態を取得する。開閉、回転、Split View の左右、動画との上下分割、半折り、キーボード表示を記録する。内部モデルやライブラリは変更しない。
+
+生成 Info.plist の `UILaunchScreen`、方向指定、scene 設定、`UIRequiresFullScreen` 等と実表示を確認する。全面表示のために未確認の独自キーを追加しない。`UIRequiresFullScreen` で開閉時のサイズ変更を防げるとは想定しない。
+
+完了条件は、各表示でアプリが全面を使い、実測値とスクリーンショットからパネル配置の最小幅・高さを決められること。iPad の 27.0 と macOS のビルドも確認し、新 API を使う範囲と fallback を確定する。
+
+### 2 開閉で保持する操作状態と提示元をそろえる
+
+MainView の分岐の外に、ライブラリ区分／プレイリスト ID、分類内のアルバム／アーティスト／ジャンル、検索、フィルター、ソート、選択曲 ID、複数選択、一覧位置、デッキページを保持する表示状態を置く。電話のタブ・分類内へのナビゲーション経路と、広い画面のサイドバー・アルバム等の選択を同じ意味の状態へ対応付ける。必要な State だけを共有化し、既存のモデル所有を保つ。
+
+情報・歌詞・一括編集、設定、調整コピー、共有書き出し等の提示状態を、交換されない上位ビューへ移す。Deck の fullScreenCover 上の編集シート、調整シートを閉じてからの保存シート、名前入力後の共有シートという提示階層と順序は保つ。すべてのシートを単純に同じ提示元へ集めず、各提示元の identity を安定させる。シートを同じ identity のまま維持できる場合は、草稿をエディター内に残す。エディター自体を交換する場合に限り草稿を安定した編集セッションへ移す。`SaveTransformedCopyView.onDisappear` によるキャンセルが開閉で発生しないことを確認する。
+
+共有シートの `dismantleUIViewController` と completion は現在どちらも一時出力を削除する。開閉による controller の再生成と共有の終了を区別し、必要なら共有セッションが一時ファイルを所有する構成へ改める。システムが Files／共有画面を終了する場合も要求と生成済み出力を保持し、重複実行せず再開できるようにする。名前入力から共有への `onDismiss` が二重実行されないことも確認する。[IPhoneShareSheet.swift、43 行](https://github.com/log5r/simple-media-player/blob/3a8d74d7778fc2dd5440b095763a9f3313133b96/SimpleMediaPlayer/Views/Top/IPhoneShareSheet.swift#L43)
+
+デッキを閉じた後に開く保存処理や AAC 結果についても、提示状態と要求元の項目 ID を保持する。`isPhoneDeckPresented` によるアラート抑止が、広い画面への移行後も残らないようにする。開閉と、ユーザーによる停止・一時停止・キャンセル・削除は別の操作として扱う。
+
+完了条件は、遅延処理中に compact と expanded を往復しても、編集草稿、対象 ID、検索、選択、保留操作が保たれること。完了後の結果が開始した項目へ一度だけ適用され、削除済み項目や新しい読み込み世代へ適用されないことを確認する。
+
+### 3 レイアウトとタッチと OS の条件を分ける
+
+`.phone` の構成分岐を、size class と局所的な利用可能寸法に基づく判定へ置き換える。既存の `usesPhoneLayout` の利用箇所を、小画面の構成、タッチ操作、シートの利用可能寸法、表示している機能、OS 固有の入出力へ整理する。`AppMenuCommands` の端末種別による制限も、iOS でのキーボード操作を含めて確認する。
+
+広い画面では既存の NavigationSplitView と共有パネルを使用する。曲一覧のタップ再生、グループ行の操作、複数選択をタッチで使えるようそろえる。広い iOS に「書き出す…」を設け、既存の共有シート処理へ接続する。一覧の列や LED 配置の設定は、それを使用する画面で操作できるようにする。
+
+完了条件は、同じ iPhone の compact／regular で意図した構成が選ばれ、全機能への導線が存在すること。端末種別が `.phone` のままでも、expanded 表示の操作領域と iOS の書き出しが使えること。
+
+### 4 下部デッキと補助パネルを利用可能寸法に合わせる
+
+BottomPanelMetrics に iOS 用の必要寸法を集約する。LED、再生、調整、音量、VU の最小寸法から幅を配分し、50:50 の固定配分と全幅比例の再生列幅を iOS の adaptive 表示で置き換える。macOS の既存寸法は既定値として保つ。単純な scaleEffect による全体縮小は採用せず、段組、余白、情報の呼び出し式表示で調整する。
+
+再生・調整・音量・シーク等の操作領域は本アプリの目標として 44×44 pt 以上を確保し、隣の操作と重ならないようにする。シーク中に画面や曲が変わった場合は、ドラッグ開始時の項目と世代を照合して終了処理を適用する。画面変更だけで再生エンジンや解析を再初期化しない。
+
+右の歌詞／情報と EQ は、利用可能な幅・高さに応じて常設から呼び出し式へ移す。列の省略やパネルの縮退は表示上の判断にとどめ、設定を上書きしない。日英のアクセシビリティ文言をそろえ、LED の EQ／KEY／SPEED／VOLUME／BPM 等は README の表記方針を維持する。
+
+完了条件は、工程 1 で計測した横長の全画面・通常文字サイズ・十分な利用可能幅と高さで、macOS と同じパネル関係が成立すること。縦長、小さい領域、最大文字では前述の縮退を適用し、再生・シーク・音量等に到達でき、重なり、文字切れ、画面外の操作がないこと。
+
+### 5 半折りと縦方向の標準バーに適応する
+
+iOS 27.1 の reserved regions を局所座標で参照し、独自デッキの操作群や動画／LEDを予約領域を避けた場所へ配置する。必要な箇所だけ ArrangementView を採用する。NavigationSplitView 全体を ArrangementView に包まず、ナビゲーションの詳細領域内の表示部と操作部などに用いる。連続スクロールの一覧や歌詞を不用意に別領域へ移動させない。[Apple の配置とコンテナの説明](https://developer.apple.com/videos/play/tech-talks/111463/?time=969)
+
+標準 toolbar、TabView、sheet はシステムの適応に任せる。`toolbarVerticalEdge` は実際のバーの表示状態ではなく、その context でシステムが選ぶ edge を示す。独自 toolbar item は適合するものだけ `.axisBehavior(.verticalPreferred)` を候補とし、横配置が必要なものは保持する。compact ドックは既存の標準アクセサリーを使い、バーが縦になる場合の寸法とキーボードとの関係を点検する。[toolbarVerticalEdge の契約](https://developer.apple.com/documentation/swiftui/environmentvalues/toolbarverticaledge)、[縦方向に適応する toolbar item](https://developer.apple.com/videos/play/tech-talks/111462/)
+
+完了条件は、半折り・左右の Split View・内側カメラによる occlusion の各条件で、重要な表示と操作が妨げられないこと。API の未提供 OS や region のない表示でも通常の adaptive 構成が使えること。
+
+### 6 検証と文書を仕上げる
+
+新規のレイアウト判定・状態対応・シークの対象判定に単体テストを設ける。既存 iPhone UI テストの `.phone` だけによる対象判定を見直し、compact の起動状態を明示する。Duo の expanded と開閉移行の UI テストを別に追加する。
+
+macOS／汎用 iOS Simulator をビルドし、`PlayerPlaybackStateTests`、`LazyLyricsLoadingTests`、`EditableMetadataDraftCancellationTests`、`TransformedExportCancellationTests`、`MusicAnalysisTests` と新規テスト、`./scripts/lint.sh` を実行する。UI テストは下表の重要な操作と移行に絞る。現在の CI は macOS のビルド・単体テスト、iOS のビルド、lint を実行しているため、Duo 用のジョブは工程 1 で runtime と開閉の自動化手段が確認できてから Xcode 27.1 を明示して追加する。自動化できない条件は対象を絞った実操作と記録で補い、geometry の模擬テストだけで実際の開閉を検証済みとしない。
+
+日英の docs/iphone-layout と README に対応範囲・配置・必要 SDK を反映し、この Wiki に実測値、判断した閾値、検証結果と未検証条件を追記する。SwiftLint の新しい違反を baseline へ追加しない。
+
+## 操作別の完了条件と確認方法
+
+| 操作・状態 | 完了条件 | 確認方法 |
+| --- | --- | --- |
+| macOS に近い表示 | 開いた横長の全画面でサイドバー・一覧・右情報・シーク・下部 LED／操作が使える | macOS と Duo の同じ曲・設定の画像を比較。パネル矩形、文字とタップ領域も確認 |
+| 音声／動画の再生 | 開閉で曲、キュー、再生／一時停止／停止状態、EQ、音量が保たれ、再生中は時刻と出力が継続する | 再生中・一時停止中・停止中に往復。エンジン出力と時刻の進行を検査し、可聴音源で実機の音切れを確認。動画、調整再生、AirPlay も確認 |
+| シーク | 開閉後のドラッグ完了が別の曲を動かさない | ドラッグ→開閉→曲切替→終了の順序を制御し、対象 ID と位置を検査 |
+| 取り込み | 開閉・分割表示で fileImporter と進捗・エラーが維持され、重複処理されない | ファイル選択中とコピー中に開閉。複数音声／動画、エラーを含む fixture と Files provider を使う |
+| 解析・情報 | 開閉で同じ項目の結果を表示し、前の項目の遅延結果を表示しない | 遅延解析／情報読み込み中に開閉・項目切替・削除を挟み、完了順を入れ替える |
+| 単体／一括メタデータ・歌詞編集 | 草稿と対象が保たれ、保存後の再読み込みで変更と意図した空値が残る | シートとキーボード表示中に開閉、保存／キャンセル／対象削除、再表示を検査 |
+| 調整コピー・AAC・共有書き出し | 開閉で処理をキャンセルせず、結果を一度だけ提示する。共有画面が終了した場合も生成済み出力を失わず再開できる | 既存の遅延 AAC fixture を再利用。名前入力、変換、共有中に開閉し、controller の解体／再提示と出力の寿命を検査 |
+| プレイリスト・削除 | 選択、並べ替え、複数選択が維持され、削除後の保留操作が項目を復元しない | プレイリスト内で往復、選択中／再生中／処理中の項目を削除し、遅延完了も確認 |
+| 分類内の閲覧 | 同じアルバム／アーティスト／ジャンルと一覧位置を開閉後も表示する | 各分類からグループ内部へ移動して開閉し、同じ対象と経路を往復で検査 |
+| 設定・アクセシビリティ | wide の設定が使え、compact へ戻っても保存値を保持。重要操作は 44 pt 以上 | 日英、明暗、LED スタイル、通常／最大文字、VoiceOver、Reduce Motion／Transparency を確認 |
+| 半折り・分割表示 | 左右非対称 safe area、division／occlusion、キーボードで前景が切れない | Device Hub で各 pose と左右分割を操作し、画像と操作領域を保存。実機でも操作 |
+| 既存プラットフォーム | 通常 iPhone、iPad の全画面／狭い窓、macOS の最小窓で主要操作が使える | 既存 IPhoneLayout／LibraryWorkflow／InformationAccessibility、IPadLayout、関連 macOS UI テストを対象指定で実行 |
+
+既存 PhoneLayoutUITestFixture には無音の音声 3 曲、歌詞、プレイリスト、遅延 AAC がある。可聴音源、動画、fileImporter、実ファイル保存後の再読み込み、ヒンジ／カメラ region の確認は追加データまたは実操作を用意する。大量ライブラリでの開閉中には、リストの再構築や同期 I/O を MainActor で追加していないことを確認し、Instruments の hitches／main-thread 計測で応答性を確認する。既存の解析・デコーダーはレイアウト変更で作り直さない。
+
+## 実装前に残っている確認
+
+今回の環境は macOS 27.0.1、Xcode 27.0（27A266a）。Duo の Xcode 27.1 Simulator による pt 寸法、バーの配置、reserved regions はまだ計測していない。sandbox 内の simctl は CoreSimulatorService に接続できなかった。今回ビルド・単体テスト・UI テスト・lint は実行していない。
+
+reservedRegions の公開 API 文書と Tech Talk には、既定で返る region の active／inactive の説明に差がある。実装では API の引数・返る active 状態を明示して扱い、工程 1 で平ら／半折り／カメラ使用時の入力例を確認する。物理解像度、App Store のスクリーンショット寸法、ビューの pt 寸法は区別し、未確認の scale や inset を固定値として使わない。
+
+`tabViewBottomAccessory` が Duo の縦バーにどう対応するかは、調査した公式資料では明示を確認できていない。既存ドックの位置・placement・キーボードとの関係を工程 1 で実測し、適応方法を決める。
+
+複数 scene は既存の対応範囲を先に確認する。表示状態は scene ごとに所有し、App が所有する再生モデルの共有関係は維持する。新規の複数プレイヤー、ヒンジ角による再生操作、外側画面への追加 UI は今回の計画に含めない。

@@ -7,3 +7,4 @@
 - [3000曲規模のライブラリ性能レビュー](https://github.com/log5r/simple-media-player/wiki/Large-Library-Performance-Review)
 - [ライブラリのアートワーク分離とメモリ使用量](https://github.com/log5r/simple-media-player/wiki/Lazy-Library-Artwork)
 - [iPhone の LED Dock レイアウトと検証](https://github.com/log5r/simple-media-player/wiki/iPhone-LED-Dock-Layout)
+- [iPhone Duo 対応の仕様調査と実装計画](https://github.com/log5r/simple-media-player/wiki/iPhone-Duo-Implementation-Plan)
