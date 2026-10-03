@@ -1,0 +1,10 @@
+3000 records; exact current source; Swift6 MainActor default isolation -O; warm median of five after first
+empty/dateAdded: snapshotSync=85.59054ms total=87.82600ms mainPublish=1.18700ms worker=0.92667ms unchangedQuery=0.00010ms unchangedSource=0.30804ms lookup=0.00077ms fourCachedReads=0.00072ms checksum=54024000
+empty/title: snapshotSync=86.10313ms total=116.57967ms mainPublish=1.33500ms worker=29.09454ms unchangedQuery=0.00010ms unchangedSource=0.30449ms lookup=0.00077ms fourCachedReads=0.00072ms checksum=54024000
+empty/artist: snapshotSync=85.72246ms total=110.04408ms mainPublish=1.33525ms worker=22.95683ms unchangedQuery=0.00010ms unchangedSource=0.30498ms lookup=0.00076ms fourCachedReads=0.00073ms checksum=54024000
+search-hit/title: snapshotSync=84.59713ms total=118.27933ms mainPublish=1.32583ms worker=32.01696ms unchangedQuery=0.00010ms unchangedSource=0.30589ms lookup=0.00078ms fourCachedReads=0.00073ms checksum=54024000
+queryChange empty/dateAdded: mainSync=0.00421ms total=2.15338ms mainPublish=1.18229ms worker=0.94975ms
+queryChange empty/title: mainSync=0.00496ms total=30.83713ms mainPublish=1.35163ms worker=29.50296ms
+queryChange empty/artist: mainSync=0.00575ms total=24.40608ms mainPublish=1.43983ms worker=22.94771ms
+queryChange search-hit/title: mainSync=0.00496ms total=33.26042ms mainPublish=1.32513ms worker=31.91292ms
+queryChange search-miss/title: mainSync=0.00458ms total=17.60467ms mainPublish=0.00292ms worker=17.58096ms

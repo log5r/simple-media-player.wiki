@@ -1,0 +1,25 @@
+{
+  "before_commit": "85cbb31e4e170e03f8ebe31069a70f55b605a437",
+  "publication_measurement": "clock recording in benchmark-only copy; production source unchanged",
+  "environment": {
+    "macOS": "27.0 (26A428)",
+    "Xcode": "27.0 (27A266a)",
+    "Swift": "6.4 (swiftlang-6.4.0.34.1)"
+  },
+  "sha256": {
+    "Fixture.swift": "ef9d7141340e7efe762413b911e9abc1f7c0513d8f92a4f26c5876133d0a94f7",
+    "ProjectionBenchmark.swift": "dca1fdedf40d995683730fd62928787b2d175738d36ee03e18c5374a3320efe4",
+    "Stubs.swift": "2d625b85a3774c7cd691b347583ffd86a354bda14c2a74287a31e4f96f11eaee",
+    "after/LibraryListProjection.swift": "8d25ad3314c31088079a822ff218c6511dbde46e5374724f85328ac59dc1c3aa",
+    "after/LibraryListSnapshot.swift": "9a82fa1a006b68b193232c8e8c7f31dbaff08ad8bb3a4a384bb1ea66fc3ea023",
+    "after/Models.swift": "25273fef625fb0c291c4925865378777b9daeeaabfeba6af48b4e4a274d105de",
+    "before/Benchmark.swift": "4f07f508ba50224dc5cf3517b49f15eef8ffa1cf4ffaa5593ee16a67bdcf2783",
+    "before/FourReadsBenchmark.swift": "3ba1a40fb6d2d3ddd63da33f344a43fcb18303352097a24a5efaa277f0996e93",
+    "before/Models.swift": "5cea8925bf1fc940e71bf20cefa21671c397727cc476b6f41700ffb8d8a3f8ff",
+    "extract_sources.py": "a1352a02cdb863148a785a0f1f6829ff1232b246b9b85fd26b7ad8678beb5703",
+    "instrument_publish.py": "c3114d74b7f6b058ad8e072d49ab9355d3ba81bf5408f9dc72f6792a3ebe0530",
+    "instrumented/LibraryListProjection.swift": "1bdfb5e7a282f4601ee73dd51dd74a652914650655f62501ca9a52fe062455d2",
+    "instrumented/PublicationTimings.swift": "ab34ce882890d2a6f1f78c840832a68e096aa1a8144db1da4c1d52248f451e38"
+  },
+  "after_commit": "50cb22b6d8ed1d1e1758bb79a4c2fb8d1419902c"
+}

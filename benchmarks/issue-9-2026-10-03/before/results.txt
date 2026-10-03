@@ -1,0 +1,5 @@
+Environment: macOS 27.0, Xcode 27.0 27A266a, Swift 6 mode -O, HEAD 85cbb31e4e170e03f8ebe31069a70f55b605a437.
+SwiftData in-memory, no artwork or bookmarks; fixture: title pseudo-random, 100 artists, 250 albums; warm median of 5 after initial.
+Single calculation at 3000: dateAdded 5.14 ms, title 63.16 ms, artist 110.33 ms, hit/title 73.97 ms, miss/title 25.76 ms.
+Four desktop reads at 3000: dateAdded 20.43 ms, title 272.57 ms, artist 460.24 ms, hit/title 313.84 ms, miss/title 102.14 ms.
+Measurements exclude SwiftUI body recomputation overhead, rendering, actual pointer/typing interactions.
