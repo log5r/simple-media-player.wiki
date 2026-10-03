@@ -1,0 +1,19 @@
+Actual LibraryAlbum + MediaItem + L10n; -O; Swift 6; default isolation MainActor
+MainActor=true mainThread=true locale=ja_JP
+One warm-up then three timed calls; median milliseconds. Setup/fetch/counting excluded.
+n=3000 distinctArtists=1 comparisons=2999 artist=Artist 0 checksum=24116
+summary first_ms=1.8877 warm_ms=1.7597,1.7149,1.7147 median_ms=1.7149
+grouped1_mainActor first_ms=15.4819 warm_ms=15.1935,16.0113,16.0734 median_ms=16.0113
+grouped2_mainActor first_ms=32.1074 warm_ms=31.7284,32.6367,31.8779 median_ms=31.8779
+n=3000 distinctArtists=100 comparisons=151400 artist=Various Artists checksum=24172
+summary first_ms=34.0379 warm_ms=34.4618,34.4361,33.5104 median_ms=34.4361
+grouped1_mainActor first_ms=48.1751 warm_ms=47.4381,47.1441,47.6480 median_ms=47.4381
+grouped2_mainActor first_ms=97.6724 warm_ms=100.0696,99.5185,98.7300 median_ms=99.5185
+n=3000 distinctArtists=1000 comparisons=1500500 artist=Various Artists checksum=24172
+summary first_ms=361.5826 warm_ms=350.2246,361.9517,372.3065 median_ms=361.9517
+grouped1_mainActor first_ms=373.6726 warm_ms=378.7490,369.3086,374.3750 median_ms=374.3750
+grouped2_mainActor first_ms=751.6849 warm_ms=752.3202,750.9210,749.2358 median_ms=750.9210
+n=3000 distinctArtists=3000 comparisons=4498500 artist=Various Artists checksum=24172
+summary first_ms=1093.9683 warm_ms=1093.1497,1134.7348,1086.1830 median_ms=1093.1497
+grouped1_mainActor first_ms=1100.5220 warm_ms=1103.7290,1104.2360,1104.0867 median_ms=1104.0867
+grouped2_mainActor first_ms=2208.5387 warm_ms=2214.2131,2197.5327,2203.8897 median_ms=2203.8897

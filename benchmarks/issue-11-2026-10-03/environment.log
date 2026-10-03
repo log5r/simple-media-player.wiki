@@ -1,0 +1,12 @@
+Xcode 27.0
+Build version 27A266a
+swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+Target: arm64-apple-macosx27.0.0
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+arm64
+a20e164424fa1ade8467cb674969b7d6275840250a422949194d4f611d76e756  tmp/issue11-benchmark/export/before/LibraryAlbum.swift
+dfe353eeba2d512025dadc86010d0a7bde653e3f4ae3904beaeca7ad21ba4e77  tmp/issue11-benchmark/export/after/LibraryAlbum.swift
+cf3f89356f82548cea459a8902c556dff694e932d0bc8363bd96befb92f33f8a  tmp/issue11-benchmark/export/before/MediaItem.swift
+cf3f89356f82548cea459a8902c556dff694e932d0bc8363bd96befb92f33f8a  tmp/issue11-benchmark/export/after/MediaItem.swift
