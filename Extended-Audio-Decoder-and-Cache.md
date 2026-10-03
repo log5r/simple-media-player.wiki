@@ -2,6 +2,8 @@
 
 Issue #4（WMA、WavPack、APE、Musepack）で確認した設計と検証方法。実装と対応範囲はリポジトリの `docs/extended-audio-formats.ja.md` を参照。
 
+2026-10-03のIssue #13修正では、取り込み時のPCM書き込みを廃止し、キャッシュの排他範囲を変更した。現在の設計と容量超過バッチの比較は[拡張音声の取り込み検証とPCMキャッシュ生成](https://github.com/log5r/simple-media-player/wiki/Extended-Audio-Cache-Import-Optimization)を参照。以下はIssue #4時点の経緯を含む。
+
 ## デコーダーの選択
 
 - WavPack、Monkey's Audio、Musepackは [SFBAudioEngine](https://github.com/sbooth/SFBAudioEngine) 0.14.0 の `AudioDecoder` で、出力PCMを `AVAudioFile` に書く。

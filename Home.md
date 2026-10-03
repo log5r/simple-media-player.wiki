@@ -3,6 +3,7 @@
 - [Ogg Vorbis の読み込み検証（iOS 27）](https://github.com/log5r/simple-media-player/wiki/Ogg-Vorbis-Readability-on-iOS-27)
 - [CI の単体テスト失敗（exit code 65）](https://github.com/log5r/simple-media-player/wiki/Xcode-Project-CI)
 - [追加音声形式のデコーダーとキャッシュ](https://github.com/log5r/simple-media-player/wiki/Extended-Audio-Decoder-and-Cache)
+- [拡張音声の取り込み検証とPCMキャッシュ生成](https://github.com/log5r/simple-media-player/wiki/Extended-Audio-Cache-Import-Optimization)
 - [3000曲規模のライブラリ性能レビュー](https://github.com/log5r/simple-media-player/wiki/Large-Library-Performance-Review)
 - [ライブラリのアートワーク分離とメモリ使用量](https://github.com/log5r/simple-media-player/wiki/Lazy-Library-Artwork)
 - [iPhone の LED Dock レイアウトと検証](https://github.com/log5r/simple-media-player/wiki/iPhone-LED-Dock-Layout)
