@@ -2,7 +2,7 @@
 
 iPhone Duo を開いた全画面では、macOS 版と同じ「サイドバー、一覧、歌詞／情報、シークバー、LED と再生操作」の構成を目標にする。閉じた画面では既存のタブ、再生ドック、デッキを使う。表示の切り替え中も、再生、ライブラリの選択、編集、書き出しを継続できるようにする。
 
-2026 年 10 月 3 日の調査に基づく実装前の計画。アプリの調査対象は [3a8d74d](https://github.com/log5r/simple-media-player/tree/3a8d74d7778fc2dd5440b095763a9f3313133b96)。今回アプリのソースは変更していない。以下の配置と工程は本アプリ向けの設計案であり、Apple が指定するアプリ構成ではない。
+以下の仕様・工程は 2026 年 10 月 3 日の調査に基づく実装前の計画。アプリの調査対象は [3a8d74d](https://github.com/log5r/simple-media-player/tree/3a8d74d7778fc2dd5440b095763a9f3313133b96)。配置と工程は本アプリ向けの設計案であり、Apple が指定するアプリ構成ではない。実装後の実測値、検証結果と未検証条件は、末尾の「実装記録（2026 年 10 月 4 日）」に追記した。
 
 ## Apple の仕様と設計への影響
 
@@ -140,7 +140,7 @@ macOS／汎用 iOS Simulator をビルドし、`PlayerPlaybackStateTests`、`Laz
 
 既存 PhoneLayoutUITestFixture には無音の音声 3 曲、歌詞、プレイリスト、遅延 AAC がある。可聴音源、動画、fileImporter、実ファイル保存後の再読み込み、ヒンジ／カメラ region の確認は追加データまたは実操作を用意する。大量ライブラリでの開閉中には、リストの再構築や同期 I/O を MainActor で追加していないことを確認し、Instruments の hitches／main-thread 計測で応答性を確認する。既存の解析・デコーダーはレイアウト変更で作り直さない。
 
-## 実装前に残っている確認
+## 調査時点で残っていた確認
 
 今回の環境は macOS 27.0.1、Xcode 27.0（27A266a）。Duo の Xcode 27.1 Simulator による pt 寸法、バーの配置、reserved regions はまだ計測していない。sandbox 内の simctl は CoreSimulatorService に接続できなかった。今回ビルド・単体テスト・UI テスト・lint は実行していない。
 
@@ -149,3 +149,66 @@ reservedRegions の公開 API 文書と Tech Talk には、既定で返る regio
 `tabViewBottomAccessory` が Duo の縦バーにどう対応するかは、調査した公式資料では明示を確認できていない。既存ドックの位置・placement・キーボードとの関係を工程 1 で実測し、適応方法を決める。
 
 複数 scene は既存の対応範囲を先に確認する。表示状態は scene ごとに所有し、App が所有する再生モデルの共有関係は維持する。新規の複数プレイヤー、ヒンジ角による再生操作、外側画面への追加 UI は今回の計画に含めない。
+
+## 実装記録（2026 年 10 月 4 日）
+
+この節は、上記の計画に沿って行った実装と検証を記録する。調査時点の基準は `3a8d74d7778fc2dd5440b095763a9f3313133b96`。アプリの変更は作業ツリーに反映し、公開リリースや実機での検証は行っていない。
+
+### 実装した表示と状態管理
+
+`MainView` の構成を端末の `.phone` 判定から horizontal size class と局所寸法による判定へ変更した。compact は既存のタブ・再生ドック・デッキ、regular はサイドバー・一覧・歌詞／情報・シークバー・下部パネルを使う。iOS のサイドバーは基準 200 pt。一覧と詳細の領域に幅 620 pt・高さ 300 pt 以上があるときは幅 240 pt の詳細を横に置く。最大文字サイズや狭い領域では詳細をシートに移し、高さ 430 pt 未満では EQ も呼び出し式にする。保存済みの表示設定は書き換えない。
+
+下部の iOS パネルは、LED と操作群の必要幅から配分と段組を決める。再生・調整・音量・シークの操作領域を 44 pt 以上にし、空間が足りない場合はスクロールで操作を残す。iOS 27.1 の active な division／occlusion と margins を局所座標で避ける。デッキの Display ページに置く `ArrangementView` は NavigationStack の内側、各 ScrollView の外側に限定した。標準バーには適合する toolbar group の縦配置優先を指定した。iOS 27.0 の fallback と macOS の従来の寸法・ネイティブ操作を保つ。
+
+レイアウト分岐の上に `LibraryBrowsingState` を保持し、分類、分類内のグループ、プレイリストの経路、検索・フィルター・ソート、選択、複数編集、可視項目のスクロール位置を共有する。情報・歌詞・複数編集・設定・書き出し名・inline アートワーク拡大は安定した親から提示する。アートワークや編集の対象がライブラリから削除された場合は保留対象も解除する。アルバム内の再生順を compact／expanded で共通化し、分類内の書き出しも現在表示しているグループだけを対象にした。
+
+二軸スクロールの一覧は初期位置と項目復元を `.topLeading` にした。`.top` で幅の広い行の横中央まで合わせると、先頭の曲名列が表示領域の左へ隠れるためである。
+
+`PlayerViewModel` は開閉で作り直さない。シークは開始時の項目 ID と再生世代を照合し、停止・項目切り替え・同じ曲の再読み込み・失敗後の古い完了を拒否する。動画の読み込み完了にも世代を照合する。音声エンジンのリセットは動画の読み込みを無効にしない。後者は修正前の失敗と修正後の成功を単体テストで確認した。
+
+共有の一時ファイルは `SharedExportSession` が所有する。activity controller の解体と共有完了を分け、解体時にはファイルを保持する。再提示後の古い completion は提示 ID で拒否する。共有画面がシステムによって閉じられた場合は、もう一度 Export を選ぶと既存の出力を共有できる。名前入力は iOS の標準 NavigationStack とツールバーへ移し、キーボード表示中も Cancel／Export に到達できるようにした。
+
+README と iPhone の説明を日英で更新し、`docs/iphone-duo.md` と `docs/iphone-duo.ja.md` に配置・状態所有・再現手順をまとめた。CI は各コマンドの `DEVELOPER_DIR` を使って iOS 27.1 以降の SDK を持つ Xcode を選ぶ。端末名や未確認の Info.plist キーは追加していない。SwiftLint の baseline は変更していない。
+
+### 実測した Duo の表示
+
+Xcode 27.1 Beta（27A9269）、iOS 27.1 Simulator、macOS 27.0.1 を使用した。下表は物理解像度ではなく `MainView` の content 領域の pt 寸法である。標準バーと safe area によって、シーン全体の寸法より小さくなる。
+
+| 実際の姿勢・表示 | content 領域 | size class | 観測 |
+| --- | --- | --- | --- |
+| Open・横長 | 867 × 635 pt | regular／regular | サイドバー・一覧・右詳細を同時表示。下にシークと LED／操作。bottom inset 34 pt、trailing inset 84 pt |
+| Open・縦長 | 669 × 835 pt | regular／regular | 詳細は呼び出し式。補助パネルを縮退。top inset 82 pt、bottom inset 34 pt |
+| Closed・縦長 | 382 × 644 pt | compact／regular | タブ・再生ドックへ切り替え。division は空。縦バーによる trailing inset 84 pt |
+| Closed・横長 | 594 × 432 pt | compact／compact | compact を維持。標準タブバーは縦配置 |
+| Book・横長 | 867 × 635 pt | regular／regular | active division は x 455.5 pt・幅 40 pt・高さ 669 pt、左右 margins 各 20 pt |
+
+これらの値は観測例であり、レイアウト条件に埋め込んでいない。active 状態は `.includeInactive` で取得した region から明示的に絞る。
+
+### 検証結果
+
+| 検証 | 結果と範囲 |
+| --- | --- |
+| iOS 27.1 SDK／macOS ビルド | 成功。Duo Simulator 向けと通常 iPhone／iPad の iOS 27.0 runtime 向けもコンパイル可能。macOS は Xcode 27.1 Beta と 27.0 の両方でビルド・リンク成功 |
+| 最終の関連単体テスト | 48 test definitions・parameter を含む 60 実行が成功。LibraryLayoutPolicy、LibraryBrowsingState、AdaptiveBottomPanel、PlayerPlaybackGeneration、SharedExportSession、PlayerPlaybackState、Localization |
+| 既存の関連回帰テスト | PlayerViewModel、ライブラリ projection／検索・ソート、遅延歌詞、設定、列表示などの対象試験が成功。MusicAnalysis と EditableMetadataDraftCancellation も成功 |
+| 変換・キャンセル | `TransformedExportCancellationTests` は `-parallel-testing-enabled NO` で 10 definitions・14 実行が成功。既定の並列では renderer の 5 秒 gate が期限切れになる。無変更の基準 HEAD でも同じ並列失敗を再現し、基準と現行の逐次実行は両方成功した。今回の UI 差分を必要原因としない既存の試験条件の問題 |
+| 通常 iPhone・iOS 27.0 | UI 7 件成功。日英のデッキ、キーボード表示中の日英の書き出し名、共有、設定と複数編集、デッキを閉じた後の遅延 AAC 結果 |
+| iPad・iPadOS 27.0 | 標準レイアウト・設定と最大アクセシビリティ文字での UI 2 件、実際の UIActivityViewController 解体／再生成による出力保持の単体 1 件が成功 |
+| Duo の通常操作 | expanded 設定と、検索で絞った compact プレイリスト内の曲移動の UI 試験が成功。実画面で 3 列と先頭の曲名列・再生 LED を確認 |
+| Duo の実開閉・音声再生 | Open→Closed→Book→Open を Device Hub で操作。DEBUG の可聴 fixture を一度だけ再生し、毎秒の状態を記録。同一項目 ID、3 曲の queue、generation 1、pitch 0、rate 1、volume 0.75、playing true を保持。Closed 61.4 秒→Book 90.2 秒→Open 114.2 秒へ進行し、左右 RMS は各姿勢で約 0.574〜0.575。実際の compact／regular と division の active 状態の変化も同じログで確認。Track 1 の 174 サンプルでは同一対象・設定を保持し、時刻は単調増加した |
+| Duo の実回転・音声再生 | Device Hub の実回転で 669 × 835 pt→867 × 635 pt の変化を確認。同一 Track 2・generation 2 と正の左右 RMS を保持。Track 1→2 の自然曲送りは 180 秒の終端で回転前に発生したもので、回転による再読み込みではない |
+| lint・差分 | `scripts/lint.sh --quiet` と `git diff --check` 成功。既存 warning は残るが、新しい UI ファイルの違反や baseline 追加はない |
+
+開閉の音声確認は、自動 UI runner の入力制約を避けるため、DEBUG 専用の `--ui-testing-duo-autoplay-probe` を使った。`--ui-testing-phone-layout` と併用した場合だけ fixture の先頭曲を一度再生し、毎秒 JSON を stdout に出す。`--ui-testing-audible-layout` と `--ui-testing-duo-long-playback` で可聴音声 180 秒を生成する。通常の起動と Release ビルドには影響しない。これは実際の開閉による再生状態と出力の確認であり、UI からの再生開始操作を確認する試験とは区別する。
+
+### 残る検証条件とテスト環境の制約
+
+Xcode 27.1 Beta の Duo Simulator は、`XCUIDevice.orientation` が成功を通知しても実表示が回転しない場合があった。実表示と accessibility 座標の不一致を避け、interactive モードではこの代入を行わず Device Hub の実回転を待つ。標準 toolbar の overflow menu は元の accessibility identifier を保持しないため、UI 試験では native menu の label も使う。
+
+Device Hub の CUA 操作は UI runner の待機中に `noWindowsAvailable` や古い element ID のエラーになる場合があり、折り姿勢の UI 試験は成功としていない。Duo の実キーボード入力中の歌詞・書き出し名草稿の開閉、分類内の開閉と閲覧位置、動画・全画面表示、Files provider 選択中、変換中、一時停止中・停止中の実開閉は、追加の実操作確認が必要である。状態対応・対象削除・共有 controller の再生成・古いシーク対象の拒否は単体試験で確認した範囲とする。
+
+macOS の対象 UI 2 件は、Xcode 27.1 Beta と 27.0 の両方で runner が接続前に約 332〜336 秒で終了し、TestCase 自体を開始できなかった。OS 権限や署名設定の変更は行っていない。macOS のビルド・単体テスト成功を UI 操作の成功とは扱わない。
+
+Duo 実機での可聴音切れ、AirPlay、左右の Split View・動画との上下分割、内側カメラ使用中の occlusion、VoiceOver／Reduce Motion／Transparency、Instruments の MainActor・hitches 計測は未実施。予約領域の矩形計算は単体試験を通したが、これらの実表示条件の代わりにはならない。
+
+最終の Open 横長画像は作業環境の `.build/DuoValidation/iphone-duo-open-landscape.png`、実姿勢と再生の診断ログは `duo-probe-closed.log`／`duo-probe-book.log`／`duo-probe-open-restored.log` に保存した。再現のコマンドと追加の確認方法は日英の Duo ドキュメントを参照する。
