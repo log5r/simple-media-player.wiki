@@ -254,3 +254,31 @@ Portrait の Close は、Button の外側だけに高さを付ける実装では
 実回転の最初の試行では、Landscape の一覧保持まで成功したが、Device Hub の一時的な `noWindowsAvailable` と再取得の遅延により Portrait に戻す操作が 45 秒の待機期限を超えた。往復ケースだけ操作者の待機を 120 秒にして再実行し、両方向と一覧操作の最後まで成功した。ほかの回転ケースの待機時間は変更していない。
 
 今回の集中 UI テストは、root の安全領域と画面座標が一致する Open／Book を対象にした。領域内に active な occlusion がある場合、複数または横方向以外の active division がある場合は別ケースが必要であり、skip する。これらの矩形処理は単体テストの確認範囲にとどめる。実機での音切れ、実際の AirPlay 接続、VoiceOver と最大文字での全操作は今回の確認には含めない。毎秒の再生診断と正の RMS だけで実機の可聴品質を確認済みとはしない。
+
+## 音量行と出力ボタンの外観修正（2026 年 10 月 4 日）
+
+この節は `9a92622`（デザインアップデート）を基準にした追加変更の記録である。前節の幅 188 pt 以下という音量行の制約を撤去し、展開した Duo の縦横で音量バーが残りの幅を使うようにした。ミュートと出力先のボタンは 44 × 44 pt を維持し、音量行の右端に固定する。ボタン群の幅を固定し、音量側に `.frame(maxWidth: .infinity)` を付けることで、左右に余った空間をバーへ配分する。ボタン同士の間隔とパネルの内側余白は残す。
+
+展開した操作部は通常 iPhone の丸いミュートボタンを共用せず、音量の増減と同じ四角い部品を使う。背景は既存の `normalButtonFill`、角丸 3 pt、輪郭線 1 pt、影は半径 2 pt・下方向 1 pt とし、出力先にも同じ装飾を付けた。音量増減の長押し反復は維持し、ミュートには反復を付けない。既存の Mute／Unmute と音量値のアクセシビリティ文言を使い、日英の Duo ドキュメントも更新した。
+
+出力先は既存の `IPhoneRoutePicker`／`AVRoutePickerView` を使い続ける。Apple の仕様では、このビュー自体がボタンであり、タップでシステムの受信機選択を提示する。そのため新たな Button や独自ジェスチャーで囲まず、SwiftUI の背景・輪郭・影だけを足す。輪郭 overlay は `.allowsHitTesting(false)`、アクセシビリティは `.contain` とし、内部の標準操作を残した。[AVRoutePickerView の仕様](https://developer.apple.com/documentation/avkit/avroutepickerview)
+
+適用先は `AdaptiveBottomControlsView` を使う root の展開画面と全画面デッキである。通常 iPhone／Closed の円形コントロールと macOS の操作部は変更していない。iPad の `.ledHalf` 表示も同じ部品を使うため、音量幅と音量増減の影が反映される。
+
+### 修正後の確認
+
+Xcode 27.1 Beta（27A9269）を使用した。Duo の UI テストは Device Hub で実際の向き・姿勢を選んでから実行した。
+
+| 確認 | 結果と範囲 |
+| --- | --- |
+| Duo Open・Landscape | `testLandscapeLEDConsumesRightHalf` 成功（24.434 秒）。LED の右半分配置、音量行の左右端、音量→ミュート→出力先の間隔、44 pt のボタンとスライダーを確認 |
+| Duo Book・Portrait | `testPortraitVisualsStayAboveControlsAndLibraryReturns` 成功（31.212 秒）。上半分の LED／メーターと下半分の操作部、音量行の左右端と間隔、44 pt の操作領域、Library／Settings からの復帰と再生状態を確認 |
+| 関連単体テスト | `AdaptiveBottomPanelTests` の 13 tests・1 suite が成功。幅の境界と操作行の配分を確認 |
+| macOS | ビルド成功 |
+| lint・差分 | `scripts/lint.sh --quiet` と `git diff --check` 成功。既存 warning 42 件。baseline 変更なし |
+
+Book の小数座標では 44 pt のフレームが `43.99999999999999` と返ることがあった。UI テストの最小寸法判定に 0.001 pt の浮動小数点誤差許容を加えた。実装のフレームと 44 pt の目標寸法は変更していない。音量行の幅は従来の上限検証から、パネルの内側左端・右端と各操作の間隔を検証する方式へ変えた。
+
+手動操作では Book・Portrait のミュート／解除と、伸ばした音量バーの左端 0・右端 1 を再生状態ログで確認した。Open・Landscape／Portrait の画面も確認し、終了時には確認用再生を一時停止した。標準の AirPlay ボタンがアクセシビリティ階層内に残ることも確認した。ただしシミュレーターでボタンを押しても受信機選択画面は表示されず、装飾を変更していない Closed の同じ標準ボタンでも同様だった。この比較だけでは原因は確定できず、受信機選択画面の提示と実機の AirPlay 接続は未確認である。
+
+結果は `/private/tmp/DuoControlsPolishLandscapeUITests.xcresult`、`DuoControlsPolishPortraitUIComplete.xcresult`、`DuoControlsPolishUnitTestsComplete.xcresult` に保存した。出力先の 44 pt フレームやアクセシビリティ階層の検証は、受信機選択画面の提示や実際の AirPlay 接続の確認とは区別する。
