@@ -14,7 +14,9 @@
 
 依存 SDK 自身の申告は別に確認する。解決済みの SFBAudioEngine 0.14.0 は `fstat`／`mach_absolute_time`、CXXMonkeysAudio 12.13.0 は `stat` を使用し、確認したパッケージには manifest がない。アプリ本体の申告を SDK の申告の代わりにしない。SDK 側の申告、最終リソース、Organizer の Privacy Report と Validate の結果をそろえる。[Manifest の追加](https://developer.apple.com/documentation/bundleresources/adding-a-privacy-manifest-to-your-app-or-third-party-sdk)
 
-この2つはソースから静的リンクする Swift package である。固定 revision の source snapshot に最小パッチを加え、対象の Clang／C++ target 自身が manifest を resource として所有する方法を準備した。Xcode 27 の SwiftPM で、改変した CXXMonkeysAudio の MAC target の Release ビルドが成功し、生成された resource bundle 内の manifest が入力と一致した。SFBAudioEngine の package 宣言は確認したが、アプリへの適用、iOS、全体の再 Archive は未実施。アプリが独自に SDK 名の bundle を置く方法で申告済みとは扱わない。
+この2つはソースから静的リンクする Swift package である。固定 revision の source snapshot に最小パッチを加え、対象の Clang／C++ target 自身が manifest を resource として所有する構成を組み込んだ。既存の音声処理ソースは固定した上流と byte 単位で一致し、変更は2件の Package.swift と2件の manifest に限る。macOS／iOS の Release Archive と配布用 pkg／IPA に、アプリ本体と SDK 2件の計3 manifest が含まれ、各ソースと内容が一致した。アプリが独自に SDK 名の bundle を置く方法で申告済みとは扱わない。
+
+ビルドには SimpleMediaPlayer.xcworkspace を使う。project と Vendor/SFBAudioEngine を同じ workspace に参照させ、既存の remote package を同名の local package で置き換える。SFBAudioEngine から CXXMonkeysAudio を相対 path で参照する。解決ログとコンパイル元が Vendor 配下であることを確認し、元の23件の pin 情報が変わっていないことを照合した。start.sh、lint.sh、CI、日英 README のビルド・Archive 手順も workspace に統一した。[Apple の local package override](https://developer.apple.com/documentation/xcode/editing-a-package-dependency-as-a-local-package)
 
 日英のポリシー原稿と、設定から読めるオフライン表示を準備した。曲の削除はアプリ管理用のコピーと曲情報を対象とするが、音楽解析キャッシュ・音量測定結果・設定まで一括削除する操作ではない。TestFlight によるクラッシュ・利用情報の共有も、アプリ独自のメディア送信とは分けて説明する。外部審査前に原稿を確認して公開 URL を用意する。[TestFlight とプライバシー](https://www.apple.com/legal/privacy/data/en/test-flight/)
 
@@ -45,3 +47,7 @@ macOS の Music の SDEF は `com.apple.Music.library.read` を公開し、既�
 Developer Portal の Bundle ID 登録と、App Store Connect のアプリレコード作成は別の操作である。アプリの表示名は登録時の検証で重複が判明することがある。名前のエラーでは Bundle ID まで変更せず、表示名を決めて登録を再開する。
 
 開発証明書と開発 profile で署名した Release Archive は、配布時の再署名に使えるが、それ自体は App Store Connect 向けの配布パッケージではない。署名の Team、Bundle ID、profile の期限・種別、get-task-allow、組み込み framework の署名を確認し、App Store Connect 用に export した最終成果物を再確認する。制限された実行環境では codesign の信頼検証が失敗する場合があるため、信頼情報を読める環境での再確認と、実際の署名不良を区別する。
+
+今回の両 platform のローカル export は App Store Connect 用の配布署名で成功した。macOS の installer 署名と、取り出した本体・19 framework の署名、profile、アプリ識別子を確認した。iOS IPA では配布 profile、get-task-allow=false、開発用端末一覧の不在、本体・19 framework の署名を確認した。両者の3 manifest は再署名後もソースと一致した。export 成功は Apple サーバーによる Validate／Upload、輸出申告の受理、TestFlight 審査の成功を意味しない。
+
+SDK 組み込み後の macOS の既存 LocalizationTests、ExtendedAudioSourceTests、ExtendedAudioValidationTests は24件成功し、失敗・skipはなかった。APE decode、WavPack metadata、前置 ID3v2、部分出力後の破損検出など、関連する既存の確認経路を対象にした。lint は既存警告43件で成功し、baseline を増やしていない。iOS の実機操作、署名済み Sandbox の Music／外部 LAME、他 SDK 全体の申告・ライセンス・暗号化分類は別に確認する。
