@@ -14,6 +14,8 @@
 
 依存 SDK 自身の申告は別に確認する。解決済みの SFBAudioEngine 0.14.0 は `fstat`／`mach_absolute_time`、CXXMonkeysAudio 12.13.0 は `stat` を使用し、確認したパッケージには manifest がない。アプリ本体の申告を SDK の申告の代わりにしない。SDK 側の申告、最終リソース、Organizer の Privacy Report と Validate の結果をそろえる。[Manifest の追加](https://developer.apple.com/documentation/bundleresources/adding-a-privacy-manifest-to-your-app-or-third-party-sdk)
 
+この2つはソースから静的リンクする Swift package である。固定 revision の source snapshot に最小パッチを加え、対象の Clang／C++ target 自身が manifest を resource として所有する方法を準備した。Xcode 27 の SwiftPM で、改変した CXXMonkeysAudio の MAC target の Release ビルドが成功し、生成された resource bundle 内の manifest が入力と一致した。SFBAudioEngine の package 宣言は確認したが、アプリへの適用、iOS、全体の再 Archive は未実施。アプリが独自に SDK 名の bundle を置く方法で申告済みとは扱わない。
+
 日英のポリシー原稿と、設定から読めるオフライン表示を準備した。曲の削除はアプリ管理用のコピーと曲情報を対象とするが、音楽解析キャッシュ・音量測定結果・設定まで一括削除する操作ではない。TestFlight によるクラッシュ・利用情報の共有も、アプリ独自のメディア送信とは分けて説明する。外部審査前に原稿を確認して公開 URL を用意する。[TestFlight とプライバシー](https://www.apple.com/legal/privacy/data/en/test-flight/)
 
 ## 実際のバイナリと配布条件
@@ -21,6 +23,8 @@
 固定した全23パッケージの revision を解決済みキャッシュと照合した。新たに24件のライセンス文書を準備したが、文書の同梱だけで LGPL／MPL の条件が完了するとは判断しない。実際に配るバイナリと一致するソース、パッチ、ビルド手順、利用者への告知、改変・再リンクに関する提供方法をそろえる。特に tta-cpp は LGPL 3 であり、署名付き配布方法に対して条件を検討する。[FFmpeg の配布条件](https://ffmpeg.org/legal.html)、[固定した tta-cpp のライセンス](https://github.com/sbooth/tta-cpp-binary-xcframework/blob/b68cf8a127936434cae93aa2c613d4b47eb34de4/LICENSE.txt)
 
 FFmpegBuild 3.6.0 の macOS／iOS バイナリでは、AES、DES、RC4 等の関数を確認した。ビルド設定の `--disable-network` やアプリ本体の SHA256 使用だけでは、含まれる暗号化処理を分類できない。関数の存在は非免除という結論にも直結しないため、配布地域・用途・SDK の情報を使って輸出申告を確定してから `ITSAppUsesNonExemptEncryption` を設定する。[Apple の輸出コンプライアンス](https://developer.apple.com/help/app-store-connect/manage-app-information/overview-of-export-compliance/)
+
+アプリの FFmpeg 経路は ASF signature を確認した WMA 入力で、復号鍵を渡していない。FFmpeg n8.1.3 の ASF 復号呼び出しは、入力 context に20バイトの鍵がある場合に限られる。ただし利用経路の確認と、同梱する暗号機能の申告は別であり、通常の WMA 再生だけを根拠に免除を決めない。[FFmpeg の ASF 実装](https://github.com/FFmpeg/FFmpeg/blob/n8.1.3/libavformat/asfdec_f.c)
 
 macOS の Music の SDEF は `com.apple.Music.library.read` を公開し、既存の scripting-targets はこれと一致する。一時例外を外せるかは、署名済み Sandbox アプリで Music の起動・一致曲・空ライブラリ・許可・拒否を試して判断する。現在は例外を維持し、読み取る項目と操作を審査メモに記載した。外部 LAME のパスに実行ファイルがあることも、Sandbox 下での MP3 変換成功を保証しないため、配布版とクリーンな Mac で別に確認する。
 
@@ -35,3 +39,9 @@ macOS の Music の SDEF は `com.apple.Music.library.read` を公開し、既�
 - 配布署名後の `embedded.provisionprofile`／`embedded.mobileprovision`。署名前の検証用 Archive はアップロード用として扱わない。
 
 新規インストール時はライブラリが空なので、ログイン不要の審査サンプル URL と取り込み手順を用意する。準備した合成 WAV／M4A／MP4 は取り込み・再生・シーク用で、音楽の KEY／BPM 精度を評価する素材ではない。
+
+## 登録・署名で区別する状態
+
+Developer Portal の Bundle ID 登録と、App Store Connect のアプリレコード作成は別の操作である。アプリの表示名は登録時の検証で重複が判明することがある。名前のエラーでは Bundle ID まで変更せず、表示名を決めて登録を再開する。
+
+開発証明書と開発 profile で署名した Release Archive は、配布時の再署名に使えるが、それ自体は App Store Connect 向けの配布パッケージではない。署名の Team、Bundle ID、profile の期限・種別、get-task-allow、組み込み framework の署名を確認し、App Store Connect 用に export した最終成果物を再確認する。制限された実行環境では codesign の信頼検証が失敗する場合があるため、信頼情報を読める環境での再確認と、実際の署名不良を区別する。
