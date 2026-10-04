@@ -282,3 +282,41 @@ Book の小数座標では 44 pt のフレームが `43.99999999999999` と返�
 手動操作では Book・Portrait のミュート／解除と、伸ばした音量バーの左端 0・右端 1 を再生状態ログで確認した。Open・Landscape／Portrait の画面も確認し、終了時には確認用再生を一時停止した。標準の AirPlay ボタンがアクセシビリティ階層内に残ることも確認した。ただしシミュレーターでボタンを押しても受信機選択画面は表示されず、装飾を変更していない Closed の同じ標準ボタンでも同様だった。この比較だけでは原因は確定できず、受信機選択画面の提示と実機の AirPlay 接続は未確認である。
 
 結果は `/private/tmp/DuoControlsPolishLandscapeUITests.xcresult`、`DuoControlsPolishPortraitUIComplete.xcresult`、`DuoControlsPolishUnitTestsComplete.xcresult` に保存した。出力先の 44 pt フレームやアクセシビリティ階層の検証は、受信機選択画面の提示や実際の AirPlay 接続の確認とは区別する。
+
+## PR #21 の検索・閲覧状態・一括編集のレビュー対応（2026-10-04）
+
+比較元は [PR #21](https://github.com/log5r/simple-media-player/pull/21) の `8e693a537e888d1c80bd283313f9caab469f92df`、修正は [`8803ace`](https://github.com/log5r/simple-media-player/commit/8803ace)。追加された3件の指摘はいずれもコードと再現条件に合致していた。
+
+### Search タブの条件の適用範囲
+
+[検索条件の指摘](https://github.com/log5r/simple-media-player/pull/21#discussion_r4175589760)では、Search に入力した検索語や詳細フィルタが、Library・分類・Videos・Playlists の一覧にも適用されていた。これらのタブには検索条件の入力欄や有効な条件の表示がないため、タブを切り替えると曲が理由なく消えたように見える。
+
+共通の一覧生成処理に `isSearch` を戻し、Search の呼び出しだけで保存した検索語とフィルタを渡す。その他の一覧には空条件を渡す。検索条件自体は閲覧状態に保持するため、Search に戻ると以前の検索結果を再表示できる。iPad・macOS の検索欄を持つ詳細一覧の処理は変更していない。
+
+### プレイリストのルートと共有選択
+
+[選択状態の指摘](https://github.com/log5r/simple-media-player/pull/21#discussion_r4175589765)では、プレイリストから戻ってナビゲーション経路が空になっても、共有選択が前のプレイリストを指したままだった。コンパクト表示ではルート一覧が見える一方、展開表示では共有選択から前のプレイリストを再表示する。
+
+プレイリスト経路から選択を設定する処理を共通化し、空経路の場合は既存の削除時と同じ `.library(.allSongs)` に戻す。この処理を「戻る」操作と保存経路のない Playlists タブの選択に適用する。Library 側の保存経路は維持し、そのタブに戻った際に以前の分類とグループを復元する。
+
+### 一部削除された一括編集の対象
+
+[一括編集の指摘](https://github.com/log5r/simple-media-player/pull/21#discussion_r4175589771)では、対象が全件削除された場合にだけ編集セッションを閉じていた。別の scene から一部を削除した場合、セッションに削除済みモデルが残り、選択件数と保存対象も古いままになる。
+
+対象が1件でもライブラリから消えたら編集セッションを閉じる。macOS と iOS の編集シートは対象配列を値として受け取るため、セッションを終了することで画面内に保持した対象も破棄する。削除の判断には全ライブラリの Query を使い、検索やレイアウト変更によって一覧の射影が一時的に空になっても編集セッションを終了しない。シート終了時には既存の処理で複数選択をリセットする。
+
+### 回帰確認と確認範囲
+
+Xcode 27.1 Beta（27A9269）を使用した。macOS の関連単体テスト33件が成功し、選択状態・検索とソート・一覧の非同期更新を確認した。追加した3件の状態テストは、比較元の実装に戻すと共有選択の残留2件と一括編集セッションの残留1件で失敗し、修正後は成功した。
+
+検索語の UI 回帰テストも比較元で実行した。Search で1曲に絞ってから All Songs に切り替えると Track 1 が存在せず失敗し、修正後は全3曲を確認できた。詳細フィルタでも、All Songs・Albums のグループ・Playlist で全3曲を表示し、Search に戻った際の条件と結果の保持を確認した。
+
+共通状態の単体テスト15件は、iPhone Duo（iOS 27.1）と iPad Pro 11-inch（M5、iOS 27.0）の双方で成功した。Duo の対象 UI テスト4件もすべて成功し、検索語・詳細フィルタの適用範囲と条件保持、検索後のプレイリスト並べ替え、プレイリストから実際に戻った後の共有選択・空経路・タブの維持を確認した。macOS・iOS のアプリ本体とテストターゲットのビルドも成功した。
+
+再確認では、macOS に `LibraryBrowsingStateTests`・`LibrarySearchAndSortTests`・`LibraryListProjectionTests`、iPhone／iPad に `LibraryBrowsingStateTests` を指定する。Duo の UI は `IPhoneSearchScopeUITests` と `DuoBrowsingUITests/testCompactPlaylistMovesTheDisplayedTrackAfterSearching`・`testCompactPlaylistBackClearsTheExpandedDestination` を指定する。テストを含む修正コミットから `xcodebuild test` を実行し、`-parallel-testing-enabled NO -collect-test-diagnostics never` を使用した。
+
+SwiftLint 0.65.1 は変更した5ファイルで指摘0件。全体ではエラー0件・変更していないファイルの既存警告42件で、baseline は変更していない。差分と関連呼び出し元の独立レビュー、および `git diff --check` も行った。
+
+初回の既存プレイリスト並べ替えテストは、実際の一覧操作に入る前のシミュレータ回転確認で失敗した。コンパクト表示を強制するケースでは回転が検証条件に不要なため、このケースだけ回転の前提を外した。展開表示の回転検証は維持している。初回のテスト終了後に Xcode が診断収集で待機したため、その実行を中断し、以後は `-collect-test-diagnostics never` で実行した。
+
+動画を含む検索スコープの UI 試験、別 scene での実削除によるシート終了、実機での開閉は未検証。Videos は空条件を渡す共通処理の呼び出し元として確認した。一括編集の Apply 開始後に削除が競合する場合は今回の修正範囲に含めていない。保存 Task はシートを閉じた後も継続する既存の処理であり、今回のセッション終了を保存処理のキャンセル確認として扱わない。
