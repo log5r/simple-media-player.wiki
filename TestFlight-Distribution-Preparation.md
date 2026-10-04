@@ -28,6 +28,10 @@ FFmpegBuild 3.6.0 の macOS／iOS バイナリでは、AES、DES、RC4 等の関
 
 アプリの FFmpeg 経路は ASF signature を確認した WMA 入力で、復号鍵を渡していない。FFmpeg n8.1.3 の ASF 復号呼び出しは、入力 context に20バイトの鍵がある場合に限られる。ただし利用経路の確認と、同梱する暗号機能の申告は別であり、通常の WMA 再生だけを根拠に免除を決めない。[FFmpeg の ASF 実装](https://github.com/FFmpeg/FFmpeg/blob/n8.1.3/libavformat/asfdec_f.c)
 
+同じ配布用 macOS／iOS バイナリに、ASF の MultiSwap 処理も確認した。独自・非標準の項目を「念のため」追加するのではなく、実装の存在、申告上の分類、書類免除をそれぞれ根拠で判断する。Apple／BIS の非標準暗号の説明は公開されているかにも言及するため、歴史的な独自方式という情報だけでは現在の分類を確定できない。[FFmpeg の実装](https://github.com/FFmpeg/FFmpeg/blob/n8.1.3/libavformat/asfcrypt.c)、[BIS の定義](https://www.bis.gov/learn-support/encryption-controls/license-exception-enc-740.17-b-3)
+
+BIS の現行 5A002.a Technical Note 1 は、整合性・DRM・娯楽目的の暗号処理を data confidentiality 暗号から除外し、音楽・動画の専用プレーヤーを例示している。メディア用途の除外を検討する具体的な根拠になるが、同庁は他の CCL 区分も確認するよう求めている。これだけで Apple の書類免除、EAR99、フランスの免除を確定したとは扱わない。[BIS の用途説明](https://www.bis.gov/learn-support/encryption-controls/cryptography-for-data-confidentiality)
+
 macOS の Music の SDEF は `com.apple.Music.library.read` を公開し、既存の scripting-targets はこれと一致する。一時例外を外せるかは、署名済み Sandbox アプリで Music の起動・一致曲・空ライブラリ・許可・拒否を試して判断する。現在は例外を維持し、読み取る項目と操作を審査メモに記載した。外部 LAME のパスに実行ファイルがあることも、Sandbox 下での MP3 変換成功を保証しないため、配布版とクリーンな Mac で別に確認する。
 
 ## 成果物で確認する項目
