@@ -394,3 +394,53 @@ Duo／iOS 27.1 でも閲覧状態とレイアウト判定の20 tests・2 suites�
 最終の全体 lint は226 files で42警告・エラー0。変更前と警告のファイル・ルールと件数を照合し、新しい違反はなく、変更した4ファイルへの strict lint も0 violations。baseline は変更していない。`git diff --check` も成功した。
 
 今回の UI 試験はアクセシビリティ文字サイズでのシート再表示と入れ子の編集画面の往復である。実機の開閉、inline からシートへ切り替わる実際のリサイズ操作、画像拡大の実操作は含めない。inline が同じ `panelContent` を使うこと、Details の画像プレビューが既存のローカル popover 経路を維持することは呼び出し元とコードで確認した。
+
+## PR #21 の Commands と表示切替のレビュー対応（2026-10-04）
+
+比較元は `36b2910`。[メニューの表示切替の指摘](https://github.com/log5r/simple-media-player/pull/21#discussion_r4176148808)は妥当だった。`AppMenuCommands` は macOS に限定されず、iOS の展開表示でも `DetailAreaView` が提供する `AppMenuActions` を使う。Details／Equalizer のコマンドだけが inline 用の設定値を直接反転していたため、幅・高さ・アクセシビリティ文字サイズによって inline 表示が許可されない場合、ショートカットを押しても何も表示しない。修正は [`6a48030`](https://github.com/log5r/simple-media-player/commit/6a48030)。
+
+Commands をツールバーと同じ `toggleDetails()`／`toggleEqualizer()` に接続する。Commands の Show／Hide 判定にはシートの提示状態も含め、切替関数は提示中のシートを先に閉じる。シートの提示中に inline の可否が変わっても、Hide が背後の設定変更にならないようにする。macOS は従来どおり inline の設定値を切り替える。
+
+### コンパクト表示の iPad のメニュー提供元
+
+追加点検で、コンパクトになった iPad に `AppMenuActions`・情報表示・AAC 変換の提供元がないことを確認した。PR の `MainView` は端末種別ではなく size class で `IPhoneLibraryView` を使う一方、再生 Commands の代替処理は phone に限定されていた。現在曲があっても iPad の Space／Command+左右キーが無効になり、選択項目の情報表示やライブラリ操作も無効になる。
+
+コンパクトの根と表示中の一覧に、既存の操作先を使う Commands の提供元を置く。一覧では既存の非同期 projection とグループの再生キューを再利用し、新しい同期ソートや I/O を加えない。情報表示・AAC 変換は表示中の projection に選択 ID が存在するか、動画・編集・提示状態の条件を確認し、操作を適用する時点でも確認する。
+
+TabView が保持する別タブ、NavigationStack が保持する親カテゴリは提供元にしない。現在のタブと経路の末尾から操作対象の画面を判定し、その画面だけが scene value を提供する。操作の提供元は別のゼロサイズの view に置き、一覧・ナビゲーション・projection 自身の identity を変更しない。取得済みの callback にも現在の経路を確認する guard を置き、切替後の画面を古い操作で変更しない。
+
+### 全画面動画から一覧へ戻る操作
+
+全画面動画の提示元を安定した親に移したため、`player.showVideoArea` だけを false にしても `browsingState.showsVideoFullScreen` が残る。Commands の Back to List は inline・全画面のいずれも動画表示として判定し、両表示フラグを閉じる。項目・キュー・再生状態を変更する停止操作にはしない。
+
+コンパクトへ移行した後も親の全画面フラグが残る場合は、Compact の Commands から同じ親の表示を閉じる。Deck の提示状態だけで判定しない。Deck／親の全画面表示中は、背後のライブラリから別のシートを提示する操作を無効にする。再生・曲送り・Back to List は有効に保つ。提示前に取得した callback についても、適用時の表示状態を確認する。
+
+### 検索キーボードで Duo の Library が閉じる問題
+
+Duo の縦向き Library で検索欄を選ぶと、キーボードを避ける root の `GeometryReader` が高さ558・幅669の横長となる。`DuoPortraitPlayerLayout.isPreferred` が false に変わり、別の desktop 分岐へ切り替わる。`onChange(of: portraitPlayer)` は `showsPortraitLibrary` を false にするため、キーボードが閉じて縦向き分岐に戻っても再生画面を表示し、開いていた Library が消える。最初のショートカット試験で Search をフォーカスした際に見つかったが、通常の検索操作でも再現する不具合である。
+
+[`06f95c2`](https://github.com/log5r/simple-media-player/commit/06f95c2) は、背景の測定用 GeometryReader だけに `ignoresSafeArea(.keyboard)` を指定する。向きの判定にはその寸法を使い、本文は元の GeometryReader の提案とキーボード回避を維持する。測定は継続するため、回転や表示領域の変更を固定寸法で判定しない。背景と本文の扱いは Apple の [Adding a background to your view](https://developer.apple.com/documentation/swiftui/adding-a-background-to-your-view) と [ignoresSafeArea](https://developer.apple.com/documentation/swiftui/view/ignoressafearea(_:edges:)) の契約に従う。
+
+修正前の向き判定に戻した UI 比較では、Search を選んだ後にキーボードの存在確認が失敗した。終了時の AX 記録で `duoCloseLibrary` がなく `duoShowLibrary` が現れ、Library が再生画面へ戻っていることを確認した。結果は `.build/pr21-command-duo-keyboard-before.xcresult`。修正後はキーボードの存在、本文の高さが幅より小さいこと、検索欄の hit target、検索の絞り込みを確認し、Library を表示したまま入力できた。iOS 27.1 の Search 終了ボタンは AX のラベルが小文字の `close` であり、これを押してキーボードを終了する。終了後も Library と再生中項目・キュー・読み込み世代・一時停止状態を保持した。
+
+### 修正前との比較
+
+アクセシビリティ文字サイズの展開 iPad で Command+Option+L／E を入力し、Details／Equalizer のシートが現れないことを確認した。比較結果は `.build/pr21-command-before-ipad-ui.xcresult`。コンパクト用の scene value の提供元だけを外した比較では、選択項目の Command+I と、現在曲に対する Space による一時停止が失敗した。比較結果は `.build/pr21-command-before-compact-ui.xcresult`。
+
+全画面動画の比較は UI のキー入力ではなく、実際の `DetailAreaView.appMenuActions` を mock の再生サービスで呼ぶ単体テストである。動画の操作関数と visible 判定だけを修正前へ戻すと、inline 動画の有無と再生／一時停止の4条件で全画面フラグの残存等の10期待値が失敗した。比較結果は `.build/pr21-command-before-video.xcresult`。このテストの成功を、実際の全画面 view へのキー配送や実機の開閉確認として扱わない。
+
+### 最終確認
+
+Xcode 27.1 beta を使用した。macOS は閲覧状態17・レイアウト3・Duo の純粋なレイアウト判定5・再生状態7・再生世代6の計38 tests・5 suites が成功し、結果は `.build/pr21-command-mac-final.xcresult` に保存した。iPad Pro 11-inch（M5、iOS 27.0）と iPhone Duo（iOS 27.1）は、同じ38 tests と表示切替7 tests の計45 tests・7 suites がそれぞれ成功した。表示切替の7 tests は DetailArea の全画面から戻る操作1 test（4条件）と、Compact の画面判定・全画面復帰・提示抑止・古い経路の操作拒否6 tests である。最終の結果は iPad が `.build/pr21-command-ipad-complete.xcresult`、Duo が `.build/pr21-command-duo-complete.xcresult`。
+
+iPad の UI は、アクセシビリティ文字サイズで Command+Option+L／E により Details と Equalizer を各2回開閉する2ケース、コンパクト表示で Space と Command+左右キーを操作する1ケース、Command+I で選択した曲の情報を開き、検索で非表示になった選択曲を開かない1ケース、プレイリストの根とアルバムカテゴリで Command+I を無効にする1ケースの計5ケースが成功した。開閉2ケースの最終結果は `.build/pr21-command-ipad-complete.xcresult`、コンパクトの再生と検索の2ケースは `.build/pr21-command-ipad-compact-final.xcresult`、根とカテゴリは `.build/pr21-command-ipad-roots-final.xcresult` に保存した。
+
+Duo の UI は Open の縦向きで、アクセシビリティ文字サイズのツールバーから Details と Equalizer を各2回開閉する2ケースと、検索キーボードの提示・終了に伴う Library／再生状態の保持1ケースの計3ケースが成功した。3ケースをまとめた最終結果は `.build/pr21-command-duo-ui-complete.xcresult`。最初の EQ 終了操作は Library の同名 Close を選んでいたため、EQ の navigation bar 内に限定した。検索終了操作も、存在しない Cancel から記録済みの `close` に合わせた。いずれも実装側の未修正不具合と扱わず、最終結果と途中の UI ハーネスの失敗を区別する。
+
+Duo のキー入力については、L／E に加えて、FocusedValue に依存しない既存の Command+M、別の CommandGroup に属する Command+O も作用しなかった。診断結果は `.build/pr21-command-duo-dispatch-probe.xcresult` と `.build/pr21-command-duo-group-dispatch-probe.xcresult`。キー送信が成功したという XCTest のログだけでは Commands の実行を確認できない。Apple の [CommandGroup](https://developer.apple.com/documentation/swiftui/commandgroup) は iOS でもショートカットを提供するため、iPhone 自体が未対応とは判断しない。この Simulator 環境でのキー配送は未検証として記録し、ショートカットの UI ケースは iPad に限定する。Duo では同じ表示切替 helper を呼ぶツールバーを実操作で検証した。
+
+過去の xcresult には成功したケースと途中の UI ハーネスの失敗が混在する。最初のコンパクト情報表示ケースは Search タブの検索欄が折りたたまれていたため入力できず、検索を展開する操作を追加した。検索入力中の iPad はタブを隠すため、検索のケースを根・カテゴリのケースと分けた。根のケースが最初に失敗したのは、タブ切替でも項目選択が残ると誤って期待していたためである。既存の `resetListInteraction()` は選択を解除する。最終ケースは解除を確認してから情報表示の無効化を検証する。検索条件の変更では選択 ID が残るため、非表示となった項目に操作しないことを独立して検証した。
+
+XCTest は一部のキー入力・検索・キーボード終了操作でアニメーション完了通知を60秒待った後に続行した。最終の期待値は成功しているが、これらの成功を応答時間の測定結果にはしない。実機の開閉、ウインドウのリサイズ、全画面動画へのキー配送、AAC 変換・書き出しのメニューからの実行は今回の UI 試験に含めない。全画面動画の再生保持と取得済み callback の拒否は mock の単体テスト、AAC・書き出し等の呼び出し先は既存経路とのコード比較で確認した。
+
+最終の全体 lint は232 files で42警告・エラー0。変更前と警告のファイル・ルール・件数を照合し、増減はなかった。変更した11ファイルへの strict lint も0 violations。baseline は変更していない。`git diff --check` とステージ済み差分の検査も成功した。関連する呼び出し元、状態遷移、項目の削除と非同期結果の適用条件を独立して再点検し、今回修正した箇所以外の確実な新規不具合は見つからなかった。
