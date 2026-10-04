@@ -1,5 +1,6 @@
 # Simple Media Player Wiki
 
+- [TestFlight 配布前の準備と確認方法](https://github.com/log5r/simple-media-player/wiki/TestFlight-Distribution-Preparation)
 - [Ogg Vorbis の読み込み検証（iOS 27）](https://github.com/log5r/simple-media-player/wiki/Ogg-Vorbis-Readability-on-iOS-27)
 - [CI の単体テスト失敗（exit code 65）](https://github.com/log5r/simple-media-player/wiki/Xcode-Project-CI)
 - [追加音声形式のデコーダーとキャッシュ](https://github.com/log5r/simple-media-player/wiki/Extended-Audio-Decoder-and-Cache)
