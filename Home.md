@@ -10,3 +10,5 @@
 - [ライブラリのアートワーク分離とメモリ使用量](https://github.com/log5r/simple-media-player/wiki/Lazy-Library-Artwork)
 - [iPhone の LED Dock レイアウトと検証](https://github.com/log5r/simple-media-player/wiki/iPhone-LED-Dock-Layout)
 - [iPhone Duo 対応の仕様調査と実装計画](https://github.com/log5r/simple-media-player/wiki/iPhone-Duo-Implementation-Plan)
+
+- [TestFlight 配布前の SDK 選択と限定ビルドの検証](TestFlight-Workshop-Native-Build)
