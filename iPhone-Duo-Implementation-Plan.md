@@ -370,3 +370,27 @@ lint で追加テストの型が長さの上限を超えたため、同じファ
 最初の4ケースの実行では3ケースが成功したが、検索語のケースは検索結果の検証に入る前にキーボードの Search ボタンを操作できず失敗した。Simulator がボタンを画面外の座標として返し、アクセシビリティの scroll-to-visible に失敗したためである。検索欄へ Return を入力して同じ検索確定操作を行うようテストの helper を変更し、そのケースを再実行して成功した。アプリの検索処理には追加変更していない。
 
 別 scene での実削除からレイアウトを切り替える操作、実機の開閉、ライブラリが非常に大きい場合の応答性は、この追加点検では実測していない。グループの生存判定は保存経路がある場合のメタデータ比較であり、同期ファイル I/O・メディア解析・明示ロックは呼び出していない。世代テストの成功を実機での音切れや通知遅延の検証として扱わない。
+
+## PR #21 の Details ページ選択のレビュー対応（2026-10-04）
+
+比較元は `94e3f44`。[Details シートの指摘](https://github.com/log5r/simple-media-player/pull/21#discussion_r4175991499)は妥当だった。iOS の inline Details は共有 `panelContent` を使う一方、`IOSLibraryPresentations` のシートは `LyricsPanelView` のローカルな `.lyrics` を使っていた。そのため inline の Information 選択をシートに引き継がず、シートで選んだページも共有状態へ反映しない。修正は [`36b2910`](https://github.com/log5r/simple-media-player/commit/36b2910)。
+
+Details の `LyricsPanelView` にページ選択の Binding を渡し、Picker と本文の表示条件を同じ Binding から取得する。`browsingState` 全体は渡さない。全体を渡すと、シート内からの情報・歌詞編集、画像拡大も root の別シートへ要求する経路に変わるためである。Details 自身は安定した親のシートであり、内部の編集シートと popover の提示元を維持したまま、ページ選択だけを共有できる。情報編集から戻った後の再読み込みも既存のローカル `onDismiss` を使う。
+
+全3箇所の `LyricsPanelView` 呼び出し元を点検した。iOS の inline は従来どおり共有閲覧状態を使い、macOS はローカル選択を維持する。全画面デッキは親が `.lyrics`／`.information` を固定して渡し、独立したページ選択を所有する。同種の未伝達は見つからなかった。シート・全画面の提示元、情報と歌詞の編集、画像プレビュー、読み込みの項目・世代検証も独立して点検し、追加の確定した新規不具合は見つからなかった。
+
+### 回帰確認
+
+`DetailsSheetUITests` を追加し、アクセシビリティ文字サイズで inline Details を使わずシート表示にする。自動再生する長いローカル音声 fixture を使い、再生を一時停止して対象を固定する。Info を選択し、情報読み込みが完了した後にシートを閉じ、共有状態の `panelContent` が Information に更新されたことと、再表示時の Picker と本文が Info のままであることを確認する。別ケースでは情報編集を開いて Close、歌詞編集を開いて Cancel を操作し、いずれも Details に戻ることを確認する。
+
+修正前の比較では `contentSelection` の受け渡しだけを外した。Info 選択・情報表示・シート終了までは成功したが、root の `panelContent` が Lyrics のままで、Information を期待する UI テストが失敗した。比較結果は `.build/pr21-details-before-selection-ui-5.xcresult` に保存した。macOS は閲覧状態、レイアウト判定、歌詞の読み込み、メタデータ下書きのキャンセルに関する34 tests・4 suites が成功。iPad Pro 11-inch（M5、iOS 27.0）は関連20 tests・2 suites と上記 UI 2ケースが成功し、結果は `.build/pr21-details-ipad-final.xcresult` に保存した。
+
+Details のアクセシビリティ識別子は `children: .contain` を指定したグループに付け、子の Picker の識別子を上書きしないようにする。iPad のシートは中央のポップアップとして表示され、Picker 上のドラッグでは閉じなかった。`PopoverDismissRegion` を確認して、十分な余白がある場合はシート外側をタップする。Duo ではほぼ画面全幅となり、手動座標による背景タップで閉じる操作を再現できなかった。終了要素の `isHittable` を確認し、`PopoverDismissRegion.tap()` でシステムの hit point を使うと、終了・共有状態確認・再表示が成功した。元のドラッグは Picker 上から始まっており、シート自体が操作で閉じられないことの根拠にはしない。
+
+Duo の Simulator は XCTest の landscape 要求後も実表示が portrait のままになることがある。このテストは回転を検証しないため、診断値で実際の portrait 表示を確認した場合は XCTest の向きを portrait に合わせる。実機の開閉や回転の成功とは区別する。
+
+Duo／iOS 27.1 でも閲覧状態とレイアウト判定の20 tests・2 suites、および最終の UI 2ケースが成功した。単体テストの結果は `.build/pr21-details-duo-final.xcresult`、終了操作の修正後に UI 2ケースをまとめて再実行した結果は `.build/pr21-details-duo-ui-verified.xcresult` に保存した。最初の UI 実行は編集の往復が成功し、選択保持のケースはシート終了操作で失敗していた。成功した最終実行と区別する。macOS の結果は `.build/pr21-details-mac.xcresult`。
+
+最終の全体 lint は226 files で42警告・エラー0。変更前と警告のファイル・ルールと件数を照合し、新しい違反はなく、変更した4ファイルへの strict lint も0 violations。baseline は変更していない。`git diff --check` も成功した。
+
+今回の UI 試験はアクセシビリティ文字サイズでのシート再表示と入れ子の編集画面の往復である。実機の開閉、inline からシートへ切り替わる実際のリサイズ操作、画像拡大の実操作は含めない。inline が同じ `panelContent` を使うこと、Details の画像プレビューが既存のローカル popover 経路を維持することは呼び出し元とコードで確認した。
