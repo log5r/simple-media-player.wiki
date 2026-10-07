@@ -14,3 +14,5 @@
 - [iPhone Duo 対応の仕様調査と実装計画](https://github.com/log5r/simple-media-player/wiki/iPhone-Duo-Implementation-Plan)
 
 - [TestFlight 配布前の SDK 選択と限定ビルドの検証](TestFlight-Workshop-Native-Build)
+
+- [Music のメタデータ補完と編集値の優先順位](https://github.com/log5r/simple-media-player/wiki/Music-Metadata-Import-Snapshots)
