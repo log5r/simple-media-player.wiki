@@ -16,3 +16,5 @@
 - [TestFlight 配布前の SDK 選択と限定ビルドの検証](TestFlight-Workshop-Native-Build)
 
 - [Music のメタデータ補完と編集値の優先順位](https://github.com/log5r/simple-media-player/wiki/Music-Metadata-Import-Snapshots)
+
+- [アルバム集計キャッシュと回帰検証](https://github.com/log5r/simple-media-player/wiki/Album-Aggregation-Cache)
