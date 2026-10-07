@@ -28,6 +28,8 @@
 
 修正の順序は、差分が小さく効果が広い #23（`currentTime` の読み取り箇所の限定と `tick()` の同値代入の抑制）、#24、#30 を先に行い、次に取り込み・編集経路（#25、#26、#27、#28）、再生経路（#29、#34）、デッキ描画（#31）の順を想定している。
 
+Issue #23 の修正内容と検証結果は [再生時計の監視範囲と回帰検証](Playback-Clock-Observation) に記録した。
+
 ## 読んで問題なしと確認した点
 
 - `AudioEngineService` の `load`／`seek`／`pause`／`suspend` と `scheduleSegment` の完了は、`loadGeneration`・`activeLoadID`・`scheduleGeneration` で古い結果を退ける。例外は `onFinished` だけ（#37）。
