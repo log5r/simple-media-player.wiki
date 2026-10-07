@@ -32,6 +32,17 @@ macOS validation: 26 tests in seven related suites pass, including `VideoAudioSa
 
 The final iOS Simulator build verifies the shared iPhone/iPad target. `scripts/lint.sh --quiet` passes with existing unrelated warnings and no warnings in changed/new files. The baseline is unchanged. Related tests also build the macOS app.
 
+## Review follow-up: analyzer state and configuration address reuse
+
+Two review findings on PR #43 were reproduced and fixed in [886f1eb](https://github.com/log5r/simple-media-player/commit/886f1eb8a2028bdca883c5c1c893f7c34fe3cb51):
+
+- [Analyzer state after invalidation during computation](https://github.com/log5r/simple-media-player/pull/43#discussion_r4203234893): rejecting only MainActor publication still let an expired loud chunk seed spectrum levels, held peaks, RMS levels/peaks, and their hold ages. FFT histories are now temporary until calculation finishes, with generation/source revalidation before application. Accepting a new source/window or active playback generation clears all history and meter state on the serial queue. This also prevents leakage if invalidation occurs just after the final check. Pause keeps the last accepted state for decay. Normal audio's slow path now uses the same guarded application code while preserving its whole-buffer FFT input.
+- [Recycled EQ snapshot addresses](https://github.com/log5r/simple-media-player/pull/43#discussion_r4203234898): the allocator can recycle a previously processed disabled snapshot's address after an unrendered intermediate update. The address comparison then skipped the disabled-to-enabled reset and injected the previous biquad tail. The rendered enabled state is now compared on every callback, independently of addresses. Address atomics remain solely for snapshot lifetime protection; no new locks, allocations, or retry loops were added to rendering.
+
+Three new regression tests fail on `969f878` and pass with the fixes. The source tests use a loud-to-silent epoch transition and a validity predicate that expires after batch/chunk admission, asserting exact silence of both spectrum and all held meter peaks. The EQ test leaves a nonzero filter tail, renders a disabled snapshot, publishes an unrendered intermediate update, and re-enables EQ on zero input for 128 cycles. Before the fix each cycle leaks that tail. An additional audio regression covers silent resume in all three response modes, since both audio input paths had the same stale-state risk.
+
+Final validation: 30 tests in seven related suites pass on macOS; the shared iPhone/iPad iOS Simulator target builds; lint has no violations in modified files and the baseline remains unchanged. The 20,000-update/write Thread Sanitizer stress probe was rerun against the reviewed source with no races reported. Device and Instruments verification limits below still apply.
+
 ## Verification limits
 
 No physical iPhone/iPad audio-dropout measurement, LED fps screen measurement, Instruments Audio System Trace, or real-time malloc/lock trace was performed. The probes prove the retention and emission-count regressions, and the native macOS test proves the tap/transport behavior; they do not establish device-specific render-thread timing or audible dropout frequency. A device follow-up should compare Time Profiler/Audio System Trace before and after while rapidly changing EQ, seeking, and pausing/resuming a video, then inspect the rendering callback for allocations and waits.

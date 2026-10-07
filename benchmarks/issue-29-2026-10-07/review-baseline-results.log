@@ -1,0 +1,5 @@
+􀢄 Test reenablingEQResetsDelayStateAfterUnprocessedSettingsUpdates() recorded an issue at VideoEqualizerRealtimeTests.swift:61:13: Expectation failed: (0..<64).allSatisfy { samples[$0] == 0 }
+􀢄 Test newSourceDoesNotInheritSpectrumOrHeldMeterPeaks() recorded an issue at VideoSpectrumAnalysisTests.swift:106:9: Expectation failed: frames.last?.isSilent == true
+􀢄 Test invalidationAfterChunkAdmissionCannotSeedTheNextSourceState() recorded an issue at VideoSpectrumAnalysisTests.swift:137:9: Expectation failed: frames.allSatisfy { $0.currentTime == 20 && $0.isSilent }
+􀢄 Test run with 8 tests in 2 suites failed after 2.790 seconds with 130 issues.
+** TEST FAILED **

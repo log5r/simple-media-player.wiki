@@ -1,0 +1,2 @@
+concurrentEQUpdates=20000; retainedSnapshots=2
+ringInputs=20000; acceptedWholeSlots=1107
