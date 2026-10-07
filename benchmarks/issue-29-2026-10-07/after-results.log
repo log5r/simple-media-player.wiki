@@ -1,0 +1,2 @@
+retainedSnapshotsAfter10000Updates=1
+slowModeFramesFor1SecondOf1024FrameTaps=10

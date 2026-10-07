@@ -18,3 +18,5 @@
 - [Music のメタデータ補完と編集値の優先順位](https://github.com/log5r/simple-media-player/wiki/Music-Metadata-Import-Snapshots)
 
 - [アルバム集計キャッシュと回帰検証](https://github.com/log5r/simple-media-player/wiki/Album-Aggregation-Cache)
+
+- [Video real-time audio tap: buffering, snapshot lifetime, and regression validation](https://github.com/log5r/simple-media-player/wiki/Video-Realtime-Audio-Tap)
