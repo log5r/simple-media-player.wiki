@@ -22,3 +22,5 @@
 - [Video real-time audio tap: buffering, snapshot lifetime, and regression validation](https://github.com/log5r/simple-media-player/wiki/Video-Realtime-Audio-Tap)
 
 - [MP4 metadata layout safety and regression verification](https://github.com/log5r/simple-media-player/wiki/MP4-Metadata-Layout-Safety)
+
+- [削除した歌詞と文字項目の保持](https://github.com/log5r/simple-media-player/wiki/Deleted-Metadata-Preservation)
