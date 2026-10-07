@@ -20,7 +20,7 @@ The box parser, container rewrite, and chunk-offset helpers moved to `MP4Metadat
 
 ## Regression verification
 
-Before the repair, the new layout tests failed with 26 assertions: missing handlers, accepted fragment/index growth, and accepted 1–7 byte shrink. In the accepted unsafe cases, source bytes changed. After the repair, the same tests pass.
+Before the repair, the new layout tests failed with 26 assertions: missing handlers, accepted fragment/index growth, and accepted 1–7 byte shrink. In the accepted unsafe cases, source bytes changed. After the repair, the same tests pass. An independent probe compiled the original writer from `origin/main` and edited a copy of the native fragmented-video fixture: FFmpeg then reported invalid H.264 NAL sizes and missing pictures (294 diagnostic lines), while the unedited source decoded without errors. The repaired writer rejects that edit and preserves the original file.
 
 The layout suite covers both absent `udta` and absent `meta`, every fragment/index marker, each small-shrink boundary, same-size edits, padded shrinks of 8 and 40 bytes, preserved handler/unknown children, source preservation, and temporary-file cleanup. Existing tests retain nonfragmented `stco`/`co64` growth, extended and zero-sized boxes, interleaved media, overflow and invalid input, artwork, and lyrics.
 
@@ -38,6 +38,8 @@ Two real fixtures provide independent checks:
 | Changed Swift files, strict SwiftLint 0.65.1 | Zero findings |
 | Whole-repository lint | Passed; 43 existing warnings, same as origin/main |
 | `git diff --check` | Passed |
+
+The first iPad invocation completed all 22 test methods, then stalled during Xcode result finalization without producing an xcresult Info.plist. It was terminated after several minutes; the retry using already-built tests, an explicit result path, and `-collect-test-diagnostics never` completed successfully with all 22 methods passing and `TEST EXECUTE SUCCEEDED`. The retry produced a readable xcresult bundle.
 
 No UI changes were made, so UI tests were not run. Physical devices, minimum supported OS versions, Music.app and Bento4 `mp4dump` were not tested. Video verification checks decoded buffers and timestamps through AVAssetReader, rather than a manual audiovisual playback session.
 
