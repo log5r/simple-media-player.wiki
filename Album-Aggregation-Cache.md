@@ -48,3 +48,5 @@ iOS／iPadOS 向けの共通ソースは Xcode 27.1 Beta／iOS Simulator 27.1 SD
 | 両プラットフォームでビルドでき、新しい lint 違反を追加しない | macOS／iOS Simulator ビルド、関連単体テスト、変更 5 ファイルの strict lint 0 件、全体 43 警告・エラーなし |
 
 修正コミットは `b3aedae`、UI テスト補助処理の補正は `e992355`。回帰テストはリポジトリに保存した。
+
+iPad の最終 UI 実行では 2 ケースとも成功ログを確認したが、その後の Xcode の結果収集が停止したためプロセスを終了した。この実行の xcresult 最終化と xcodebuild の正常終了は未確認。ケースの成功ログは `.build/issue24-ipad-ui-verified.log` に保持した。macOS の関連単体テスト実行と iOS Simulator のビルドは正常終了している。
