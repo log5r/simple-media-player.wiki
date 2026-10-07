@@ -20,3 +20,5 @@
 - [アルバム集計キャッシュと回帰検証](https://github.com/log5r/simple-media-player/wiki/Album-Aggregation-Cache)
 
 - [Video real-time audio tap: buffering, snapshot lifetime, and regression validation](https://github.com/log5r/simple-media-player/wiki/Video-Realtime-Audio-Tap)
+
+- [MP4 metadata layout safety and regression verification](https://github.com/log5r/simple-media-player/wiki/MP4-Metadata-Layout-Safety)
