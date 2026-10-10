@@ -30,3 +30,5 @@
 - [可視化・マーキーの抑制と scenePhase の挙動](https://github.com/log5r/simple-media-player/wiki/Visualization-Idle-Suppression)
 
 - [タグ保存のその場での上書き](https://github.com/log5r/simple-media-player/wiki/In-Place-Metadata-Write)
+
+- [一括編集の所要時間と読み込み回数](https://github.com/log5r/simple-media-player/wiki/Bulk-Metadata-Edit-Performance)
