@@ -28,3 +28,5 @@
 - [iPhone／iPad での Music ライブラリの一時再生と取り込み](https://github.com/log5r/simple-media-player/wiki/Music-Library-Playback-and-Import)
 
 - [可視化・マーキーの抑制と scenePhase の挙動](https://github.com/log5r/simple-media-player/wiki/Visualization-Idle-Suppression)
+
+- [タグ保存のその場での上書き](https://github.com/log5r/simple-media-player/wiki/In-Place-Metadata-Write)
