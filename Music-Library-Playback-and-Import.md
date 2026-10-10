@@ -64,3 +64,16 @@ macOS の単体テストは全 632 件（新規 22 件）が成功した。iOS S
 ## 未検証の条件
 
 シミュレータには Music ライブラリがないため、実機でしか確認できない項目が残る。実機の iPhone／iPad で、購入済み AAC、同期した MP3／ALAC／AIFF／WAV、DRM 付き、未ダウンロードの各曲について、ピッカーの表示、一時再生の再生／一時停止／停止／再開／シーク／終端、取り込み後の再起動・情報表示・編集・書き出し・削除、応答性を確認する必要がある。`MPMediaItem.releaseDate` から年を取る変換、アートワークのサイズ、`AVAssetExportSession.export(to:as:)` のタスクキャンセルの実挙動、大きなライブラリでの取り込み時間も未計測である。`assetURL` の拡張子は AIFF／WAV の出力選択にだけ使うため、拡張子が得られない場合は WAV になる。
+
+## レビューで変更した点
+
+PR #54 の Codex レビューは 18 回の往復で、主に非同期処理の競合とキャンセルに関する指摘だった。妥当と判断して反映した主な変更は次のとおり。
+
+- 取り込みの文字項目は Music の値を一式として適用し（`MediaImportOverride.replacesTextFields`）、ファイルへ埋め込めない場合も Music で空の項目は空にする。アートワークと歌詞は Music に値がある場合だけ置き換える方針を維持した。埋め込めなかったアートワークは `MediaItem.hasEditedArtwork` で編集画面の復元を防ぐ。
+- `importFiles` は要求ごとの `MediaImportSummary` を返し、保存失敗時は挿入した項目とコピーを取り消して件数に数えない。直列化した取り込み内でも Music の曲 ID を再確認し、事前確認は選択した ID に限定してキャンセル可能にした。
+- 遅い完了の判定は `PlayerViewModel.transportGeneration`（再生・一時停止・再開・停止・クリアで進む）と `DeferredPlaybackRequest`（最新の選択だけが適用でき、別トラック選択・クリアで無効）で行う。
+- 一時再生セッションの終了は解析タスクの完了後に行い、音楽解析キャッシュの項目も削除する。起動時の掃除はルートを改名してから背景で削除し、異常終了したセッションのキャッシュ項目も取り除く。
+- 書き出しのキャンセルは `AVAssetReader.cancelReading()` と `AVAssetExportSession.cancelExport()` を直接呼び、デコード検証とファイル確認は `FileSystemWorkQueue.runCancellable` と共有リミッターで待ちを放棄する。
+- アートワークの描画はピッカーの応答では行わず、準備中に曲ごとに取得して JPEG 変換は分離タスクで行う。
+
+最終的に macOS の単体テスト 652 件が CI で成功し、SwiftLint は既存警告 46 件のままだった。手元では `VideoPlaybackClockTests` の 1 件がシミュレータ利用後の環境要因で失敗したが、変更前の状態でも同様に失敗し、CI では成功している。
