@@ -26,3 +26,5 @@
 - [削除した歌詞と文字項目の保持](https://github.com/log5r/simple-media-player/wiki/Deleted-Metadata-Preservation)
 
 - [iPhone／iPad での Music ライブラリの一時再生と取り込み](https://github.com/log5r/simple-media-player/wiki/Music-Library-Playback-and-Import)
+
+- [可視化・マーキーの抑制と scenePhase の挙動](https://github.com/log5r/simple-media-player/wiki/Visualization-Idle-Suppression)
