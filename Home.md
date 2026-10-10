@@ -32,3 +32,5 @@
 - [タグ保存のその場での上書き](https://github.com/log5r/simple-media-player/wiki/In-Place-Metadata-Write)
 
 - [一括編集の所要時間と読み込み回数](https://github.com/log5r/simple-media-player/wiki/Bulk-Metadata-Edit-Performance)
+
+- [曲の切り替えの遅延と協調プールの占有](https://github.com/log5r/simple-media-player/wiki/Track-Switch-Latency)

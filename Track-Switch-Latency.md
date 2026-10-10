@@ -1,0 +1,69 @@
+# 曲の切り替えの遅延と協調プールの占有
+
+Issue: [#66](https://github.com/log5r/simple-media-player/issues/66)（元は [#34](https://github.com/log5r/simple-media-player/issues/34)）、PR: [#57](https://github.com/log5r/simple-media-player/pull/57)、[#59](https://github.com/log5r/simple-media-player/pull/59)、[#64](https://github.com/log5r/simple-media-player/pull/64)。確認日: 2026-10-11（JST）。
+
+## 計測の条件
+
+- **環境**: Apple M3（8 コア）、macOS 27.0.1、Xcode 27.0。
+- **比べたリビジョン**: 修正前は #57 のマージの直前の 6889bd1、修正後は main の 88f559c。
+- **曲**: 240 秒、44.1 kHz、ステレオの合成音。MP3・M4A・FLAC・WV・WMA は ffmpeg で、APE・MPC は SFBAudioEngine 0.14 のエンコーダーで作った。切り替え元の曲は 3 分の M4A。
+- **区間**: `AudioEngineService.load(url:)` の先頭から、`performPlay` の `playerNode.play()` が戻るまで。アプリと同じく、`load` の直後に `play()` を呼んだ。
+- **測り方**: コミットしない一時計測コード（`ContinuousClock` と `OSSignposter`）を使った。テストホストから実物の `AudioEngineService` を呼び、実際に音を出した。UI と `PlayerViewModel` の経路は通していない。
+- **回数**: 各条件 5 回の中央値。単位は ms。
+
+## load から play までの時間
+
+前の曲の再生中に切り替えた場合（正規化 OFF）の結果。
+
+| 形式・PCM キャッシュ | Release 修正前 | Release 修正後 |
+| --- | --- | --- |
+| MP3 / M4A / FLAC | 105 / 106 / 105 | 104 / 104 / 105 |
+| 拡張形式、キャッシュあり | 103〜105 | 100〜105 |
+| WMA、キャッシュなし | 320 | 237 |
+| MPC、キャッシュなし | 293 | 190 |
+| APE、キャッシュなし | 1351 | 1092 |
+| WV、キャッシュなし | 584 | 587 |
+
+- 修正前は「フェードアウト（約 95〜100 ms）＋準備＋再生開始」だった。修正後は「フェードアウトと準備の長い方＋再生開始」になった。
+- 通常形式とキャッシュのある拡張形式では、時間の大半がフェードアウトなので、前後で差はない。
+- 準備にかかる時間は、キャッシュがあれば 1〜5 ms。キャッシュがない場合は、WV 約 400 ms、WMA 約 200 ms、MPC 約 180 ms、APE 約 1 秒（Debug では約 4.5 秒）。
+- 停止中から開始する場合は、前後で一貫した差がない。時間の大半は、待機中の一時停止から `engine.start()` で再開する処理（10〜260 ms）である。
+- 正規化の ON／OFF とゲインのキャッシュの有無は、この区間をほとんど変えない。ゲインは play の後に適用されるためである。
+- Debug でも同じ傾向だった。
+
+### WV で短くならない理由
+
+- 前の曲を止めると、0.25 秒後にエンジンを一時停止する予約が入る（`suspendAfterTail` → `AudioEngineIdleSuspension`）。
+- 準備がフェードアウトの終了から 0.25 秒を超えると、この一時停止が実行され、`performPlay` で `engine.start()` が必要になる。
+- 一時停止の直後に再開すると、`engine.start()` が高くつく。
+  - 修正前: 一時停止の 156 ms 後に再開し、`engine.start()` に 75 ms かかった。
+  - 修正後: 一時停止の 53 ms 後に再開し、`engine.start()` に 184 ms かかった。
+- これで、準備を並行させて短くなった分が相殺される。準備が待たれている間は一時停止を見送る方法が考えられる（#75）。
+
+## 協調プールの占有と 50 ms ごとの起床
+
+条件は、キャッシュのない拡張形式を、正規化 ON・ゲイン未計測・楽曲解析ありで初めて再生する場合。次の 3 つの方法で確かめた。
+
+1. **一時カウンター**: `ExtendedAudioCache.reserveDecode` が待つたびに、待った時間とスレッドを記録した。
+   - 修正前は、曲によって 2〜83 回待った。1 回の待機は中央値 54 ms で、50 ms のポーリングに当たる。待っていたのは準備のタスク（user-initiated の協調スレッド）で、デコードしていたのは楽曲解析（utility の協調スレッド）だった。デコードの間、協調スレッドが最大 2 本ふさがった。
+   - 修正後は、待機は 0〜1 回だった。処理はすべて `SimpleMediaPlayer.BlockingWork` のスレッドで動き、ふさがった協調スレッドはなかった。
+2. **遅延プローブ**: 10 ms ごとに `Task.detached` を作り、作成から開始までの遅れを測った。
+   - 既定のプール幅では、前後とも 100 ms を超える遅れはなかった。
+   - `LIBDISPATCH_COOPERATIVE_POOL_STRICT=1`（プール 1 スレッド）では、修正前は APE のデコードの間、utility のタスクが約 4.5 秒止まった。修正後のデコード中の遅れは最大 23 ms だった。
+   - 修正後でも、楽曲解析ありでは、デコードの後に utility が最大 0.55〜1.2 秒遅れた。楽曲解析なしでは最大 57 ms なので、楽曲解析の処理が協調プールを占有しているとみられる（#76）。
+3. **xctrace**: `xcrun xctrace record --template 'Swift Concurrency' --attach <pid>` で、許可を求められずに記録できた。
+   - WV の 1 回分では、修正前は楽曲解析と準備とラウドネス計測が協調スレッドで続けて Running だった。ラウドネス計測は 1.2 秒以上かかった。
+   - 修正後は、準備が BlockingWork で 411 ms、ラウドネス計測は約 1.4 秒後に BlockingWork で 27 ms だった。
+   - 50 ms ごとの起床は、このテンプレートには表れない。ポーリング中のタスクは Running のままだからである。
+
+## 未検証
+
+- 正規化 ON での冒頭のノイズと、途中のゲイン変化の聴き比べ
+- 旧バージョンで保存したゲインからの移行（`audioLoudnessNormalizationCache.v1` の削除と再計測の有無）
+- iPhone 実機での切り替えと正規化
+- UI を通した実アプリの操作経路、実際の楽曲での準備時間
+- Release での xctrace の記録
+
+## 補足
+
+SFBAudioEngine 0.14 の Monkey's Audio のエンコーダーは、書き込みバイト数の出力先に NULL を渡されるとクラッシュした（`SFBMonkeysAudioEncoder.mm:71`）。アプリはこのエンコーダーを使っていない。計測用の APE は、複製したパッケージに NULL チェックを一時的に入れて作った。
