@@ -1,0 +1,18 @@
+{
+  "afterInode" : 193077699,
+  "afterSize" : 5116869636,
+  "beforeInode" : 193077699,
+  "beforeSize" : 5116869605,
+  "configuration" : "Release",
+  "elapsedSeconds" : 0.179674167,
+  "entry" : "LibraryService.updateEmbeddedMetadata(for:draft:in:)",
+  "newTitle" : "Changed co64 title through LibraryService 2026-10-11",
+  "oldTitle" : "Original co64 fixture",
+  "persistedEditedTitle" : "Changed co64 title through LibraryService 2026-10-11",
+  "processDiskBytesRead" : 6852608,
+  "processDiskBytesWritten" : 147456,
+  "processLogicalWrites" : 8536064,
+  "unchangedAlbum" : "Unchanged album",
+  "unchangedArtist" : "Unchanged artist",
+  "unchangedComment" : "Unchanged comment"
+}

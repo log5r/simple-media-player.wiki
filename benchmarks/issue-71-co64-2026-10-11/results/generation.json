@@ -1,0 +1,8 @@
+{
+  "seedSize": 319804030,
+  "repetitions": 16,
+  "size": 5116869605,
+  "allocatedBytes": 5123608576,
+  "sizeLimit": 6442450944,
+  "audio": "Continuous AAC encode after initial concat produced priming DTS warnings"
+}

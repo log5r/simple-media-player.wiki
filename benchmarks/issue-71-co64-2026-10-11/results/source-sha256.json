@@ -1,0 +1,10 @@
+{
+  "SimpleMediaPlayer/Services/LibraryService.swift": "b88c588179ca516820687b6a1e036bddf4b6e780f4e552755cb11781a806ec52",
+  "SimpleMediaPlayer/Services/LibraryService+StoredMetadata.swift": "34d0d4c33f9e034e2f3059913af27890e8d28b8b1a3e4dc546e2b584a4b4bb9d",
+  "SimpleMediaPlayer/Services/MP4MetadataWriter.swift": "42d4ea2534e3f2e19cbc5678e747972130b3b0aa7bfff20a95ce8191ec40eec7",
+  "SimpleMediaPlayer/Services/MP4TitleReader.swift": "669ed97c0b2679fe3244275191766cfa77633a53a181319e47c7695365025cd3",
+  "SimpleMediaPlayer/Services/MediaFileRewriter.swift": "757c9674c8fb82c8d1302c10389e10e45bb7f70a524f7f56b72e9af02f82f85b",
+  "SimpleMediaPlayerTests/Issue71Co64SaveTests.swift": "d019df5201a1d3d322e06cc2ab8b5feff9add88cb6ead0f5e38970a0ed3f3054",
+  "SimpleMediaPlayer/Services/MP4MetadataWriter+Boxes.swift": "d97e3b3b4ef6d9ecb16d5b88268883c17e0a119455982993b7638692b7280af2",
+  "SimpleMediaPlayer/Services/EmbeddedMetadataEditabilityChecker.swift": "07976ea37a6bda6db1bd9678688849132379b7182201cc5253c6a4d631840a21"
+}

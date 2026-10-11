@@ -80,3 +80,50 @@ Codex のレビューは 4 回で、各回の指摘はすべて妥当だった�
 - opusenc などで作ったページ数の多い Ogg
 - iOS の Files 経由のファイル、再生中の保存、上書き中のクラッシュ
 - iOS Simulator のユニットテスト。テストターゲットは main でも型検査のタイムアウトでビルドできない
+
+
+## 2026-10-11: 実co64の4 GiB超M4Vでの初回タイトル保存（#71）
+
+### 実エンコードfixture
+
+12秒の実エンコード seed（319,804,030 bytes）の動画パケットを16回 mux した `media/real-co64.m4v` は 5,116,869,605 bytes、割当済み容量は 5,123,608,576 bytes だった。H.264 Constrained Baseline／yuv420p／Level 5.1、1280×720、24 fps、192秒と AAC LC／48 kHz／ステレオで、全体の時間は192.020996秒。音声・動画を含む mdat が先頭側にあり、末尾の moov は134,969 bytes。
+
+| stream | co64 entries | 最大 offset | UInt32.max 超の entries |
+| --- | --- | --- | --- |
+| 動画 | 4,608 | 5,115,627,681 | 740 |
+| 音声 | 4,608 | 5,115,626,723 | 740 |
+
+実 chunk offset が4 GiBを超える物理ファイルであり、巨大な free やスパース領域でサイズを増やしていない。
+
+最初に動画と音声をともに concat したところ、AAC priming に由来する境界の non-monotonic DTS 補正 warning が出た。そのファイルは主fixtureに使わず、実動画パケットだけを同じ条件で concat し、全192秒の AAC を連続エンコードして mux し直した。新muxにはDTS warningはない。生成時の音声filterにはffmpeg内部optionのdeprecated warningが出た。
+
+生成コマンドは `results/generation-commands.json`、条件は `repro/generate_co64.py`、構造は `results/layout-before.json`、format／stream／tags は `results/ffprobe-before.json`。構造とffprobeでの読取を確認済み。保存前の全decodeを伴う decoded streamhash と encoded packet streamhash は exit0、error log はともに空だった。動画・音声の両 stream に SHA-256 の結果を保存した。保存後の結果は以下のとおり。
+
+
+### 保存入口と結果
+
+#70 の UI 性能枠終了後、ほかの build／再生測定／native GUI を停止した専用枠で実行した。#74 後の作業中 source snapshot（基準 HEAD `88f559c81a294505c6a5663beb551ad3a3ab58a1`）を一時 Release test に追加し、実 `LibraryService.updateEmbeddedMetadata(for:draft:in:)` を通した。書込側の製品処理は変更していない。読取側に #74 の件数計数 hook が残る。ソース hash は `results/source-sha256.json`、入口のハーネスは `repro/Issue71Co64SaveTests.swift`、関連 source は `repro/source-snapshot/`。
+
+原本 `real-co64.m4v` は読み取り専用で残し、APFS clone `saved-real-co64.m4v` のタイトルを1回だけ保存した。初回の旧値は `Original co64 fixture`、新値は `Changed co64 title through LibraryService 2026-10-11`。`textFields = [.title]` とし、artist／album／comment を変更しない。専用 SQLite store を使い、保存後の別 ModelContext で editedTitle も一致した。検証コードの Optional／throwing macro 展開のビルドエラー2回を修正後、Release build-for-testing と指定 test 1件が成功した。失敗した build は保存・測定を実行していない。
+
+| 確認項目 | 保存前 | 保存後 |
+| --- | --- | --- |
+| ファイルサイズ（bytes） | 5,116,869,605 | 5,116,869,636 |
+| inode | 193077699 | 193077699 |
+| moov offset | 5,116,734,636 | 5,116,734,636 |
+| moov size（bytes） | 134,969 | 135,000 |
+| 動画／音声 co64 entries | 各4,608 | 各4,608、全 table SHA-256 一致 |
+| UInt32.max 超の offsets | 各740 | 各740 |
+| ffprobe duration | 192.020996秒 | 192.020996秒 |
+
+moov は同じ末尾位置で31 bytes 拡張し、mdat／ftyp の位置とサイズ、全 chunk offset を維持した。moov を別位置に移す操作や、新しい moov を末尾へ重複して追加する操作ではない。inode だけで「その場の更新」と判定せず、layout・全 offset・書込量も確認した。
+
+保存区間は **0.179674167秒**。`proc_pid_rusage` の process disk bytes written は **147,456 bytes**、logical writes は8,536,064 bytes、disk bytes read は6,852,608 bytesだった。これらは同じ test host の SQLite 保存や runtime も含むプロセス差分であり、writer だけの bytes や SSD 内部の書込量ではない。1回の正しさ確認であり、繰り返し中央値として扱わない。指定 test は1 test／1 suite、0.200秒で成功した。JSON が存在し、test 件数が1であることを照合した。
+
+artist=`Unchanged artist`、album=`Unchanged album`、comment=`Unchanged comment` は ffprobe と native reader の保存前後で一致した。保存後の全192秒を ffmpeg でデコードし、動画／音声それぞれの decoded streamhash と encoded packet streamhash は保存前に一致した。decode・packet hash・ffprobe・layout の error log は空。結果は `results/save-real-co64.json`、`verify-summary.json`、`layout-save-before.json`／`layout-save-after.json`、各 streamhash とログに保存した。
+
+AVFoundation でも保存後の asset は isPlayable=true、2 tracks、duration=192.021秒、title／artist／album の値が一致した。190秒付近の画像を要求し、actualTime=189.979333333秒、1280×720のフレームを取得した。要求時刻との差は約20.7msであり、要求秒との完全一致やtrack startに由来する差とは断定しない。実際に末尾付近の圧縮データを読めたことを確認した。`repro/AVCo64Probe.swift` と `results/avfoundation-after.json` に記録した。native GUI での再生や聴き比べの結果には数えない。
+
+再現入口は `repro/run_save.py ROOT CHECKOUT DERIVED PACKAGES`（新しいrootの原本をAPFS cloneし、一度の保存を実施）、照合は `repro/verify_saved_co64.py ROOT FFMPEG FFPROBE`。既存保存済み clone の上書き／再利用を拒否する。大容量 fixture、build成果物、SQLite本体をWikiへ登録しない。
+
+再現資材と小さい結果ファイルは [benchmarks README](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/benchmarks/issue-71-co64-2026-10-11/README.md) と [保存結果JSON](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/benchmarks/issue-71-co64-2026-10-11/results/save-real-co64.json)。再生中保存／他アプリ互換／iOS画面操作は別の残条件であり、この結果だけでは #71 全体を完了としない。

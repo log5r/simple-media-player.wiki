@@ -1,0 +1,77 @@
+Command line invocation:
+    /Applications/Xcode-27.0.0.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project SimpleMediaPlayer.xcodeproj -scheme SimpleMediaPlayer -destination platform=macOS -configuration Release -derivedDataPath /private/tmp/smp-issues-74/dd-after -clonedSourcePackagesDirPath /Users/judau/dev/github/log5r/simple-media-player/.build/SourcePackages -skipPackagePluginValidation -parallel-testing-enabled NO -collect-test-diagnostics never CODE_SIGNING_ALLOWED=NO ENABLE_TESTABILITY=YES "-only-testing:SimpleMediaPlayerTests/Issue71Co64SaveTests/saveRealCo64ThroughLibrary()"
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    ENABLE_TESTABILITY = YES
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  CXXUnfairLock: https://github.com/sbooth/CXXUnfairLock @ 0.3.1
+  mpc-binary-xcframework: https://github.com/sbooth/mpc-binary-xcframework @ 0.1.2
+  FFmpegBuild: https://github.com/superuser404notfound/FFmpegBuild @ 3.6.0
+  opus-binary-xcframework: https://github.com/sbooth/opus-binary-xcframework @ 0.3.0
+  CXXAudioRingBuffer: https://github.com/sbooth/CXXAudioRingBuffer @ 0.2.0
+  CXXTagLib: https://github.com/sbooth/CXXTagLib @ 2.3.2
+  SFBAudioEngine: https://github.com/sbooth/SFBAudioEngine @ 0.14.0
+  CDUMB: https://github.com/sbooth/CDUMB @ 2.0.3
+  CXXQueue: https://github.com/sbooth/CXXQueue @ 0.1.1
+  wavpack-binary-xcframework: https://github.com/sbooth/wavpack-binary-xcframework @ 0.2.0
+  CSpeex: https://github.com/sbooth/CSpeex @ 1.2.1
+  CXXDispatchSemaphore: https://github.com/sbooth/CXXDispatchSemaphore @ 0.4.1
+  ogg-binary-xcframework: https://github.com/sbooth/ogg-binary-xcframework @ 0.1.3
+  tta-cpp-binary-xcframework: https://github.com/sbooth/tta-cpp-binary-xcframework @ 0.1.2
+  sndfile-binary-xcframework: https://github.com/sbooth/sndfile-binary-xcframework @ 0.1.2
+  SwiftLintPlugins: https://github.com/SimplyDanny/SwiftLintPlugins @ 0.65.1
+  CXXMessageQueue: https://github.com/sbooth/CXXMessageQueue @ 0.2.2
+  flac-binary-xcframework: https://github.com/sbooth/flac-binary-xcframework @ 0.2.0
+  mpg123-binary-xcframework: https://github.com/sbooth/mpg123-binary-xcframework @ 0.3.1
+  vorbis-binary-xcframework: https://github.com/sbooth/vorbis-binary-xcframework @ 0.1.2
+  lame-binary-xcframework: https://github.com/sbooth/lame-binary-xcframework @ 0.1.2
+  CXXMonkeysAudio: https://github.com/sbooth/CXXMonkeysAudio @ 12.13.0
+  AVFAudioExtensions: https://github.com/sbooth/AVFAudioExtensions @ 0.5.1
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:00008122-0016515A0A80001C, name:My Mac }
+{ platform:macOS, arch:x86_64, id:00008122-0016515A0A80001C, name:My Mac }
+2026-10-11 12:32:58.223147+0900 SimpleMediaPlayer[91309:31817545] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x7b4d02eea0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-10-11 12:32:58.428675+0900 SimpleMediaPlayer[91309:31817572] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-11 12:32:58.428939+0900 SimpleMediaPlayer[91309:31817572] [Application] Error registering app with intents framework: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-11 12:32:58.429722+0900 SimpleMediaPlayer[91309:31817629] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-11 12:32:58.429735+0900 SimpleMediaPlayer[91309:31817629] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-11 12:32:58.430601+0900 SimpleMediaPlayer[91309:31817566] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-11 12:32:58.430619+0900 SimpleMediaPlayer[91309:31817566] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-11 12:32:58.431491+0900 SimpleMediaPlayer[91309:31817566] [Connection] Will NOT re-try to establish the connection
+2026-10-11 12:32:58.431507+0900 SimpleMediaPlayer[91309:31817572] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-11 12:32:58.431517+0900 SimpleMediaPlayer[91309:31817572] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-10-11 12:32:58.580311+0900 SimpleMediaPlayer[91309:31817545] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/zc/c7qk86c50hl_cqjrxnj997l40000gn/T/com.log5.SimpleMediaPlayer.savedState
+2026-10-11 12:33:00.440406+0900 SimpleMediaPlayer[91309:31817545] [Invalid Configuration] No symbol named 'tablecolumns' found in system symbol set
+2026-10-11 12:33:00.533761+0900 SimpleMediaPlayer[91309:31817572] [Common] Unable to obtain a task name port right for pid 631: (os/kern) failure (0x5)
+Test Suite 'Selected tests' started at 2026-10-11 12:33:00.629.
+Test Suite 'SimpleMediaPlayerTests.xctest' started at 2026-10-11 12:33:00.629.
+Test Suite 'SimpleMediaPlayerTests.xctest' passed at 2026-10-11 12:33:00.629.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-10-11 12:33:00.630.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+􀟈 Test run started.
+􀄵 Testing Library Version: 2084
+􀄵 Target Platform: arm64e-apple-macos14.0
+􀟈 Suite Issue71Co64SaveTests started.
+􀟈 Test saveRealCo64ThroughLibrary() started.
+2026-10-11 12:33:00.651323+0900 SimpleMediaPlayer[91309:31817545] [bookmark] BookmarkData: invalid bookmark length
+ISSUE71_CO64_SAVE ["beforeInode": 193077699, "configuration": "Release", "beforeSize": 5116869605, "unchangedArtist": "Unchanged artist", "processLogicalWrites": 8536064, "processDiskBytesRead": 6852608, "afterSize": 5116869636, "persistedEditedTitle": "Changed co64 title through LibraryService 2026-10-11", "afterInode": 193077699, "newTitle": "Changed co64 title through LibraryService 2026-10-11", "elapsedSeconds": 0.179674167, "entry": "LibraryService.updateEmbeddedMetadata(for:draft:in:)", "processDiskBytesWritten": 147456, "unchangedAlbum": "Unchanged album", "unchangedComment": "Unchanged comment", "oldTitle": "Original co64 fixture"]
+􁁛 Test saveRealCo64ThroughLibrary() passed after 0.200 seconds.
+􁁛 Suite Issue71Co64SaveTests passed after 0.200 seconds.
+􁁛 Test run with 1 test in 1 suite passed after 0.200 seconds.
+2026-10-11 12:33:01.124 xcodebuild[91215:31817322] [MT] IDETestOperationsObserverDebug: 3.481 elapsed -- Testing started completed.
+2026-10-11 12:33:01.124 xcodebuild[91215:31817322] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-10-11 12:33:01.124 xcodebuild[91215:31817322] [MT] IDETestOperationsObserverDebug: 3.481 sec, +3.481 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/smp-issues-74/dd-after/Logs/Test/Test-SimpleMediaPlayer-2026.10.11_12-32-57-+0900.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

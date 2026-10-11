@@ -1,0 +1,43 @@
+{
+  "path": "/private/tmp/smp-issues-71/media/saved-real-co64.m4v",
+  "fileSize": 5116869605,
+  "allocatedBytes": 5116870656,
+  "inode": 193077699,
+  "topLevel": [
+    {
+      "type": "ftyp",
+      "offset": 0,
+      "size": 32
+    },
+    {
+      "type": "mdat",
+      "offset": 32,
+      "size": 5116734604
+    },
+    {
+      "type": "moov",
+      "offset": 5116734636,
+      "size": 134969
+    }
+  ],
+  "chunkOffsets": [
+    {
+      "path": "/moov/trak/mdia/minf/stbl/co64",
+      "count": 4608,
+      "flags": 0,
+      "minOffset": 1008,
+      "maxOffset": 5115627681,
+      "offsetsBeyondUInt32": 740,
+      "tableSHA256": "775d00a0dac5b1c5cd272a779ad53e5b275d139bb928d56ed2c5113e52fbfef6"
+    },
+    {
+      "path": "/moov/trak/mdia/minf/stbl/co64",
+      "count": 4608,
+      "flags": 0,
+      "minOffset": 48,
+      "maxOffset": 5115626723,
+      "offsetsBeyondUInt32": 740,
+      "tableSHA256": "e94abdbe573014038d656856ac36b7ffcd6585cde6695b573beb9cb122246bd4"
+    }
+  ]
+}

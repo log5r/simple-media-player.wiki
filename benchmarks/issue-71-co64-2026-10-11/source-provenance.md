@@ -1,0 +1,1 @@
+基準 HEAD: 88f559c81a294505c6a5663beb551ad3a3ab58a1。#74後の作業中source snapshotを再利用した一時Release test。LibraryService／MP4 writer は実製品source、native readerに #74 読取件数計数hookあり（書込動作は変更なし）。製品sourceの差替えはしない。SwiftDataは一時Library.store、原本はAPFS clone、ユーザーmedia/libraryは使わない。

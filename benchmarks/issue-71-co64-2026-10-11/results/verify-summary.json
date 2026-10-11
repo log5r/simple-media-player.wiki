@@ -1,0 +1,20 @@
+{
+  "decodedStreamHashMatches": true,
+  "packetStreamHashMatches": true,
+  "allDecodeLogsEmpty": true,
+  "allCo64TablesMatch": true,
+  "unchangedFtypMdat": true,
+  "beforeMoov": {
+    "type": "moov",
+    "offset": 5116734636,
+    "size": 134969
+  },
+  "afterMoov": {
+    "type": "moov",
+    "offset": 5116734636,
+    "size": 135000
+  },
+  "sizeChange": 31,
+  "unchangedDuration": "192.020996",
+  "unchangedArtistAlbumComment": true
+}

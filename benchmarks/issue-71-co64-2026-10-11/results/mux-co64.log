@@ -1,0 +1,15 @@
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 576512, current: 576000; changing to 576513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 1152512, current: 1152000; changing to 1152513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 1728512, current: 1728000; changing to 1728513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 2304512, current: 2304000; changing to 2304513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 2880512, current: 2880000; changing to 2880513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 3456512, current: 3456000; changing to 3456513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 4032512, current: 4032000; changing to 4032513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 4608512, current: 4608000; changing to 4608513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 5184512, current: 5184000; changing to 5184513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 5760512, current: 5760000; changing to 5760513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 6336512, current: 6336000; changing to 6336513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 6912512, current: 6912000; changing to 6912513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 7488512, current: 7488000; changing to 7488513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 8064512, current: 8064000; changing to 8064513. This may result in incorrect timestamps in the output file.
+[aost#0:1/copy @ 0x762d0dc300] Non-monotonic DTS; previous: 8640512, current: 8640000; changing to 8640513. This may result in incorrect timestamps in the output file.

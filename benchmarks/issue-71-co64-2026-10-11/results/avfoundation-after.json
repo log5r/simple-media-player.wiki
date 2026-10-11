@@ -1,0 +1,15 @@
+{
+  "actualFrameSeconds" : 189.97933333333333,
+  "durationSeconds" : 192.02099999999999,
+  "frameHeight" : 720,
+  "frameWidth" : 1280,
+  "isPlayable" : true,
+  "path" : "\/private\/tmp\/smp-issues-71\/media\/saved-real-co64.m4v",
+  "requestedFrameSeconds" : 190,
+  "tags" : {
+    "album" : "Unchanged album",
+    "artist" : "Unchanged artist",
+    "title" : "Changed co64 title through LibraryService 2026-10-11"
+  },
+  "trackCount" : 2
+}
