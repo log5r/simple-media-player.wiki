@@ -67,3 +67,45 @@ Issue: [#66](https://github.com/log5r/simple-media-player/issues/66)（元は [#
 ## 補足
 
 SFBAudioEngine 0.14 の Monkey's Audio のエンコーダーは、書き込みバイト数の出力先に NULL を渡されるとクラッシュした（`SFBMonkeysAudioEncoder.mm:71`）。アプリはこのエンコーダーを使っていない。計測用の APE は、複製したパッケージに NULL チェックを一時的に入れて作った。
+
+
+## 追加確認と準備中の一時停止（#75、#66）
+
+確認日: 2026-10-11（JST）。前掲の数値と未検証一覧は88f559c時点の記録として維持する。この追記では、[#75](https://github.com/log5r/simple-media-player/issues/75) の一時停止条件と、[#66](https://github.com/log5r/simple-media-player/issues/66) の旧ゲイン移行を確認した。
+
+### 準備待ちでの engine.start の回避
+
+旧曲を止めて残響を排出する期限が来たとき、現在の読み込み世代の準備中で再生を希望している場合だけ、`engine.pause()` を見送る。残響バッファは期限にリセットする。現世代の準備失敗やキャンセル完了では再生希望を解除し、一時停止を再予約する。旧世代の完了は世代番号と load ID の両方で除外する。
+
+準備中の `seek(autoPlay:false)` は以前の再生希望を解除し、その後の `play()` は保留 seek も再生希望へ更新する。stop／pause は準備を続ける従来の意味を保つ。これらの完了順序を `AudioEnginePreparationSuspensionTests` で固定し、期限前／期限超過、停止希望、失敗、キャンセル、後着 play、suspend、次 load、reset を確認した。状態は所有する control queue から非同期に検査する。
+
+現行の作業中 Release source を使い、before の `AudioEngineService` だけを88f559cから取得した。前曲 prev.m4a を再生し、対象の互換 PCM cache を各回削除してから `load → play` を呼んだ。各形式5回の中央値は次のとおり。区間は load 呼び出しから playerNode.play 完了までで、装置からの可聴音の開始時刻ではない。
+
+| 形式 | 修正前 load→play | 修正後 load→play | 修正前 prepare | 修正後 prepare | 修正前 start | pause 回数 前→後 |
+| --- | --- | --- | --- | --- | --- | --- |
+| WV | 550.679 ms | 426.533 ms | 430.896 ms | 424.428 ms | 110.228 ms | 5→0 |
+| WMA | 250.785 ms | 250.149 ms | 249.168 ms | 244.967 ms | 発生なし | 0→0 |
+| APE | 1045.680 ms | 964.053 ms | 983.803 ms | 954.804 ms | 52.244 ms | 5→0 |
+| MPC | 221.047 ms | 175.593 ms | 214.647 ms | 166.329 ms | 発生なし | 0→0 |
+
+修正後は全形式で engine.start が発生せず、WV／APE では準備中 pause と restart の解消を確認できた。MPC の変化は prepare 自体の差なので、この修正の効果と断定しない。WMA／MPC は修正前も実時間の期限約357〜360 msより先に準備が終わった。前後とも stop 後500 msの放置で pause した。
+
+実 mixer tap で残響も観測した。largeHall・wet100%・volume0.15で旧曲を再生し、無音 WAV の準備を止めた。load後300〜500 msの最大振幅は0.017809156、期限後は1.4925881e-7、準備後の無音曲は5.648787e-8だった。期限後にも2 bufferを受信し、その間 engine.pause は起きなかった。エンジンを保持したまま残響を消せることを、tap 出力の範囲で確認した。
+
+計測本体は `swiftc -O -g`。同じ Release build-for-testing の採用依存 object を前後でリンクし、これらには coverage counter が含まれる。配布 binary の絶対時間の再現ではない。関連5 suite・29 testsは5.084秒で成功し、最終統合 Release 全単体804件・129 suiteも39.156秒ですべて成功した。全体 SwiftLint は終了0だった。iPhone Simulatorの全797件・130 suiteも54.632秒で成功したが、iPhone実機の切り替えと正規化は未検証である。
+
+### 旧形式のゲイン移行
+
+旧6889bd1の `AudioLoudnessNormalizer` をそのままコンパイルした seed プロセスで、専用 UserDefaults domain に旧形式のゲイン256件を保存した。合成ファイル名に Unicode と `|` を含めた。別プロセスの現行 cache に移行すると、256件すべてが旧値と一致し、旧キーの削除と再計測0件を確認できた。
+
+自動移行の最初の `entryURL → legacyMigration → UserDefaults.standard` も別プロセスで確認した。cache の保存先だけを隔離し、旧 seed の domain と新プロセス名を専用の同じ名前にそろえた。この条件下で、未変更の自動移行経路が256／256件を引き継ぎ、旧キーを削除し、新gainファイル256件を作った。専用 domain は終了時に削除した。利用者の既存 defaults や通常の cache は変更していない。
+
+恒久テスト `aFullLegacyDictionaryMigratesWithoutMeasuringAgain` も追加した。ここで確認したのは合成データと専用 domain の移行であり、実楽曲の冒頭ノイズ・途中のゲイン変化の聴き比べ、実機と UI の操作経路は残る。
+
+### 再現資材と解析側の残条件
+
+各回の元値・再現コード・trace の相関表は [benchmarks の README](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/benchmarks/issue-75-76-2026-10-11/README.md) にまとめた。巨大な trace bundle と音声は保存対象から外し、数値JSONと処理・CPU stackの要約を残した。元のtraceは `/private/tmp/smp-issues-75-76/` にある。パラメータ化したセット全体の再実行は未実施で、元計測は固定tmpパスの版で行った。
+
+解析時に残る utility 開始遅延の再現と、効果がなかった executor preference 候補は [MusicAnalysis-Executor-Trace](MusicAnalysis-Executor-Trace) に記録する。#76 の調査結果を、#75 の切り替え改善と混同しない。
+
+実compile sourceとcommandは同じbenchmarksの `source-snapshots/`、差替え内容は `source-provenance.md`、SHA-256は `SHA256SUMS` に保存した。

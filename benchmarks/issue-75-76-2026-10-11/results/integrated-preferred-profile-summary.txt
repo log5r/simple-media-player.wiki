@@ -1,0 +1,114 @@
+matching samples 10151 threads Counter({'service-probe-preferred (0x1e30219) (service-probe-preferred, pid: 65424)': 9175, 'service-probe-preferred (0x1e30236) (service-probe-preferred, pid: 65424)': 538, 'service-probe-preferred (0x1e302f5) (service-probe-preferred, pid: 65424)': 136, 'service-probe-preferred (0x1e302f3) (service-probe-preferred, pid: 65424)': 60, 'service-probe-preferred (0x1e302c1) (service-probe-preferred, pid: 65424)': 59, 'service-probe-preferred (0x1e30218) (service-probe-preferred, pid: 65424)': 55, 'service-probe-preferred (0x1e3046f) (service-probe-preferred, pid: 65424)': 55, 'service-probe-preferred (0x1e3046e) (service-probe-preferred, pid: 65424)': 37, 'service-probe-preferred (0x1e30233) (service-probe-preferred, pid: 65424)': 36})
+1557 0x2299f0138 [MusicUnderstanding]
+922 0x2299e9bb0 [MusicUnderstanding]
+625 0x2299efee8 [MusicUnderstanding]
+531 0x229a14b60 [MusicUnderstanding]
+462 0x229a0acac [MusicUnderstanding]
+447 0x229ac96b8 [MusicUnderstanding]
+445 0x2299d57d0 [MusicUnderstanding]
+428 0x1a74b7ca8 [Espresso]
+342 0x229a12f94 [MusicUnderstanding]
+253 0x2299d607c [MusicUnderstanding]
+241 0x2299f1740 [MusicUnderstanding]
+222 0x2299dc334 [MusicUnderstanding]
+208 0x2299f1854 [MusicUnderstanding]
+203 0x229ac8888 [MusicUnderstanding]
+199 0x229a168d0 [MusicUnderstanding]
+196 0x2299eaa5c [MusicUnderstanding]
+184 0x229a1239c [MusicUnderstanding]
+179 0x2299ea324 [MusicUnderstanding]
+171 0x229a40e84 [MusicUnderstanding]
+155 0x2299ebeb8 [MusicUnderstanding]
+146 0x229ac4b54 [MusicUnderstanding]
+145 0x2299cc3ac [MusicUnderstanding]
+136 0x2299eb048 [MusicUnderstanding]
+105 0x2299d5e78 [MusicUnderstanding]
+99 E5RT::E5BundleCacheKeyUtils::ToE5BundleCacheKey(MIL::IRProgram const&, E5RT::E5CompilerOptions const*) [Espresso]
+
+STACK
+1545
+DyldSharedCache::forEachImageTextSegment(void (unsigned long long, unsigned long long, unsigned char const*, char const*, bool&) block_pointer) const [dyld]
+dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**) [dyld]
+dyld4::APIs::_dyld_images_for_addresses(unsigned int, void const**, dyld_image_uuid_offset*) [dyld]
+backtrace_image_offsets [libsystem_c.dylib]
+os_log_backtrace_create_from_pcs [libsystem_trace.dylib]
+os_log_backtrace_create_from_return_address [libsystem_trace.dylib]
+_os_log_impl_flatten_and_send [libsystem_trace.dylib]
+__os_signpost_emit_impl [libsystem_trace.dylib]
+
+STACK
+1491
+0x2299f0138 [MusicUnderstanding]
+0x2299efee8 [MusicUnderstanding]
+0x2299f3e48 [MusicUnderstanding]
+0x2299f29cc [MusicUnderstanding]
+0x2299f1e6c [MusicUnderstanding]
+0x2299ed8e4 [MusicUnderstanding]
+0x229ac7a24 [MusicUnderstanding]
+0x229ac7308 [MusicUnderstanding]
+
+STACK
+476
+invocation function for block in dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**) [dyld]
+dyld4::APIs::findImageMappedAt(void const*, mach_o::UnsafeHeader const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**) [dyld]
+dyld4::APIs::_dyld_images_for_addresses(unsigned int, void const**, dyld_image_uuid_offset*) [dyld]
+backtrace_image_offsets [libsystem_c.dylib]
+os_log_backtrace_create_from_pcs [libsystem_trace.dylib]
+os_log_backtrace_create_from_return_address [libsystem_trace.dylib]
+_os_log_impl_flatten_and_send [libsystem_trace.dylib]
+__os_signpost_emit_impl [libsystem_trace.dylib]
+
+STACK
+364
+swift_isUniquelyReferenced_nonNull_native [libswiftCore.dylib]
+0x2299efee8 [MusicUnderstanding]
+0x2299f3e48 [MusicUnderstanding]
+0x2299f29cc [MusicUnderstanding]
+0x2299f1e6c [MusicUnderstanding]
+0x2299ed8e4 [MusicUnderstanding]
+0x229ac7a24 [MusicUnderstanding]
+0x229ac7308 [MusicUnderstanding]
+
+STACK
+241
+0x2299f1740 [MusicUnderstanding]
+0x2299efee8 [MusicUnderstanding]
+0x2299f3e48 [MusicUnderstanding]
+0x2299f29cc [MusicUnderstanding]
+0x2299f1e6c [MusicUnderstanding]
+0x2299ed8e4 [MusicUnderstanding]
+0x229ac7a24 [MusicUnderstanding]
+0x229ac7308 [MusicUnderstanding]
+
+STACK
+219
+0x22f0e0849 []
+0x2299efee8 [MusicUnderstanding]
+0x2299f3e48 [MusicUnderstanding]
+0x2299f29cc [MusicUnderstanding]
+0x2299f1e6c [MusicUnderstanding]
+0x2299ed8e4 [MusicUnderstanding]
+0x229ac7a24 [MusicUnderstanding]
+0x229ac7308 [MusicUnderstanding]
+
+STACK
+208
+0x2299f1854 [MusicUnderstanding]
+0x2299efee8 [MusicUnderstanding]
+0x2299f3e48 [MusicUnderstanding]
+0x2299f29cc [MusicUnderstanding]
+0x2299f1e6c [MusicUnderstanding]
+0x2299ed8e4 [MusicUnderstanding]
+0x229ac7a24 [MusicUnderstanding]
+0x229ac7308 [MusicUnderstanding]
+
+STACK
+176
+_platform_memmove [libsystem_platform.dylib]
+CoreML::MultiArrayBuffer::getBytesWithHandler(void (void const*, unsigned long) block_pointer) const [CoreML]
+invocation function for block in bool CoreML::copyMultiArrayVI<float, float>(CoreML::MultiArrayBuffer const&, CoreML::MultiArrayBuffer&) [CoreML]
+CoreML::MultiArrayBuffer::getBytesWithHandler(void (void const*, unsigned long) block_pointer) const [CoreML]
+CoreML::MultiArrayBuffer::copyInto(CoreML::MultiArrayBuffer&) const [CoreML]
++[MLMultiArray(Concatenating) _multiArrayByConcatenatingMultiArrays:alongAxis:dataType:] [CoreML]
++[MLMultiArray(Concatenating) multiArrayByConcatenatingMultiArrays:alongAxis:dataType:] [CoreML]
+0x19344bf34 [CoreML]

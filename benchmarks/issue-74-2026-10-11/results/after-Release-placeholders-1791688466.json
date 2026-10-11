@@ -1,0 +1,26 @@
+{
+  "configuration" : "Release",
+  "didSaveNotifications" : 500,
+  "elapsedSeconds" : 1.397510958,
+  "failed" : 0,
+  "failures" : [
+
+  ],
+  "persistedChanged" : 500,
+  "probes" : {
+    "flacReader" : 166,
+    "id3Reader" : 167,
+    "mp4Reader" : 167
+  },
+  "progressReports" : 500,
+  "saveCount" : 500,
+  "saveHookCalls" : 500,
+  "saveMaxSeconds" : 0.0076272090000000002,
+  "saveMedianSeconds" : 0.00054624999999999997,
+  "saveTotalSeconds" : 0.30684866600000005,
+  "unprocessed" : 0,
+  "updated" : 500,
+  "variant" : "placeholders",
+  "verifiedFiles" : 500,
+  "version" : "after"
+}

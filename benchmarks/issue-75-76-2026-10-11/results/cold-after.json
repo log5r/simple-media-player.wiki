@@ -1,0 +1,162 @@
+[
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wv",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 437.06491599999998,
+    "prepareMs" : 427.17291599999999,
+    "repetition" : 0
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wv",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 387.57804199999998,
+    "prepareMs" : 384.178584,
+    "repetition" : 1
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wv",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 413.62037500000002,
+    "prepareMs" : 408.728208,
+    "repetition" : 2
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wv",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 426.53316699999999,
+    "prepareMs" : 424.427708,
+    "repetition" : 3
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wv",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 570.02300000000002,
+    "prepareMs" : 566.42045800000005,
+    "repetition" : 4
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wma",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 230.63041699999999,
+    "prepareMs" : 226.75145800000001,
+    "repetition" : 0
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wma",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 279.58337499999999,
+    "prepareMs" : 270.89095800000001,
+    "repetition" : 1
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wma",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 227.10570799999999,
+    "prepareMs" : 219.406959,
+    "repetition" : 2
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wma",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 250.14866699999999,
+    "prepareMs" : 244.966917,
+    "repetition" : 3
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wma",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 252.53337500000001,
+    "prepareMs" : 251.149709,
+    "repetition" : 4
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.ape",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 951.11562500000002,
+    "prepareMs" : 946.40966600000002,
+    "repetition" : 0
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.ape",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 982.55512499999998,
+    "prepareMs" : 979.68445799999995,
+    "repetition" : 1
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.ape",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 956.77750000000003,
+    "prepareMs" : 953.08191599999998,
+    "repetition" : 2
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.ape",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 964.05312500000002,
+    "prepareMs" : 954.80362500000001,
+    "repetition" : 3
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.ape",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 976.79112499999997,
+    "prepareMs" : 972.23862499999996,
+    "repetition" : 4
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.mpc",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 189.23933400000001,
+    "prepareMs" : 179.73908399999999,
+    "repetition" : 0
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.mpc",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 182.87645800000001,
+    "prepareMs" : 179.00045900000001,
+    "repetition" : 1
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.mpc",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 168.35120900000001,
+    "prepareMs" : 166.329375,
+    "repetition" : 2
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.mpc",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 175.59295900000001,
+    "prepareMs" : 165.50145800000001,
+    "repetition" : 3
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.mpc",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 169.64729199999999,
+    "prepareMs" : 164.98079200000001,
+    "repetition" : 4
+  }
+]

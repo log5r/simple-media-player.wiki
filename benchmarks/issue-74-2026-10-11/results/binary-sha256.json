@@ -1,0 +1,10 @@
+{
+  "before": {
+    "dd-before/Build/Products/Release/SimpleMediaPlayer.app/Contents/MacOS/SimpleMediaPlayer": "08abacdbb3861df9cced72f5826f40b0e292defe5d9d6fac6ebed5cd1b75e499",
+    "dd-before/Build/Products/Release/SimpleMediaPlayer.app/Contents/PlugIns/SimpleMediaPlayerTests.xctest/Contents/MacOS/SimpleMediaPlayerTests": "ebf2efeb997529207b9e96068d047f755e3d64645c76e0827570f2f3ff7f1740"
+  },
+  "after": {
+    "dd-after/Build/Products/Release/SimpleMediaPlayer.app/Contents/MacOS/SimpleMediaPlayer": "ada85848eea7697272307cc5c0d4b2847ccc4491d16235bb90b38f06b3a1af5b",
+    "dd-after/Build/Products/Release/SimpleMediaPlayer.app/Contents/PlugIns/SimpleMediaPlayerTests.xctest/Contents/MacOS/SimpleMediaPlayerTests": "e5a635e526b64c2d1c9f9fc7a2a488716392ba4d29aa17c6b32b61fe6cee78b0"
+  }
+}

@@ -1,0 +1,30 @@
+12627.884 | 7072.195 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+405.178 | 2961.043 | service-probe-integrated (0x1e2d63b) (service-probe-integrated, pid: 64315) | High/User Initiated (25) | n/a (0x0) | 0x102a6d583 service-probe-integrated
+197.321 | 4385.19 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | MusicUnderstanding.KeyModelWrapper (0x768685f2c0) | 0x229a40e84 MusicUnderstanding
+128.753 | 6329.57 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | MusicUnderstanding.KeyModelWrapper (0x768685f2c0) | 0x229a40e84 MusicUnderstanding
+128.269 | 4979.348 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | MusicUnderstanding.KeyModelWrapper (0x768685f2c0) | 0x229a40e84 MusicUnderstanding
+127.771 | 5457.448 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | MusicUnderstanding.KeyModelWrapper (0x768685f2c0) | 0x229a40e84 MusicUnderstanding
+126.336 | 5853.3 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | MusicUnderstanding.KeyModelWrapper (0x768685f2c0) | 0x229a40e84 MusicUnderstanding
+125.996 | 6843.653 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | MusicUnderstanding.KeyModelWrapper (0x768685f2c0) | 0x229a40e84 MusicUnderstanding
+123.912 | 4693.376 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+86.73 | 6052.697 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+85.845 | 3990.545 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | MusicUnderstanding.MusicUnderstandingSession (0x7687188500) | AVAsynchronousKeyValueLoading.load<A>(_:isolation:) libswiftAVFoundation.dylib
+83.545 | 5310.639 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+82.623 | 6639.897 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+81.597 | 1066.68 | Main Thread (0x1e2d36e) (service-probe-integrated, pid: 64315) | Medium (21) | Main Actor (0x104f20110) | specialized static IntegratedProbe.main() service-probe-integrated
+64.456 | 2246.16 | service-probe-integrated (0x1e2d63b) (service-probe-integrated, pid: 64315) | Low/Utility (17) | n/a (0x0) | specialized closure #1 in static Task<>._sleep<A>(until:tolerance:clock:) libswift_Concurrency.dylib
+35.546 | 6808.107 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+34.799 | 5422.649 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+34.445 | 5818.855 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+34.07 | 4351.12 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+33.942 | 4945.407 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+33.736 | 6295.834 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+13.071 | 4593.074 | service-probe-integrated (0x1e2d63b) (service-probe-integrated, pid: 64315) | Low/Utility (17) | n/a (0x0) | specialized closure #1 in static Task<>._sleep<A>(until:tolerance:clock:) libswift_Concurrency.dylib
+11.836 | 3967.385 | service-probe-integrated (0x1e2d63b) (service-probe-integrated, pid: 64315) | Low/Utility (17) | main.MusicAnalysisService (0x76871d0240) | 0x2b421784f libswift_Concurrency.dylib
+9.324 | 4582.511 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+6.899 | 3983.501 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | AVAsynchronousKeyValueLoading.load<A>(_:isolation:) libswiftAVFoundation.dylib
+5.735 | 6777.8 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+4.897 | 6458.323 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+4.857 | 5585.219 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+4.76 | 5979.636 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding
+4.748 | 5107.617 | service-probe-integrated (0x1e2d6bc) (service-probe-integrated, pid: 64315) | Low/Utility (17) | Global Concurrent Executor | 0x229a40e84 MusicUnderstanding

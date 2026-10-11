@@ -1,0 +1,162 @@
+[
+  {
+    "engineStartMs" : 173.06424999999999,
+    "file" : "track.wv",
+    "loadToPauseMs" : 364.10587500000003,
+    "loadToPlayMs" : 639.94858299999999,
+    "prepareMs" : 457.23558300000002,
+    "repetition" : 0
+  },
+  {
+    "engineStartMs" : 87.587666999999996,
+    "file" : "track.wv",
+    "loadToPauseMs" : 359.67554100000001,
+    "loadToPlayMs" : 520.03941599999996,
+    "prepareMs" : 422.95420899999999,
+    "repetition" : 1
+  },
+  {
+    "engineStartMs" : 149.157917,
+    "file" : "track.wv",
+    "loadToPauseMs" : 353.84362499999997,
+    "loadToPlayMs" : 554.08283300000005,
+    "prepareMs" : 396.16833400000002,
+    "repetition" : 2
+  },
+  {
+    "engineStartMs" : 77.857332999999997,
+    "file" : "track.wv",
+    "loadToPauseMs" : 357.19204100000002,
+    "loadToPlayMs" : 537.84612500000003,
+    "prepareMs" : 450.622792,
+    "repetition" : 3
+  },
+  {
+    "engineStartMs" : 110.228291,
+    "file" : "track.wv",
+    "loadToPauseMs" : 349.444458,
+    "loadToPlayMs" : 550.679125,
+    "prepareMs" : 430.89641699999999,
+    "repetition" : 4
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wma",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 286.174083,
+    "prepareMs" : 281.45474999999999,
+    "repetition" : 0
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wma",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 237.833584,
+    "prepareMs" : 237.37491700000001,
+    "repetition" : 1
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wma",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 267.36512499999998,
+    "prepareMs" : 261.73266699999999,
+    "repetition" : 2
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wma",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 250.78479200000001,
+    "prepareMs" : 249.16849999999999,
+    "repetition" : 3
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.wma",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 222.336625,
+    "prepareMs" : 219.34399999999999,
+    "repetition" : 4
+  },
+  {
+    "engineStartMs" : 187.34700000000001,
+    "file" : "track.ape",
+    "loadToPauseMs" : 353.47887500000002,
+    "loadToPlayMs" : 1182.508875,
+    "prepareMs" : 987.23699999999997,
+    "repetition" : 0
+  },
+  {
+    "engineStartMs" : 50.160457999999998,
+    "file" : "track.ape",
+    "loadToPauseMs" : 359.67166700000001,
+    "loadToPlayMs" : 1042.696625,
+    "prepareMs" : 983.06600000000003,
+    "repetition" : 1
+  },
+  {
+    "engineStartMs" : 52.375708000000003,
+    "file" : "track.ape",
+    "loadToPauseMs" : 365.46141699999998,
+    "loadToPlayMs" : 1045.6799169999999,
+    "prepareMs" : 983.80258400000002,
+    "repetition" : 2
+  },
+  {
+    "engineStartMs" : 52.243791000000002,
+    "file" : "track.ape",
+    "loadToPauseMs" : 363.54258299999998,
+    "loadToPlayMs" : 1033.587833,
+    "prepareMs" : 971.660167,
+    "repetition" : 3
+  },
+  {
+    "engineStartMs" : 34.623375000000003,
+    "file" : "track.ape",
+    "loadToPauseMs" : 358.73349999999999,
+    "loadToPlayMs" : 1062.588166,
+    "prepareMs" : 1017.673167,
+    "repetition" : 4
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.mpc",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 219.28004200000001,
+    "prepareMs" : 214.647167,
+    "repetition" : 0
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.mpc",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 222.26383300000001,
+    "prepareMs" : 218.53045800000001,
+    "repetition" : 1
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.mpc",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 221.04666700000001,
+    "prepareMs" : 209.77175,
+    "repetition" : 2
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.mpc",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 234.24158399999999,
+    "prepareMs" : 232.38079200000001,
+    "repetition" : 3
+  },
+  {
+    "engineStartMs" : -1,
+    "file" : "track.mpc",
+    "loadToPauseMs" : -1,
+    "loadToPlayMs" : 201.91779199999999,
+    "prepareMs" : 198.061542,
+    "repetition" : 4
+  }
+]

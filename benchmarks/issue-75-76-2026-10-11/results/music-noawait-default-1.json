@@ -1,0 +1,7898 @@
+{
+  "phases" : [
+    {
+      "atMs" : "2063.890917",
+      "edge" : "begin",
+      "phase" : "controller.load",
+      "queue" : "com.apple.main-thread"
+    },
+    {
+      "atMs" : "9941.060875",
+      "edge" : "end",
+      "phase" : "controller.load",
+      "queue" : "com.apple.main-thread"
+    }
+  ],
+  "samples" : [
+    {
+      "atMs" : "0.097375",
+      "latencyMs" : "0.069584",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "0.101542",
+      "latencyMs" : "0.209",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "15.272709",
+      "latencyMs" : "0.025374999999998593",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "15.322",
+      "latencyMs" : "0.0065000000000008384",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "30.319375",
+      "latencyMs" : "0.04591699999999932",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "30.336959",
+      "latencyMs" : "0.05483299999999858",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "42.883209",
+      "latencyMs" : "0.01683299999999832",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "43.68825",
+      "latencyMs" : "0.007042000000005544",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "55.49175",
+      "latencyMs" : "0.017833999999993466",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "55.711542",
+      "latencyMs" : "0.0061249999999972715",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "70.518875",
+      "latencyMs" : "0.010167000000009807",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "70.723584",
+      "latencyMs" : "0.00420799999999133",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "85.5355",
+      "latencyMs" : "0.005375000000000796",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "85.732709",
+      "latencyMs" : "0.0038749999999936335",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "100.545959",
+      "latencyMs" : "0.0057910000000021",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "100.741875",
+      "latencyMs" : "0.00462500000000432",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "115.558292",
+      "latencyMs" : "0.006875000000007958",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "115.747334",
+      "latencyMs" : "0.003916000000003805",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "130.582459",
+      "latencyMs" : "0.019499999999993634",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "130.756792",
+      "latencyMs" : "0.005083000000013271",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "145.62075",
+      "latencyMs" : "0.02304200000000378",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "145.621209",
+      "latencyMs" : "0.03520800000001145",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "160.656",
+      "latencyMs" : "0.005624999999980673",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "160.673125",
+      "latencyMs" : "0.007749999999987267",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "175.667459",
+      "latencyMs" : "0.004290999999994938",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "175.689834",
+      "latencyMs" : "0.008250000000003865",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "190.678375",
+      "latencyMs" : "0.004792000000009011",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "190.705209",
+      "latencyMs" : "0.004541000000017448",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "205.689459",
+      "latencyMs" : "0.00462500000000432",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "205.716084",
+      "latencyMs" : "0.005500000000012051",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "220.701917",
+      "latencyMs" : "0.005374999999986585",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "220.726667",
+      "latencyMs" : "0.00333299999999781",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "235.713917",
+      "latencyMs" : "0.0049579999999878055",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "235.717417",
+      "latencyMs" : "0.007166999999981272",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "250.752417",
+      "latencyMs" : "0.04704200000000469",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "250.752459",
+      "latencyMs" : "0.0786250000000166",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "261.730542",
+      "latencyMs" : "0.031082999999966887",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "265.841167",
+      "latencyMs" : "0.0262079999999969",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "272.686209",
+      "latencyMs" : "0.03920799999997371",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "278.948584",
+      "latencyMs" : "0.045541000000014265",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "287.754042",
+      "latencyMs" : "0.03291699999999764",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "294.037875",
+      "latencyMs" : "0.043917000000021744",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "298.740334",
+      "latencyMs" : "0.032083000000000084",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "309.155834",
+      "latencyMs" : "0.04929099999998243",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "311.910417",
+      "latencyMs" : "0.03662500000001501",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "322.193709",
+      "latencyMs" : "0.050499999999999545",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "324.244917",
+      "latencyMs" : "0.037208000000021",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "333.768875",
+      "latencyMs" : "0.06437500000004093",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "337.965334",
+      "latencyMs" : "0.043541000000004715",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "348.869959",
+      "latencyMs" : "0.04758300000003146",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "352.666625",
+      "latencyMs" : "0.11624999999997954",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "359.202459",
+      "latencyMs" : "0.03704100000004473",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "367.106084",
+      "latencyMs" : "0.061540999999976975",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "371.071417",
+      "latencyMs" : "0.04033299999997553",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "377.662584",
+      "latencyMs" : "0.04616600000002791",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "386.033667",
+      "latencyMs" : "0.06283300000001191",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "391.349792",
+      "latencyMs" : "0.058500000000037744",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "400.420125",
+      "latencyMs" : "0.08162500000003092",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "406.193042",
+      "latencyMs" : "0.045250000000010004",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "410.584625",
+      "latencyMs" : "0.125",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "421.284084",
+      "latencyMs" : "0.06433299999997644",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "425.778042",
+      "latencyMs" : "0.0550829999999678",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "436.3895",
+      "latencyMs" : "0.039874999999995",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "436.74325",
+      "latencyMs" : "0.009875000000022283",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "449.953834",
+      "latencyMs" : "0.10279100000002472",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "450.024334",
+      "latencyMs" : "0.058625000000006366",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "462.752709",
+      "latencyMs" : "0.02174999999999727",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "465.104667",
+      "latencyMs" : "0.024625000000014552",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "475.702792",
+      "latencyMs" : "0.03258299999998826",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "480.159959",
+      "latencyMs" : "0.03066599999999653",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "486.508209",
+      "latencyMs" : "0.019457999999985987",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "492.777709",
+      "latencyMs" : "0.034874999999999545",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "501.567584",
+      "latencyMs" : "0.03941600000001699",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "504.817375",
+      "latencyMs" : "0.029958999999962543",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "513.081334",
+      "latencyMs" : "0.017583000000058746",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "515.2605",
+      "latencyMs" : "0.02091700000005403",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "526.285",
+      "latencyMs" : "0.0352500000000191",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "527.000667",
+      "latencyMs" : "0.012875000000008185",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "537.249209",
+      "latencyMs" : "0.029791000000045642",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "541.3505",
+      "latencyMs" : "0.019416999999975815",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "551.947625",
+      "latencyMs" : "0.03520900000000893",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "556.305625",
+      "latencyMs" : "0.06558400000005804",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "567.052292",
+      "latencyMs" : "0.04250000000001819",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "571.423959",
+      "latencyMs" : "0.0612500000000864",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "582.124875",
+      "latencyMs" : "0.037833999999975276",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "582.124875",
+      "latencyMs" : "0.05729200000007495",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "597.247959",
+      "latencyMs" : "0.07524999999998272",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "597.247917",
+      "latencyMs" : "0.10379199999999855",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "612.391875",
+      "latencyMs" : "0.049083999999993466",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "612.39275",
+      "latencyMs" : "0.07233400000006895",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "625.75625",
+      "latencyMs" : "0.04016699999999673",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "626.197417",
+      "latencyMs" : "0.023833000000081483",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "636.659167",
+      "latencyMs" : "0.05545799999993051",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "639.539459",
+      "latencyMs" : "0.07354100000009112",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "651.744959",
+      "latencyMs" : "0.05279099999995651",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "652.846542",
+      "latencyMs" : "0.129291999999964",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "666.862459",
+      "latencyMs" : "0.151958000000036",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "667.08425",
+      "latencyMs" : "0.13924999999994725",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "678.96875",
+      "latencyMs" : "0.061916999999994005",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "682.281125",
+      "latencyMs" : "0.08287500000005821",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "694.103834",
+      "latencyMs" : "0.07020799999997962",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "694.22475",
+      "latencyMs" : "0.01412500000003547",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "707.537959",
+      "latencyMs" : "0.0957499999999527",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "709.285709",
+      "latencyMs" : "0.06329100000004928",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "722.697375",
+      "latencyMs" : "0.040334000000029846",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "724.402084",
+      "latencyMs" : "0.02612500000009277",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "735.212209",
+      "latencyMs" : "0.07170799999994415",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "738.969292",
+      "latencyMs" : "0.06483300000002146",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "748.520042",
+      "latencyMs" : "0.10508300000003601",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "754.080959",
+      "latencyMs" : "0.029041000000006534",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "759.925667",
+      "latencyMs" : "0.06166700000005676",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "769.161834",
+      "latencyMs" : "0.0660410000000411",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "774.052334",
+      "latencyMs" : "0.07341600000006565",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "782.189",
+      "latencyMs" : "0.02975000000003547",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "786.508709",
+      "latencyMs" : "0.03466600000001563",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "796.218",
+      "latencyMs" : "0.06337500000006457",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "801.624167",
+      "latencyMs" : "0.06295799999998053",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "808.776167",
+      "latencyMs" : "0.061458000000016",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "816.773792",
+      "latencyMs" : "0.06283300000006875",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "823.904125",
+      "latencyMs" : "0.05366700000001856",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "828.3665",
+      "latencyMs" : "0.06725000000005821",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "839.048709",
+      "latencyMs" : "0.09679099999993923",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "839.461625",
+      "latencyMs" : "0.06375000000002728",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "854.248",
+      "latencyMs" : "0.05866699999990033",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "854.562917",
+      "latencyMs" : "0.01737500000001546",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "867.134917",
+      "latencyMs" : "0.08254199999998946",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "868.202792",
+      "latencyMs" : "0.04937499999994088",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "879.325209",
+      "latencyMs" : "0.047000000000025466",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "880.600042",
+      "latencyMs" : "0.021541999999953987",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "891.81075",
+      "latencyMs" : "0.07875000000001364",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "893.861792",
+      "latencyMs" : "0.04733299999998053",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "903.352959",
+      "latencyMs" : "0.06941599999993286",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "908.791334",
+      "latencyMs" : "0.050082999999972344",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "916.586209",
+      "latencyMs" : "0.04641599999990831",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "921.045417",
+      "latencyMs" : "0.06454199999996035",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "930.9175",
+      "latencyMs" : "0.07875000000001364",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "933.786125",
+      "latencyMs" : "0.05220900000006168",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "941.426042",
+      "latencyMs" : "0.045332999999914136",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "945.036084",
+      "latencyMs" : "0.04095800000004601",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "951.639584",
+      "latencyMs" : "0.03133300000001782",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "960.157542",
+      "latencyMs" : "0.07808299999999235",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "964.563084",
+      "latencyMs" : "0.059833000000026004",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "975.308959",
+      "latencyMs" : "0.05866600000001654",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "975.930459",
+      "latencyMs" : "0.032958000000007814",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "989.203042",
+      "latencyMs" : "0.5334169999999858",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "990.840375",
+      "latencyMs" : "0.13800000000003365",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1004.627",
+      "latencyMs" : "0.13758400000006077",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1006.417542",
+      "latencyMs" : "0.075458000000026",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1019.817834",
+      "latencyMs" : "0.05908300000010058",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1021.529084",
+      "latencyMs" : "0.03541599999994105",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1033.783292",
+      "latencyMs" : "0.07354199999986122",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1036.449042",
+      "latencyMs" : "0.02870800000005147",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1047.722625",
+      "latencyMs" : "0.060624999999845386",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1050.3675",
+      "latencyMs" : "0.06099999999992178",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1061.430209",
+      "latencyMs" : "0.05149999999980537",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1062.822959",
+      "latencyMs" : "0.023165999999946507",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1074.584042",
+      "latencyMs" : "0.04525000000012369",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1076.7477920000001",
+      "latencyMs" : "0.06329199999981938",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1089.682959",
+      "latencyMs" : "0.03908300000011877",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1090.496709",
+      "latencyMs" : "0.0184159999998883",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1103.20425",
+      "latencyMs" : "0.047708999999940715",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1105.229167",
+      "latencyMs" : "0.042333000000098764",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1115.458917",
+      "latencyMs" : "0.03470800000013696",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1116.996209",
+      "latencyMs" : "0.022166000000197528",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1127.972792",
+      "latencyMs" : "0.04458299999987503",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1131.627584",
+      "latencyMs" : "0.0260409999998501",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1143.0742500000001",
+      "latencyMs" : "0.05099999999993088",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1146.701",
+      "latencyMs" : "0.03791699999987941",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1153.304917",
+      "latencyMs" : "0.044000000000096406",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1161.767875",
+      "latencyMs" : "0.025167000000010376",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1167.028417",
+      "latencyMs" : "0.03908300000011877",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1175.321417",
+      "latencyMs" : "0.19650000000001455",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1180.655292",
+      "latencyMs" : "0.02870800000005147",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1186.317584",
+      "latencyMs" : "0.04208300000004783",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1195.734",
+      "latencyMs" : "0.07470899999998437",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1198.242375",
+      "latencyMs" : "0.026583999999957086",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1206.278084",
+      "latencyMs" : "0.02670799999987139",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1212.895334",
+      "latencyMs" : "0.05637499999988904",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1221.36025",
+      "latencyMs" : "0.06154200000014498",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1228.0015",
+      "latencyMs" : "0.05512499999986176",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1233.105834",
+      "latencyMs" : "0.03175000000010186",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1243.116542",
+      "latencyMs" : "0.06179199999996854",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1248.179125",
+      "latencyMs" : "0.05287499999985812",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1257.357209",
+      "latencyMs" : "0.04324999999994361",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1258.545334",
+      "latencyMs" : "0.04958299999998417",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1272.4742919999999",
+      "latencyMs" : "0.054333000000042375",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1272.473584",
+      "latencyMs" : "0.07395799999994779",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1287.28975",
+      "latencyMs" : "0.05441700000005767",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1287.378",
+      "latencyMs" : "0.016667000000097687",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1300.518959",
+      "latencyMs" : "0.04083300000002055",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1300.620292",
+      "latencyMs" : "0.011041999999861218",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1315.65225",
+      "latencyMs" : "0.029250000000047294",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1315.610834",
+      "latencyMs" : "0.09283299999992778",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1326.812709",
+      "latencyMs" : "0.03995800000006966",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1330.750542",
+      "latencyMs" : "0.04904199999987213",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1341.885917",
+      "latencyMs" : "0.03054199999996854",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1344.804125",
+      "latencyMs" : "0.050041999999848485",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1352.861292",
+      "latencyMs" : "0.063083000000006",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1359.921292",
+      "latencyMs" : "0.06420800000000781",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1367.990625",
+      "latencyMs" : "0.08108400000014626",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1373.0172499999999",
+      "latencyMs" : "0.09741700000017772",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1382.393834",
+      "latencyMs" : "0.08912499999996726",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1384.553542",
+      "latencyMs" : "0.03662499999995816",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1394.021542",
+      "latencyMs" : "0.04095800000004601",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1396.349667",
+      "latencyMs" : "0.02945799999997689",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1406.519459",
+      "latencyMs" : "0.02829099999985374",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1406.519542",
+      "latencyMs" : "0.04529200000001765",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1419.684709",
+      "latencyMs" : "0.029290999999830092",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1421.575875",
+      "latencyMs" : "0.024916999999959444",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1430.949959",
+      "latencyMs" : "0.039166000000022905",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1433.144459",
+      "latencyMs" : "0.031415999999808264",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1446.026292",
+      "latencyMs" : "0.03970800000001873",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1446.310334",
+      "latencyMs" : "0.018957999999884123",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1457.255209",
+      "latencyMs" : "0.025833000000147877",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1459.495125",
+      "latencyMs" : "0.016667000000097687",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1470.025417",
+      "latencyMs" : "0.02437499999996362",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1472.3073749999999",
+      "latencyMs" : "0.024334000000180822",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1483.662084",
+      "latencyMs" : "0.07549999999991996",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1486.5273750000001",
+      "latencyMs" : "0.029666999999790278",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1498.765584",
+      "latencyMs" : "0.025166000000126587",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1500.4205",
+      "latencyMs" : "0.05379199999993034",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1512.182667",
+      "latencyMs" : "0.026332999999794993",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1512.182334",
+      "latencyMs" : "0.049250000000029104",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1524.601334",
+      "latencyMs" : "0.03329100000019025",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1527.2731669999998",
+      "latencyMs" : "0.02750000000014552",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1538.9975",
+      "latencyMs" : "0.0340000000001055",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1538.997542",
+      "latencyMs" : "0.04991699999982302",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1552.837375",
+      "latencyMs" : "0.030124999999770807",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1554.089667",
+      "latencyMs" : "0.022083000000066022",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1566.424709",
+      "latencyMs" : "0.057916000000204804",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1569.147625",
+      "latencyMs" : "0.04579199999989214",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1581.5394999999999",
+      "latencyMs" : "0.05400000000008731",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1584.2235839999998",
+      "latencyMs" : "0.02820800000017698",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1596.699167",
+      "latencyMs" : "0.06700000000000728",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1596.697959",
+      "latencyMs" : "0.08533299999999144",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1610.103292",
+      "latencyMs" : "0.055000000000063665",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1610.1032500000001",
+      "latencyMs" : "0.09162500000002183",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1625.232959",
+      "latencyMs" : "0.049291000000039276",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1625.233",
+      "latencyMs" : "0.06595900000002075",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1640.0162500000001",
+      "latencyMs" : "0.04845899999986614",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1640.318125",
+      "latencyMs" : "0.019375000000081855",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1651.948167",
+      "latencyMs" : "0.06329199999981938",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1652.885417",
+      "latencyMs" : "0.05354200000010678",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1667.119709",
+      "latencyMs" : "0.05104099999994105",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1667.0990000000002",
+      "latencyMs" : "0.09899999999970532",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1678.551584",
+      "latencyMs" : "0.061082999999825915",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1680.7336249999998",
+      "latencyMs" : "0.0496250000001055",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1693.631375",
+      "latencyMs" : "0.03920900000002803",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1693.63125",
+      "latencyMs" : "0.05745900000010806",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1708.2105000000001",
+      "latencyMs" : "0.0906249999998181",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1708.709042",
+      "latencyMs" : "0.05970800000000054",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1719.434125",
+      "latencyMs" : "0.06233399999996436",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1722.1965420000001",
+      "latencyMs" : "0.02687500000001819",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1734.551875",
+      "latencyMs" : "0.06475000000000364",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1735.17975",
+      "latencyMs" : "0.045834000000013475",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1745.365792",
+      "latencyMs" : "0.04937500000005457",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1746.243625",
+      "latencyMs" : "0.09012499999994361",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1759.486042",
+      "latencyMs" : "0.06066699999996672",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1759.4845",
+      "latencyMs" : "0.08445899999992434",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1770.53775",
+      "latencyMs" : "0.08770899999990434",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1774.6145000000001",
+      "latencyMs" : "0.057583999999906155",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1783.671209",
+      "latencyMs" : "0.0913749999999709",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1785.9741669999999",
+      "latencyMs" : "0.08762500000011642",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1798.825875",
+      "latencyMs" : "0.07187500000009095",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1800.447917",
+      "latencyMs" : "0.04525000000012369",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1809.850125",
+      "latencyMs" : "0.055499999999938154",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1815.575334",
+      "latencyMs" : "0.05104099999994105",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1820.410042",
+      "latencyMs" : "0.02545800000007148",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1827.718042",
+      "latencyMs" : "0.04975000000013097",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1831.821917",
+      "latencyMs" : "0.06095800000002782",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1842.8395839999998",
+      "latencyMs" : "0.20012500000029831",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1843.0611669999998",
+      "latencyMs" : "0.020375000000058208",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1853.922875",
+      "latencyMs" : "0.03899999999998727",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1854.236459",
+      "latencyMs" : "0.017375000000129148",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1864.881542",
+      "latencyMs" : "0.04729199999997036",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1864.8787499999999",
+      "latencyMs" : "0.07541700000001583",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1877.3059170000001",
+      "latencyMs" : "0.08658299999979135",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1878.196875",
+      "latencyMs" : "0.05704199999991033",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1890.0295",
+      "latencyMs" : "0.053708999999798834",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1892.473084",
+      "latencyMs" : "0.05054100000006656",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1905.171542",
+      "latencyMs" : "0.10095799999999144",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1907.615459",
+      "latencyMs" : "0.08220799999980954",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1917.968709",
+      "latencyMs" : "0.06341599999996106",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1917.968667",
+      "latencyMs" : "0.0884169999999358",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1928.832917",
+      "latencyMs" : "0.06999999999993634",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1931.05225",
+      "latencyMs" : "0.04520900000011352",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1944.006709",
+      "latencyMs" : "0.10474999999996726",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1946.1706669999999",
+      "latencyMs" : "0.07779200000004494",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1957.3102920000001",
+      "latencyMs" : "0.05816699999991215",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1957.3104170000001",
+      "latencyMs" : "0.07683299999985138",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1968.4105",
+      "latencyMs" : "0.06137499999999818",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1968.4105",
+      "latencyMs" : "0.08854199999996126",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1979.392709",
+      "latencyMs" : "0.044375000000172804",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1981.946792",
+      "latencyMs" : "0.03120800000010604",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "1992.2147089999999",
+      "latencyMs" : "0.0648750000000291",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "1992.254125",
+      "latencyMs" : "0.04495900000006259",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2004.999417",
+      "latencyMs" : "0.06383299999993142",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2005.251667",
+      "latencyMs" : "0.013707999999951426",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2015.949375",
+      "latencyMs" : "0.06358399999999165",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2015.949375",
+      "latencyMs" : "0.08625000000006366",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2027.250042",
+      "latencyMs" : "0.050625000000081855",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2027.591209",
+      "latencyMs" : "0.03691600000001927",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2040.5265",
+      "latencyMs" : "0.07470899999998437",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2042.705625",
+      "latencyMs" : "0.05729199999996126",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2050.851125",
+      "latencyMs" : "0.08962500000006912",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2055.655042",
+      "latencyMs" : "0.0527500000002874",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2064.794042",
+      "latencyMs" : "0.013417000000117696",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2067.082459",
+      "latencyMs" : "0.01358299999992596",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2079.628709",
+      "latencyMs" : "0.04941599999983737",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2079.630792",
+      "latencyMs" : "0.09062500000027285",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2092.266834",
+      "latencyMs" : "0.08224999999993088",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2092.930375",
+      "latencyMs" : "0.020583999999871594",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2106.776542",
+      "latencyMs" : "0.05349999999998545",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2106.776834",
+      "latencyMs" : "0.07700000000022555",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2118.187042",
+      "latencyMs" : "0.07491699999991397",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2118.233",
+      "latencyMs" : "0.0532919999996011",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2130.26175",
+      "latencyMs" : "0.12670899999966423",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2133.301459",
+      "latencyMs" : "0.033791000000292115",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2145.546084",
+      "latencyMs" : "0.04641600000013568",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2148.357834",
+      "latencyMs" : "0.020332999999936874",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2159.269667",
+      "latencyMs" : "0.03187500000012733",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2159.466",
+      "latencyMs" : "0.016375000000152795",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2171.477459",
+      "latencyMs" : "0.027040999999826454",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2174.365834",
+      "latencyMs" : "0.04583299999967494",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2184.684667",
+      "latencyMs" : "0.04162499999983993",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2185.055875",
+      "latencyMs" : "0.087083999999777",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2198.225167",
+      "latencyMs" : "0.02704200000016499",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2200.1285",
+      "latencyMs" : "0.040209000000231754",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2208.998167",
+      "latencyMs" : "0.03562499999998181",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2213.388834",
+      "latencyMs" : "0.036375000000134605",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2219.988042",
+      "latencyMs" : "0.04500000000007276",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2224.367542",
+      "latencyMs" : "0.0314170000001468",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2235.087709",
+      "latencyMs" : "0.04216600000017934",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2237.350334",
+      "latencyMs" : "0.03629099999989194",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2245.800125",
+      "latencyMs" : "0.029083999999784282",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2248.618917",
+      "latencyMs" : "0.022458000000369793",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2257.386459",
+      "latencyMs" : "0.029332999999951426",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2259.582875",
+      "latencyMs" : "0.026499999999941792",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2268.346709",
+      "latencyMs" : "0.0340000000001055",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2274.646667",
+      "latencyMs" : "0.0467079999998532",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2281.198417",
+      "latencyMs" : "0.020250000000032742",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2285.417125",
+      "latencyMs" : "0.02408400000012989",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2293.975792",
+      "latencyMs" : "0.03495799999973315",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2298.109125",
+      "latencyMs" : "0.03812500000003638",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2304.935792",
+      "latencyMs" : "0.027457999999569438",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2311.315917",
+      "latencyMs" : "0.04899999999997817",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2319.575834",
+      "latencyMs" : "0.04208299999982046",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2324.667",
+      "latencyMs" : "0.023875000000316504",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2334.670042",
+      "latencyMs" : "0.06820799999968585",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2337.623834",
+      "latencyMs" : "0.04754099999991013",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2349.810917",
+      "latencyMs" : "0.04316700000026685",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2349.811084",
+      "latencyMs" : "0.06095800000002782",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2359.938209",
+      "latencyMs" : "0.059500000000298314",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2361.743292",
+      "latencyMs" : "0.026957999999922322",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2370.360667",
+      "latencyMs" : "0.046124999999847205",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2372.714709",
+      "latencyMs" : "0.02304100000037579",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2385.4653749999998",
+      "latencyMs" : "0.07716700000037235",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2386.482709",
+      "latencyMs" : "1.175916000000143",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2399.05625",
+      "latencyMs" : "0.06958399999984977",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2402.509625",
+      "latencyMs" : "0.022375000000010914",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2414.167875",
+      "latencyMs" : "0.029333999999835214",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2417.574334",
+      "latencyMs" : "0.06750000000010914",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2428.915542",
+      "latencyMs" : "0.024874999999610736",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2428.890792",
+      "latencyMs" : "0.07266699999991033",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2439.10675",
+      "latencyMs" : "0.046875",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2439.10675",
+      "latencyMs" : "0.06791700000030687",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2449.252292",
+      "latencyMs" : "0.04229200000008859",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2450.733084",
+      "latencyMs" : "0.02545800000007148",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2461.716",
+      "latencyMs" : "0.020667000000230473",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2465.806917",
+      "latencyMs" : "0.023958000000220636",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2472.6862499999997",
+      "latencyMs" : "0.02041700000017954",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2479.29",
+      "latencyMs" : "0.03595899999982066",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2483.662167",
+      "latencyMs" : "0.01937499999985448",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2492.54775",
+      "latencyMs" : "0.026292000000012195",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2494.677667",
+      "latencyMs" : "0.029667000000245025",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2505.640792",
+      "latencyMs" : "0.2562079999997877",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2507.615375",
+      "latencyMs" : "0.03304200000002311",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2518.788709",
+      "latencyMs" : "0.024416000000201166",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2520.92175",
+      "latencyMs" : "0.027542000000266853",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2533.7643749999997",
+      "latencyMs" : "0.07937500000025466",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2535.996834",
+      "latencyMs" : "0.036499999999705324",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2548.8927089999997",
+      "latencyMs" : "0.029208000000380707",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2551.060584",
+      "latencyMs" : "0.021625000000312866",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2559.977209",
+      "latencyMs" : "0.027540999999928317",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2562.181917",
+      "latencyMs" : "0.08970799999997325",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2570.684459",
+      "latencyMs" : "0.037832999999864114",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2577.248625",
+      "latencyMs" : "0.0694589999998243",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2585.747334",
+      "latencyMs" : "0.044082999999773165",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2591.735875",
+      "latencyMs" : "0.043791999999939435",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2600.845375",
+      "latencyMs" : "0.04258400000026086",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2605.79425",
+      "latencyMs" : "0.05225000000018554",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2615.265875",
+      "latencyMs" : "0.051458999999795196",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2620.885292",
+      "latencyMs" : "0.04516700000021956",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2629.7612090000002",
+      "latencyMs" : "0.024625000000014552",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2636.014459",
+      "latencyMs" : "0.06145800000012969",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2641.594209",
+      "latencyMs" : "0.04733299999998053",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2651.21775",
+      "latencyMs" : "0.11958400000003166",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2656.687042",
+      "latencyMs" : "0.05654199999980847",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2663.417792",
+      "latencyMs" : "0.04241699999965931",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2667.4204170000003",
+      "latencyMs" : "0.051499999999577994",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2674.7479590000003",
+      "latencyMs" : "0.049874999999701686",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2678.841875",
+      "latencyMs" : "0.05229199999985212",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2686.408584",
+      "latencyMs" : "0.04779099999996106",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2689.82775",
+      "latencyMs" : "0.052375000000211",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2700.459292",
+      "latencyMs" : "0.09095800000022791",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2703.0538340000003",
+      "latencyMs" : "0.051582999999482126",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2715.59175",
+      "latencyMs" : "0.04758399999991525",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2715.59175",
+      "latencyMs" : "0.06649999999990541",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2726.451792",
+      "latencyMs" : "0.05695800000012241",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2728.46475",
+      "latencyMs" : "0.049624999999650754",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2741.549459",
+      "latencyMs" : "0.038708000000042375",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2741.5495",
+      "latencyMs" : "0.0573340000000826",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2753.775709",
+      "latencyMs" : "0.03233300000010786",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2753.77275",
+      "latencyMs" : "0.05616699999973207",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2767.108584",
+      "latencyMs" : "0.043083000000024185",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2768.854292",
+      "latencyMs" : "0.025166999999783002",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2778.112959",
+      "latencyMs" : "0.0464999999999236",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2780.31175",
+      "latencyMs" : "0.02908400000023903",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2789.674417",
+      "latencyMs" : "0.8800419999997757",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2793.741292",
+      "latencyMs" : "0.12787499999967622",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2802.314709",
+      "latencyMs" : "0.08145799999965675",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2804.459125",
+      "latencyMs" : "0.04066700000021228",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2813.29275",
+      "latencyMs" : "0.042334000000209926",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2817.700084",
+      "latencyMs" : "0.02162499999985812",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2824.28175",
+      "latencyMs" : "0.02616699999998673",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2828.9205",
+      "latencyMs" : "2.9823749999995925",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2836.240542",
+      "latencyMs" : "0.04562500000020009",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2844.653209",
+      "latencyMs" : "0.045125000000098225",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2850.33625",
+      "latencyMs" : "0.012500000000272848",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2859.070459",
+      "latencyMs" : "0.03720800000019153",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2862.483959",
+      "latencyMs" : "0.031124999999974534",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2874.147125",
+      "latencyMs" : "0.029167000000143162",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2875.282917",
+      "latencyMs" : "0.014583000000129687",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2889.203875",
+      "latencyMs" : "0.029042000000117696",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2890.066917",
+      "latencyMs" : "0.01020799999969313",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2904.266334",
+      "latencyMs" : "0.044166000000132044",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2904.266334",
+      "latencyMs" : "0.20612500000015643",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2916.456625",
+      "latencyMs" : "0.04770900000039546",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2919.654375",
+      "latencyMs" : "0.41191699999990306",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2927.376709",
+      "latencyMs" : "0.08299999999962893",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2933.845709",
+      "latencyMs" : "0.04145799999969313",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2941.421167",
+      "latencyMs" : "0.04595800000015515",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2948.9132090000003",
+      "latencyMs" : "0.3289999999997235",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2955.87325",
+      "latencyMs" : "0.048624999999901775",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2959.802459",
+      "latencyMs" : "0.022625000000061846",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2970.809834",
+      "latencyMs" : "0.03591599999981554",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2974.846834",
+      "latencyMs" : "0.03083299999980227",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2983.689834",
+      "latencyMs" : "0.12745799999993324",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "2989.907167",
+      "latencyMs" : "1.1713330000002316",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "2994.922834",
+      "latencyMs" : "0.029125000000021828",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3005.226417",
+      "latencyMs" : "0.0314170000001468",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3009.977875",
+      "latencyMs" : "0.038167000000157714",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3015.703625",
+      "latencyMs" : "0.045666999999866675",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3025.05225",
+      "latencyMs" : "0.03391699999974662",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3030.766375",
+      "latencyMs" : "0.016499999999723514",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3040.117834",
+      "latencyMs" : "0.06516599999986283",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3045.795",
+      "latencyMs" : "0.01908400000002075",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3055.22525",
+      "latencyMs" : "0.0411669999998594",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3058.119209",
+      "latencyMs" : "0.04125000000021828",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3070.316334",
+      "latencyMs" : "0.017207999999754975",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3073.175",
+      "latencyMs" : "0.07654199999979028",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3085.363292",
+      "latencyMs" : "0.02991699999984121",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3088.290084",
+      "latencyMs" : "0.030415999999604537",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3095.726",
+      "latencyMs" : "0.02858399999968242",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3100.439542",
+      "latencyMs" : "0.07112499999993815",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3106.690542",
+      "latencyMs" : "0.021875000000363798",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3115.183292",
+      "latencyMs" : "0.019249999999829015",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3121.732167",
+      "latencyMs" : "0.014707999999700405",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3126.256667",
+      "latencyMs" : "0.051292000000103144",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3133.736292",
+      "latencyMs" : "0.03850000000011278",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3138.076542",
+      "latencyMs" : "0.02291700000023411",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3148.790834",
+      "latencyMs" : "0.025165999999899213",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3151.829209",
+      "latencyMs" : "0.03283300000020972",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3161.287125",
+      "latencyMs" : "0.019250000000283762",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3166.890209",
+      "latencyMs" : "0.04287500000009459",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3176.3285",
+      "latencyMs" : "0.023709000000053493",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3181.954334",
+      "latencyMs" : "0.06170800000018062",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3191.3716249999998",
+      "latencyMs" : "0.09112500000037471",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3197.050084",
+      "latencyMs" : "0.01920800000016243",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3206.486375",
+      "latencyMs" : "0.013500000000021828",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3207.479584",
+      "latencyMs" : "0.008374999999887223",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3221.5195",
+      "latencyMs" : "0.032875000000331056",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3221.523125",
+      "latencyMs" : "0.046208999999635125",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3235.433",
+      "latencyMs" : "0.026709000000209926",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3236.575834",
+      "latencyMs" : "0.010374999999839929",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3247.486792",
+      "latencyMs" : "0.039707999999791355",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3251.596625",
+      "latencyMs" : "0.07674999999971988",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3259.228917",
+      "latencyMs" : "0.018875000000207365",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3266.693542",
+      "latencyMs" : "0.07162500000004002",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3274.270834",
+      "latencyMs" : "0.11204100000031758",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3281.799667",
+      "latencyMs" : "0.05020799999965675",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3289.399292",
+      "latencyMs" : "0.1391249999996944",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3296.878417",
+      "latencyMs" : "0.00954200000023775",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3301.613542",
+      "latencyMs" : "8.643291999999747",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3311.928334",
+      "latencyMs" : "0.01608299999998053",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3326.960625",
+      "latencyMs" : "0.12070899999980611",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3332.7878339999997",
+      "latencyMs" : "0.22429100000044855",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3342.100584",
+      "latencyMs" : "0.010291000000052009",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3348.023125",
+      "latencyMs" : "0.09841699999969933",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3357.121959",
+      "latencyMs" : "0.008665999999720952",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3363.143709",
+      "latencyMs" : "0.08591599999999744",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3372.145709",
+      "latencyMs" : "0.011332999999922322",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3378.254375",
+      "latencyMs" : "0.06475000000000364",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3387.170417",
+      "latencyMs" : "0.00633300000026793",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3393.343875",
+      "latencyMs" : "0.08345899999994799",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3402.183875",
+      "latencyMs" : "0.007166999999753898",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3405.552667",
+      "latencyMs" : "0.04491700000016863",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3416.724834",
+      "latencyMs" : "0.009457999999995081",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3420.62475",
+      "latencyMs" : "0.009208999999827938",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3431.7466249999998",
+      "latencyMs" : "0.017625000000407454",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3435.649834",
+      "latencyMs" : "0.012458000000151515",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3446.777334",
+      "latencyMs" : "0.016665999999986525",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3450.680375",
+      "latencyMs" : "0.010709000000133528",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3461.808917",
+      "latencyMs" : "0.011667000000215921",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3465.7104170000002",
+      "latencyMs" : "0.03429199999982302",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3476.836667",
+      "latencyMs" : "0.015667000000121334",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3477.785459",
+      "latencyMs" : "0.02320800000006784",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3489.865375",
+      "latencyMs" : "0.024042000000008557",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3491.870084",
+      "latencyMs" : "0.00616600000012113",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3501.927542",
+      "latencyMs" : "0.03454199999987395",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3503.316542",
+      "latencyMs" : "0.005916999999953987",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3514.009709",
+      "latencyMs" : "0.04083300000002055",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3514.00975",
+      "latencyMs" : "0.06045899999980975",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3529.074667",
+      "latencyMs" : "0.012333000000126049",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3529.099209",
+      "latencyMs" : "0.026208000000224274",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3544.101084",
+      "latencyMs" : "0.013832999999976892",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3544.143959",
+      "latencyMs" : "0.01616599999988466",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3559.127625",
+      "latencyMs" : "0.009167000000161352",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3559.127584",
+      "latencyMs" : "0.019958000000315224",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3574.148209",
+      "latencyMs" : "0.010416000000077474",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3574.165959",
+      "latencyMs" : "0.004750000000058208",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3586.4825",
+      "latencyMs" : "0.0253339999999298",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3589.179834",
+      "latencyMs" : "0.00787499999978536",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3600.656459",
+      "latencyMs" : "0.015957999999955064",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3604.200959",
+      "latencyMs" : "0.008083000000169704",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3615.691375",
+      "latencyMs" : "0.009417000000212283",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3619.223792",
+      "latencyMs" : "0.006292000000030384",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3630.71625",
+      "latencyMs" : "0.027959000000009837",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3631.093625",
+      "latencyMs" : "0.00945899999987887",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3645.7661669999998",
+      "latencyMs" : "0.036542000000281405",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3646.112167",
+      "latencyMs" : "0.006666999999652035",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3657.8450000000003",
+      "latencyMs" : "0.0253339999999298",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3660.8190839999997",
+      "latencyMs" : "0.012541000000055647",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3669.639834",
+      "latencyMs" : "0.0072079999999914435",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3675.839459",
+      "latencyMs" : "0.004208000000289758",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3684.654667",
+      "latencyMs" : "0.003666999999950349",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3690.852667",
+      "latencyMs" : "0.004167000000052212",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3699.666875",
+      "latencyMs" : "0.004334000000199012",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3701.9798339999998",
+      "latencyMs" : "0.004500000000007276",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3714.678417",
+      "latencyMs" : "0.0034580000001369626",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3716.991459",
+      "latencyMs" : "0.0048750000000836735",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3726.917",
+      "latencyMs" : "0.005834000000049855",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3732.0072920000002",
+      "latencyMs" : "0.003957999999784079",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3741.837459",
+      "latencyMs" : "0.0038749999998799467",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3747.018125",
+      "latencyMs" : "0.0039590000001226144",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3756.848125",
+      "latencyMs" : "0.0039999999999054126",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3762.031292",
+      "latencyMs" : "0.004457999999885942",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3771.858292",
+      "latencyMs" : "0.03879200000028504",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3777.045375",
+      "latencyMs" : "0.00437499999998181",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3786.921792",
+      "latencyMs" : "0.004249999999956344",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3788.921209",
+      "latencyMs" : "0.0041659999997136765",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3801.938584",
+      "latencyMs" : "0.0185830000000351",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3801.9380419999998",
+      "latencyMs" : "0.02712500000006912",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3816.969959",
+      "latencyMs" : "0.005999999999858119",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3816.973584",
+      "latencyMs" : "0.004083000000264292",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3831.986125",
+      "latencyMs" : "0.00641700000005585",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3831.985959",
+      "latencyMs" : "0.011124999999992724",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3846.999167",
+      "latencyMs" : "0.004917000000205007",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3847.002625",
+      "latencyMs" : "0.004708999999820662",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3862.011292",
+      "latencyMs" : "0.008374999999887223",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3862.016084",
+      "latencyMs" : "0.005958000000191532",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3877.031",
+      "latencyMs" : "0.007500000000163709",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3877.031",
+      "latencyMs" : "0.014167000000270491",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3892.0501249999998",
+      "latencyMs" : "0.013084000000162632",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3892.053334",
+      "latencyMs" : "0.016999999999825377",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3907.075459",
+      "latencyMs" : "0.007374999999683496",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3907.081334",
+      "latencyMs" : "0.005333000000064203",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3922.099834",
+      "latencyMs" : "0.010208000000147877",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3922.099834",
+      "latencyMs" : "0.016665999999986525",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3934.422292",
+      "latencyMs" : "0.010916999999608379",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3934.426209",
+      "latencyMs" : "0.009624999999687134",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3946.47375",
+      "latencyMs" : "0.009125000000040018",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3949.445042",
+      "latencyMs" : "0.0060420000004342",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3961.495084",
+      "latencyMs" : "0.009833000000071479",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3964.465542",
+      "latencyMs" : "0.005541999999877589",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3976.513417",
+      "latencyMs" : "0.007041999999728432",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3976.512875",
+      "latencyMs" : "0.03554200000007768",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "3991.5357089999998",
+      "latencyMs" : "0.01025000000026921",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "3991.5721670000003",
+      "latencyMs" : "0.004332999999860476",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4006.560875",
+      "latencyMs" : "0.014249999999719876",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4006.560917",
+      "latencyMs" : "0.026833000000351603",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4018.8817090000002",
+      "latencyMs" : "0.024624999999559805",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4021.587417",
+      "latencyMs" : "0.005957999999736785",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4030.936209",
+      "latencyMs" : "0.028791000000182976",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4036.601667",
+      "latencyMs" : "0.008667000000059488",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4045.978542",
+      "latencyMs" : "0.005083000000013271",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4051.618459",
+      "latencyMs" : "0.004041000000142958",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4060.504875",
+      "latencyMs" : "0.006792000000132248",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4065.256917",
+      "latencyMs" : "0.008417000000008557",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4075.462209",
+      "latencyMs" : "0.022083000000293396",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4078.886834",
+      "latencyMs" : "0.010666000000128406",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4090.507875",
+      "latencyMs" : "0.035917000000154076",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4091.030084",
+      "latencyMs" : "0.008916000000226632",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4103.108292",
+      "latencyMs" : "0.03470800000013696",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4106.0465",
+      "latencyMs" : "0.004833999999391381",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4118.157709",
+      "latencyMs" : "0.01320800000030431",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4118.157709",
+      "latencyMs" : "0.019333000000187894",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4133.185584",
+      "latencyMs" : "0.012958000000253378",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4133.195792",
+      "latencyMs" : "0.02620799999931478",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4146.186875",
+      "latencyMs" : "0.016999999999825377",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4147.848875",
+      "latencyMs" : "0.006250000000363798",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4156.406542",
+      "latencyMs" : "0.00595800000064628",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4162.862209",
+      "latencyMs" : "0.005500000000211003",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4171.423459",
+      "latencyMs" : "0.04270799999994779",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4177.876542",
+      "latencyMs" : "0.009750000000167347",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4186.475042",
+      "latencyMs" : "0.01804199999969569",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4192.9",
+      "latencyMs" : "0.013625000000502041",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4199.554792",
+      "latencyMs" : "0.007999999999810825",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4207.483875",
+      "latencyMs" : "0.015666999999666587",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4211.633792",
+      "latencyMs" : "0.02375000000029104",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4218.488209",
+      "latencyMs" : "0.015957999999955064",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4226.67175",
+      "latencyMs" : "0.007083999999849766",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4233.520625",
+      "latencyMs" : "0.012375000000247383",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4241.692667",
+      "latencyMs" : "0.018332999999984168",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4248.549709",
+      "latencyMs" : "0.015833000000384345",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4256.728375",
+      "latencyMs" : "0.01433400000041729",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4259.926417",
+      "latencyMs" : "0.012583000000631728",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4271.754792",
+      "latencyMs" : "0.007542000000285043",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4274.949584",
+      "latencyMs" : "0.00766600000042672",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4282.744417",
+      "latencyMs" : "0.01541700000052515",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4289.969584",
+      "latencyMs" : "0.018082999999933236",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4297.777417",
+      "latencyMs" : "0.012832999999773165",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4305.001209",
+      "latencyMs" : "0.011999999999716238",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4309.1635",
+      "latencyMs" : "0.004917000000205007",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4316.019209",
+      "latencyMs" : "0.005957999999736785",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4324.177292",
+      "latencyMs" : "0.01262499999938882",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4331.037292",
+      "latencyMs" : "0.007625000000189175",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4339.200875",
+      "latencyMs" : "0.005874999999832653",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4346.056167",
+      "latencyMs" : "0.005417000000306871",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4350.06725",
+      "latencyMs" : "0.016083999999864318",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4361.07225",
+      "latencyMs" : "0.011999999999716238",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4361.073417",
+      "latencyMs" : "0.02175000000079308",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4376.098167",
+      "latencyMs" : "0.004957999999533058",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4376.105292",
+      "latencyMs" : "0.005124999999679858",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4391.113375",
+      "latencyMs" : "0.00854200000048877",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4391.115",
+      "latencyMs" : "0.01929199999995035",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4406.137959",
+      "latencyMs" : "0.009416000000783242",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4406.138084",
+      "latencyMs" : "0.0184159999998883",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4418.907542",
+      "latencyMs" : "0.0070420000001831795",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4421.160709",
+      "latencyMs" : "0.009458000000449829",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4433.921625",
+      "latencyMs" : "0.004249999999956344",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4433.9325",
+      "latencyMs" : "0.0035420000003796304",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4448.937959",
+      "latencyMs" : "0.004125000000385626",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4448.940209",
+      "latencyMs" : "0.00670799999988958",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4460.701209",
+      "latencyMs" : "0.0035410000000410946",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4463.954667",
+      "latencyMs" : "0.003666999999950349",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4475.429125",
+      "latencyMs" : "0.003666999999950349",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4475.7125",
+      "latencyMs" : "0.004625000000487489",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4490.444209",
+      "latencyMs" : "0.005874999999832653",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4490.722875",
+      "latencyMs" : "0.003666999999950349",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4505.458709",
+      "latencyMs" : "0.003957999999329331",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4505.737542",
+      "latencyMs" : "0.0035420000003796304",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4520.469584",
+      "latencyMs" : "0.00466599999981554",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4520.473375",
+      "latencyMs" : "0.0038340000000971486",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4535.4818749999995",
+      "latencyMs" : "0.007375000000138243",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4535.487125",
+      "latencyMs" : "0.006624999999985448",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4546.21375",
+      "latencyMs" : "0.018042000000605185",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4546.223792",
+      "latencyMs" : "0.02104200000030687",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4558.617834",
+      "latencyMs" : "0.012166000000433996",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4558.6195",
+      "latencyMs" : "0.017792000000554253",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4570.69525",
+      "latencyMs" : "0.004417000000103144",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4573.638667",
+      "latencyMs" : "0.004291999999622931",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4582.7865",
+      "latencyMs" : "0.011124999999992724",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4588.21075",
+      "latencyMs" : "0.0044589999997697305",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4597.810209",
+      "latencyMs" : "0.004874999999628926",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4603.224584",
+      "latencyMs" : "0.003958000000238826",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4612.821667",
+      "latencyMs" : "0.004417000000103144",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4615.763084",
+      "latencyMs" : "0.004332999999860476",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4627.834",
+      "latencyMs" : "0.003959000000577362",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4630.774792",
+      "latencyMs" : "0.0033750000002328306",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4642.84725",
+      "latencyMs" : "0.003499999999803549",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4645.786",
+      "latencyMs" : "0.0034589999995660037",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4654.931292",
+      "latencyMs" : "0.004041999999571999",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4660.79575",
+      "latencyMs" : "0.003208999999515072",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4669.942167",
+      "latencyMs" : "0.001999999999497959",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4675.80825",
+      "latencyMs" : "0.004291999999622931",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4684.951125",
+      "latencyMs" : "0.003584000000046217",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4690.820959",
+      "latencyMs" : "0.0037500000007639755",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4699.965042",
+      "latencyMs" : "0.004625000000487489",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4702.881959",
+      "latencyMs" : "0.00708299999951123",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4714.9776249999995",
+      "latencyMs" : "0.005458999999973457",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4717.90675",
+      "latencyMs" : "0.004167000000052212",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4729.991792",
+      "latencyMs" : "0.00483299999996234",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4729.995084",
+      "latencyMs" : "0.005083000000013271",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4745.008625",
+      "latencyMs" : "0.005166999999346444",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4745.008542",
+      "latencyMs" : "0.007167000000663393",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4757.168417",
+      "latencyMs" : "0.004125000000385626",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4760.021625",
+      "latencyMs" : "0.003666999999950349",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4772.181167",
+      "latencyMs" : "0.004249999999956344",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4775.032209",
+      "latencyMs" : "0.003416000000470376",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4787.193792",
+      "latencyMs" : "0.0044580000003406894",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4787.19775",
+      "latencyMs" : "0.004500000000007276",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4802.205917",
+      "latencyMs" : "0.003208000000086031",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4802.212625",
+      "latencyMs" : "0.004041999999571999",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4817.220584",
+      "latencyMs" : "0.00729100000080507",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4817.2225",
+      "latencyMs" : "0.015374999999949068",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4832.243542",
+      "latencyMs" : "0.00483299999996234",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4832.247292",
+      "latencyMs" : "0.0045419999996738625",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4844.529042",
+      "latencyMs" : "0.005083000000013271",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4847.259792",
+      "latencyMs" : "0.006167000000459666",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4859.543334",
+      "latencyMs" : "0.004208000000289758",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4862.273125",
+      "latencyMs" : "0.0035420000003796304",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4874.554667",
+      "latencyMs" : "0.003374999999323336",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4877.282209",
+      "latencyMs" : "0.0032499999997526174",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4889.569125",
+      "latencyMs" : "0.006250000000363798",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4889.569167",
+      "latencyMs" : "0.013083000000733591",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4904.588959",
+      "latencyMs" : "0.004332999999860476",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4904.589125",
+      "latencyMs" : "0.00762499999927968",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4919.602334",
+      "latencyMs" : "0.005124999999679858",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4919.605834",
+      "latencyMs" : "0.00466599999981554",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4934.613667",
+      "latencyMs" : "0.005417000000306871",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4934.617375",
+      "latencyMs" : "0.005167000000255939",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4949.631167",
+      "latencyMs" : "0.01170799999999872",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4949.633",
+      "latencyMs" : "0.021000000000640284",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4961.427709",
+      "latencyMs" : "0.004582999999911408",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4964.658417",
+      "latencyMs" : "0.003417000000808912",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4975.619292",
+      "latencyMs" : "0.004582999999911408",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "4976.440084",
+      "latencyMs" : "0.0033750000002328306",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4987.6444169999995",
+      "latencyMs" : "0.004333000000769971",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "4990.630625",
+      "latencyMs" : "0.003500000000713044",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5000.161625",
+      "latencyMs" : "0.003584000000046217",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5005.641292",
+      "latencyMs" : "0.003582999999707681",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5012.364667",
+      "latencyMs" : "0.003666999999950349",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5020.654875",
+      "latencyMs" : "0.0036249999993742676",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5027.374834",
+      "latencyMs" : "0.0033329999996567494",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5035.665209",
+      "latencyMs" : "0.0037080000001878943",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5042.384042",
+      "latencyMs" : "0.003333000000566244",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5050.678959",
+      "latencyMs" : "0.0037080000001878943",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5057.395292",
+      "latencyMs" : "0.0038749999994251993",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5065.690709",
+      "latencyMs" : "0.0040829999998095445",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5072.005125",
+      "latencyMs" : "0.004334000000199012",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5080.678959",
+      "latencyMs" : "0.003416000000470376",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5087.047417",
+      "latencyMs" : "0.005291999999826658",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5095.689417",
+      "latencyMs" : "0.004708000000391621",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5100.481834",
+      "latencyMs" : "0.0036250000002837623",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5110.699709",
+      "latencyMs" : "0.004207999999380263",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5110.700084",
+      "latencyMs" : "0.008958000000347965",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5125.712959",
+      "latencyMs" : "0.004957999999533058",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5125.713292",
+      "latencyMs" : "0.009041999999681138",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5140.724917",
+      "latencyMs" : "0.007375000000138243",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5140.730667",
+      "latencyMs" : "0.004542000000583357",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5155.740084",
+      "latencyMs" : "0.010457999999744061",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5155.74",
+      "latencyMs" : "0.01749999999992724",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5170.761584",
+      "latencyMs" : "0.007458000000042375",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5170.761792",
+      "latencyMs" : "0.011457999999947788",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5185.774209",
+      "latencyMs" : "0.006499999999505235",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5185.779792",
+      "latencyMs" : "0.005166999999346444",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5200.789167",
+      "latencyMs" : "0.008458000000246102",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5200.789167",
+      "latencyMs" : "0.013458000000355241",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5215.809",
+      "latencyMs" : "0.02624999999989086",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5215.812334",
+      "latencyMs" : "0.030082999999649473",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5227.829",
+      "latencyMs" : "0.013625000000502041",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5230.861667",
+      "latencyMs" : "0.006624999999985448",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5239.914875",
+      "latencyMs" : "0.013958999999886146",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5245.875792",
+      "latencyMs" : "0.008708000000297034",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5254.94575",
+      "latencyMs" : "0.0055840000004536705",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5260.891625",
+      "latencyMs" : "0.0037919999995210674",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5269.957042",
+      "latencyMs" : "0.003875000000334694",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5275.905584",
+      "latencyMs" : "0.005083000000013271",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5284.971417",
+      "latencyMs" : "0.006124999999883585",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5290.922334",
+      "latencyMs" : "0.004208000000289758",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5298.4825",
+      "latencyMs" : "0.004750000000058208",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5305.9373749999995",
+      "latencyMs" : "0.004500000000916771",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5313.497417",
+      "latencyMs" : "0.006417000000510598",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5320.949042",
+      "latencyMs" : "0.0035419999994701357",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5328.514417",
+      "latencyMs" : "0.003957999999329331",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5335.958084",
+      "latencyMs" : "0.0035410000000410946",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5343.223125",
+      "latencyMs" : "0.003917000000001281",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5350.971542",
+      "latencyMs" : "0.003917000000001281",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5355.261334",
+      "latencyMs" : "0.003875000000334694",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5365.982875",
+      "latencyMs" : "0.005250000000160071",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5369.335167",
+      "latencyMs" : "0.004791999999724794",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5380.994917",
+      "latencyMs" : "0.004291999999622931",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5384.347417",
+      "latencyMs" : "0.0034580000001369626",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5391.362292",
+      "latencyMs" : "0.016250000000582077",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5399.357209",
+      "latencyMs" : "0.0037080000001878943",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5403.373042",
+      "latencyMs" : "0.003917000000001281",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5414.3675",
+      "latencyMs" : "0.004249999999956344",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5415.4259170000005",
+      "latencyMs" : "0.013749999999163265",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5429.381667",
+      "latencyMs" : "0.003583000000617176",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5430.448709",
+      "latencyMs" : "0.003290999999990163",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5444.392084",
+      "latencyMs" : "0.003208000000086031",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5445.458084",
+      "latencyMs" : "0.0034580000001369626",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5459.400959",
+      "latencyMs" : "0.003583000000617176",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5460.470334",
+      "latencyMs" : "0.004000000000814907",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5471.450709",
+      "latencyMs" : "0.0058330000001660665",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5471.475542",
+      "latencyMs" : "0.004667000000154076",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5482.96775",
+      "latencyMs" : "0.009874999999738066",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5486.490584",
+      "latencyMs" : "0.005957999999736785",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5497.988084",
+      "latencyMs" : "0.005250000000160071",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5497.989292",
+      "latencyMs" : "0.0059169999994992395",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5513.001",
+      "latencyMs" : "0.004833999999391381",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5513.008292",
+      "latencyMs" : "0.006249999999454303",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5528.022834",
+      "latencyMs" : "0.015957999999955064",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5528.016375",
+      "latencyMs" : "0.02654199999960838",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5543.0505",
+      "latencyMs" : "0.005959000000075321",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5543.054292",
+      "latencyMs" : "0.006457999999838648",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5558.063875",
+      "latencyMs" : "0.003749999999854481",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5558.0695",
+      "latencyMs" : "0.004542000000583357",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5573.078667",
+      "latencyMs" : "0.0040829999998095445",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5573.07575",
+      "latencyMs" : "0.011459000000286323",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5588.09275",
+      "latencyMs" : "0.005208999999922526",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5588.096167",
+      "latencyMs" : "0.004333000000769971",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5603.1068749999995",
+      "latencyMs" : "0.004834000000300875",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5603.1092499999995",
+      "latencyMs" : "0.0043750000004365575",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5618.118584",
+      "latencyMs" : "0.0040829999998095445",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5618.119709",
+      "latencyMs" : "0.004750000000058208",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5633.13",
+      "latencyMs" : "0.004584000000249944",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5633.133084",
+      "latencyMs" : "0.005500000000211003",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5648.147292",
+      "latencyMs" : "0.008125000000291038",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5648.147084",
+      "latencyMs" : "0.01375000000007276",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5663.169334",
+      "latencyMs" : "0.018457999999554886",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5663.170667",
+      "latencyMs" : "0.026124999999410647",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5675.214042",
+      "latencyMs" : "0.00837500000034197",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5676.64775",
+      "latencyMs" : "0.010374999999839929",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5690.23025",
+      "latencyMs" : "0.005125000000589353",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5690.233792",
+      "latencyMs" : "0.00520799999958399",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5705.112042",
+      "latencyMs" : "0.004792000000634289",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5705.24825",
+      "latencyMs" : "0.004459000000679225",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5720.12425",
+      "latencyMs" : "0.0036250000002837623",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5720.259709",
+      "latencyMs" : "0.0035410000000410946",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5735.1356670000005",
+      "latencyMs" : "0.006582999999409367",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5735.272959",
+      "latencyMs" : "0.004500000000007276",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5747.502292",
+      "latencyMs" : "0.007916999999906693",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5750.152625",
+      "latencyMs" : "0.005167000000255939",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5762.520667",
+      "latencyMs" : "0.0034580000001369626",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5765.166875",
+      "latencyMs" : "0.0032499999997526174",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5777.5313750000005",
+      "latencyMs" : "0.004749999999148713",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5777.561709",
+      "latencyMs" : "0.003333000000566244",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5792.545167",
+      "latencyMs" : "0.004791999999724794",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5792.548042",
+      "latencyMs" : "0.004957999999533058",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5807.556209",
+      "latencyMs" : "0.003915999999662745",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5807.559792",
+      "latencyMs" : "0.003582999999707681",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5819.889375",
+      "latencyMs" : "0.004459000000679225",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5822.572167",
+      "latencyMs" : "0.0046249999995779945",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5834.900042",
+      "latencyMs" : "0.003666999999950349",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5837.585709",
+      "latencyMs" : "0.0033329999996567494",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5849.910917",
+      "latencyMs" : "0.0032920000003286987",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5852.596",
+      "latencyMs" : "0.0033750000002328306",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5864.919667",
+      "latencyMs" : "0.0054579999996349216",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5867.609875",
+      "latencyMs" : "0.00537499999973079",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5878.146542",
+      "latencyMs" : "0.00520799999958399",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5882.621917",
+      "latencyMs" : "0.0036249999993742676",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5890.181042",
+      "latencyMs" : "0.005583000000115135",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5897.634625",
+      "latencyMs" : "0.005417000000306871",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5905.193542",
+      "latencyMs" : "0.0040829999998095445",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5912.647334",
+      "latencyMs" : "0.003499999999803549",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5920.205709",
+      "latencyMs" : "0.0037080000001878943",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5926.318125",
+      "latencyMs" : "0.0038340000000971486",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5935.216667",
+      "latencyMs" : "0.004208000000289758",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5938.349875",
+      "latencyMs" : "0.0032090000004245667",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5946.298417",
+      "latencyMs" : "0.0046249999995779945",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5953.358667",
+      "latencyMs" : "0.003499999999803549",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5961.313084",
+      "latencyMs" : "0.008207999999285676",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5968.371584",
+      "latencyMs" : "0.0047079999994821264",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5974.497",
+      "latencyMs" : "0.004167000000052212",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5983.386292",
+      "latencyMs" : "0.0039999999999054126",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "5989.511625",
+      "latencyMs" : "0.0038340000000971486",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "5998.400084",
+      "latencyMs" : "0.003499999999803549",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6004.52325",
+      "latencyMs" : "0.0030419999993682723",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6013.41075",
+      "latencyMs" : "0.003416999999899417",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6019.5325",
+      "latencyMs" : "0.003291999999419204",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6028.438417",
+      "latencyMs" : "0.019874999999956344",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6034.552125",
+      "latencyMs" : "0.025958999999602383",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6043.492667",
+      "latencyMs" : "0.043124999999236024",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6049.26775",
+      "latencyMs" : "0.017917000000124972",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6058.562625",
+      "latencyMs" : "0.04920900000070105",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6064.300125",
+      "latencyMs" : "0.016250000000582077",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6073.629542",
+      "latencyMs" : "0.009082999999918684",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6079.328875",
+      "latencyMs" : "0.017124999999396096",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6088.651667",
+      "latencyMs" : "0.0343750000001819",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6094.3595",
+      "latencyMs" : "0.02550000000064756",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6103.701959",
+      "latencyMs" : "0.030791000000135682",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6109.457584",
+      "latencyMs" : "0.020041000000674103",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6115.158584",
+      "latencyMs" : "6.459625000000415",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6122.433959",
+      "latencyMs" : "0.058082999999896856",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6135.367125",
+      "latencyMs" : "0.05008400000042457",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6137.503584",
+      "latencyMs" : "0.007540999999946507",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6150.429209",
+      "latencyMs" : "0.007958000000144239",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6152.518375",
+      "latencyMs" : "0.005250000000160071",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6165.446834",
+      "latencyMs" : "0.006832999999460299",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6165.446667",
+      "latencyMs" : "0.01187500000014552",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6180.46275",
+      "latencyMs" : "0.00908400000025722",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6180.466792",
+      "latencyMs" : "0.012625000000298314",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6195.4833340000005",
+      "latencyMs" : "0.0162079999990965",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6195.4895",
+      "latencyMs" : "0.017959000000701053",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6207.468584",
+      "latencyMs" : "0.007832999999664025",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6210.510709",
+      "latencyMs" : "0.007499999999708962",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6219.392667",
+      "latencyMs" : "0.012917000000015832",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6225.529125",
+      "latencyMs" : "0.0056670000003578025",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6234.413417",
+      "latencyMs" : "0.0043750000004365575",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6240.542167",
+      "latencyMs" : "0.005333000000064203",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6249.42925",
+      "latencyMs" : "0.007542000000285043",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6255.55525",
+      "latencyMs" : "0.004666999999244581",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6264.448834",
+      "latencyMs" : "0.006083000000216998",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6269.388959",
+      "latencyMs" : "0.005041000000346685",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6276.503334",
+      "latencyMs" : "0.004708000000391621",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6284.406875",
+      "latencyMs" : "0.006750000000465661",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6288.533959",
+      "latencyMs" : "0.004999999999199645",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6299.428917",
+      "latencyMs" : "0.005124999999679858",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6303.546042",
+      "latencyMs" : "0.004042000000481494",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6314.441417",
+      "latencyMs" : "0.0039999999999054126",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6318.557667",
+      "latencyMs" : "0.004917000000205007",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6329.454",
+      "latencyMs" : "0.014541999999892141",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6329.454125",
+      "latencyMs" : "0.017584000000169908",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6344.479959",
+      "latencyMs" : "0.009750000000167347",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6344.482",
+      "latencyMs" : "0.012875000000349246",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6358.125417",
+      "latencyMs" : "0.02208299999983865",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6358.125875",
+      "latencyMs" : "0.03195899999991525",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6371.454167",
+      "latencyMs" : "0.006583000000318862",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6373.169292",
+      "latencyMs" : "0.003333000000566244",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6386.468709",
+      "latencyMs" : "0.006457999999838648",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6386.469542",
+      "latencyMs" : "0.012458000000151515",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6401.486292",
+      "latencyMs" : "0.006917000000612461",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6401.488375",
+      "latencyMs" : "0.012042000000292319",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6416.510167",
+      "latencyMs" : "0.016458000000056927",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6416.512542",
+      "latencyMs" : "0.01883300000008603",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6429.580125",
+      "latencyMs" : "0.005624999999781721",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6431.54275",
+      "latencyMs" : "0.005375000000640284",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6444.593",
+      "latencyMs" : "0.003875000000334694",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6446.555292",
+      "latencyMs" : "0.004167000000052212",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6459.608125",
+      "latencyMs" : "0.020209000000249944",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6459.610834",
+      "latencyMs" : "0.02937500000007276",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6474.6605",
+      "latencyMs" : "0.022458999999798834",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6474.653167",
+      "latencyMs" : "0.04679199999918637",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6488.094875",
+      "latencyMs" : "0.011417000000619737",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6489.707542",
+      "latencyMs" : "0.0039999999999054126",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6503.117167",
+      "latencyMs" : "0.006207999999787717",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6503.121292",
+      "latencyMs" : "0.006667000000561529",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6518.132375",
+      "latencyMs" : "0.005124999999679858",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6518.136334",
+      "latencyMs" : "0.00483299999996234",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6533.146959",
+      "latencyMs" : "0.013500000000021828",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6533.147",
+      "latencyMs" : "0.018417000000226835",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6548.173875",
+      "latencyMs" : "0.02937500000007276",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6548.180667",
+      "latencyMs" : "0.04120800000055169",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6559.919709",
+      "latencyMs" : "0.011083000000326138",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6563.233917",
+      "latencyMs" : "0.006083000000216998",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6574.942084",
+      "latencyMs" : "0.006207999999787717",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6577.59225",
+      "latencyMs" : "0.0055840000004536705",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6589.96025",
+      "latencyMs" : "0.007375000000138243",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6590.610834",
+      "latencyMs" : "0.004249999999956344",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6604.975292",
+      "latencyMs" : "0.005291999999826658",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6604.978875",
+      "latencyMs" : "0.005291999999826658",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6615.796417",
+      "latencyMs" : "0.0043750000004365575",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6619.9945",
+      "latencyMs" : "0.003959000000577362",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6630.811959",
+      "latencyMs" : "0.006083000000216998",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6635.005792",
+      "latencyMs" : "0.004291999999622931",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6645.825709",
+      "latencyMs" : "0.00483299999996234",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6650.026792",
+      "latencyMs" : "0.01229200000034325",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6656.307459",
+      "latencyMs" : "0.006791000000703207",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6665.052",
+      "latencyMs" : "0.003959000000577362",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6668.386",
+      "latencyMs" : "0.0033339999990857905",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6680.063625",
+      "latencyMs" : "0.004334000000199012",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6680.066459",
+      "latencyMs" : "0.004915999999866472",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6692.5095",
+      "latencyMs" : "0.004249999999956344",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6692.513209",
+      "latencyMs" : "0.003583000000617176",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6704.559084",
+      "latencyMs" : "0.004249999999956344",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6707.258167",
+      "latencyMs" : "0.004042000000481494",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6719.570417",
+      "latencyMs" : "0.003792000000430562",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6722.269834",
+      "latencyMs" : "0.0033750000002328306",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6734.581625",
+      "latencyMs" : "0.0032920000003286987",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6737.280125",
+      "latencyMs" : "0.0038340000000971486",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6749.5927090000005",
+      "latencyMs" : "0.003832999999758613",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6751.290875",
+      "latencyMs" : "0.0032090000004245667",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6764.603",
+      "latencyMs" : "0.00537499999973079",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6764.605709",
+      "latencyMs" : "0.0037910000000920263",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6775.414542",
+      "latencyMs" : "0.006791999999222753",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6775.415167",
+      "latencyMs" : "0.00874999999996362",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6786.7035",
+      "latencyMs" : "0.014250000000174623",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6786.703375",
+      "latencyMs" : "0.025209000000359083",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6798.222209",
+      "latencyMs" : "0.004958000000442553",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6801.734167",
+      "latencyMs" : "0.00687500000003638",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6813.2355",
+      "latencyMs" : "0.00929199999973207",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6816.754792",
+      "latencyMs" : "0.004500000000007276",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6828.219667",
+      "latencyMs" : "0.004374999999527063",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6831.769709",
+      "latencyMs" : "0.004332999999860476",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6841.986417",
+      "latencyMs" : "0.003832999999758613",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6846.784584",
+      "latencyMs" : "0.003582999999707681",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6856.633042",
+      "latencyMs" : "0.005791999999928521",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6861.79575",
+      "latencyMs" : "0.004667000000154076",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6871.653625",
+      "latencyMs" : "0.004125000000385626",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6872.909084",
+      "latencyMs" : "0.0044580000003406894",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6886.671209",
+      "latencyMs" : "0.0040829999998095445",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6887.9215",
+      "latencyMs" : "0.0037919999995210674",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6901.681542",
+      "latencyMs" : "0.0037919999995210674",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6902.933292",
+      "latencyMs" : "0.003583000000617176",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6916.5795419999995",
+      "latencyMs" : "0.0037080000001878943",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6917.944792",
+      "latencyMs" : "0.003582999999707681",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6930.476667",
+      "latencyMs" : "0.0072079999999914435",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6930.502542",
+      "latencyMs" : "0.0037919999995210674",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6945.492667",
+      "latencyMs" : "0.003957999999329331",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6945.515792",
+      "latencyMs" : "0.0037919999995210674",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6960.50475",
+      "latencyMs" : "0.003499999999803549",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6960.525959",
+      "latencyMs" : "0.003250000000662112",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6975.515042",
+      "latencyMs" : "0.0045419999996738625",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "6975.519334",
+      "latencyMs" : "0.004416000000674103",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6990.529625",
+      "latencyMs" : "0.00891700000011042",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "6990.528459",
+      "latencyMs" : "0.016582999999627646",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7005.548167",
+      "latencyMs" : "0.007000000000516593",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7005.550834",
+      "latencyMs" : "0.03650000000016007",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7020.564875",
+      "latencyMs" : "0.006916999999702966",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7020.593584",
+      "latencyMs" : "0.002832999999554886",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7032.712",
+      "latencyMs" : "0.004874999999628926",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7032.720834",
+      "latencyMs" : "0.006416000000172062",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7047.645625",
+      "latencyMs" : "0.015499999999519787",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7047.730334",
+      "latencyMs" : "0.0044580000003406894",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7059.68475",
+      "latencyMs" : "0.010459000000082597",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7062.673834",
+      "latencyMs" : "0.006040999999640917",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7069.923917",
+      "latencyMs" : "0.01062499999989086",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7073.023375",
+      "latencyMs" : "0.007250000000567525",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7082.185292",
+      "latencyMs" : "0.024249999999483407",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7088.041834",
+      "latencyMs" : "0.0070410000007541385",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7097.217459",
+      "latencyMs" : "0.004457999999431195",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7103.057334",
+      "latencyMs" : "0.005624999999781721",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7112.229042",
+      "latencyMs" : "0.0057500000002619345",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7118.069084",
+      "latencyMs" : "0.0037080000001878943",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7127.240917",
+      "latencyMs" : "0.004874999999628926",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7130.391959",
+      "latencyMs" : "0.0052080000004934845",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7142.255084",
+      "latencyMs" : "0.014666000000033819",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7143.518417",
+      "latencyMs" : "0.003374999999323336",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7154.463209",
+      "latencyMs" : "0.005083000000013271",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7154.88625",
+      "latencyMs" : "0.004792000000634289",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7169.127584",
+      "latencyMs" : "0.007540999999946507",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7169.159959",
+      "latencyMs" : "0.005083000000013271",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7184.142417",
+      "latencyMs" : "0.003917000000001281",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7184.172292",
+      "latencyMs" : "0.003958000000238826",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7199.153584",
+      "latencyMs" : "0.008166000000528584",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7199.182042",
+      "latencyMs" : "0.004417000000103144",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7214.169292",
+      "latencyMs" : "0.005000000000109139",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7214.190875",
+      "latencyMs" : "0.0028750000001309672",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7228.791792",
+      "latencyMs" : "0.00687500000003638",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7229.025709",
+      "latencyMs" : "0.005625000000691216",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7243.807",
+      "latencyMs" : "0.006041999999979453",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7244.041667",
+      "latencyMs" : "0.004207999999380263",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7258.822625",
+      "latencyMs" : "0.004708999999820662",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7259.055709",
+      "latencyMs" : "0.0037910000000920263",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7273.837625",
+      "latencyMs" : "0.004834000000300875",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7273.836042",
+      "latencyMs" : "0.010291999999935797",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7285.920125",
+      "latencyMs" : "0.0345420000003287",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7288.856584",
+      "latencyMs" : "0.008665999999720952",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7296.691875",
+      "latencyMs" : "0.004666999999244581",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7303.873417",
+      "latencyMs" : "0.004792000000634289",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7311.708",
+      "latencyMs" : "0.005542000000787084",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7318.887709",
+      "latencyMs" : "0.003416000000470376",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7326.72",
+      "latencyMs" : "0.004208999999718799",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7333.8985840000005",
+      "latencyMs" : "0.003374999999323336",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7341.732042",
+      "latencyMs" : "0.004249999999956344",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7348.9095",
+      "latencyMs" : "0.004417000000103144",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7356.742542",
+      "latencyMs" : "0.0030829999996058177",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7363.921167",
+      "latencyMs" : "0.0031249999992724042",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7371.753584",
+      "latencyMs" : "0.004041000000142958",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7378.9325420000005",
+      "latencyMs" : "0.003457999999227468",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7386.764167",
+      "latencyMs" : "0.0035419999994701357",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7393.942667",
+      "latencyMs" : "0.003917000000001281",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7401.774584",
+      "latencyMs" : "0.004041000000142958",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7408.953375",
+      "latencyMs" : "0.003749999999854481",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7416.522417",
+      "latencyMs" : "0.006666999999652035",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7423.97",
+      "latencyMs" : "0.006333999999696971",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7431.536209",
+      "latencyMs" : "0.0039999999999054126",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7436.072917",
+      "latencyMs" : "0.004999999999199645",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7446.54975",
+      "latencyMs" : "0.006041999999979453",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7448.109417",
+      "latencyMs" : "0.011667000000670669",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7460.137959",
+      "latencyMs" : "0.003290999999990163",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7463.128042",
+      "latencyMs" : "0.003582999999707681",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7474.050417",
+      "latencyMs" : "0.004124999999476131",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7474.047292",
+      "latencyMs" : "0.010166999999455584",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7489.067667",
+      "latencyMs" : "0.00687500000003638",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7489.0675",
+      "latencyMs" : "0.01170899999942776",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7504.084334",
+      "latencyMs" : "0.0035410000000410946",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7504.086375",
+      "latencyMs" : "0.003875000000334694",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7519.098667",
+      "latencyMs" : "0.005541999999877589",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7519.098667",
+      "latencyMs" : "0.007375000000138243",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7532.4217499999995",
+      "latencyMs" : "0.02387500000077125",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7532.436417",
+      "latencyMs" : "0.02237500000046566",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7544.49475",
+      "latencyMs" : "0.0736670000005688",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7547.463167",
+      "latencyMs" : "0.012000000000625732",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7559.58475",
+      "latencyMs" : "0.006459000000177184",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7559.584667",
+      "latencyMs" : "0.014167000000270491",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7574.605792",
+      "latencyMs" : "0.006624999999985448",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7574.60775",
+      "latencyMs" : "0.014749999999366992",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7589.6248749999995",
+      "latencyMs" : "0.006624999999985448",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7589.6287919999995",
+      "latencyMs" : "0.007417000000714324",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7604.641625",
+      "latencyMs" : "0.01133399999980611",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7604.645417",
+      "latencyMs" : "0.017583000000740867",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7616.6705",
+      "latencyMs" : "0.004249999999956344",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7619.693875",
+      "latencyMs" : "0.003875000000334694",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7628.713",
+      "latencyMs" : "0.003875000000334694",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7634.707542",
+      "latencyMs" : "0.0035420000003796304",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7643.724209",
+      "latencyMs" : "0.003875000000334694",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7649.718917",
+      "latencyMs" : "0.004417000000103144",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7658.734417",
+      "latencyMs" : "0.003208000000086031",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7664.730709",
+      "latencyMs" : "0.003832999999758613",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7673.7425",
+      "latencyMs" : "0.0031249999992724042",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7675.888584",
+      "latencyMs" : "0.004124999999476131",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7688.757459",
+      "latencyMs" : "0.007749999999759893",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7688.757542",
+      "latencyMs" : "0.011832999999569438",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7703.7725",
+      "latencyMs" : "0.004917000000205007",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7703.776375",
+      "latencyMs" : "0.0045419999996738625",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7718.784834",
+      "latencyMs" : "0.005333000000064203",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7718.78825",
+      "latencyMs" : "0.004167000000052212",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7733.7979589999995",
+      "latencyMs" : "0.006416000000172062",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7733.798709",
+      "latencyMs" : "0.007458000000042375",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7748.81125",
+      "latencyMs" : "0.004834000000300875",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7748.8150000000005",
+      "latencyMs" : "0.004958999999871594",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7760.226792",
+      "latencyMs" : "0.00483299999996234",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7760.230875",
+      "latencyMs" : "0.009583999999449588",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7775.2510839999995",
+      "latencyMs" : "0.021208000000115135",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7775.2564170000005",
+      "latencyMs" : "0.025541999999404652",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7785.885209",
+      "latencyMs" : "0.007332999999562162",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7785.8856670000005",
+      "latencyMs" : "0.009832999999161984",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7796.345",
+      "latencyMs" : "0.02962500000012369",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7800.903209",
+      "latencyMs" : "0.004915999999866472",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7808.445417",
+      "latencyMs" : "0.003917000000001281",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7814.102542",
+      "latencyMs" : "0.0057500000002619345",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7819.2564170000005",
+      "latencyMs" : "0.004291999999622931",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7829.119625",
+      "latencyMs" : "0.006709000000228116",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7834.27125",
+      "latencyMs" : "0.004334000000199012",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7843.321584",
+      "latencyMs" : "0.003958000000238826",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7849.283",
+      "latencyMs" : "0.004374999999527063",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7855.378084",
+      "latencyMs" : "0.020040999999764608",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7864.299334",
+      "latencyMs" : "0.013207999999394815",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7867.421125",
+      "latencyMs" : "0.008875000000443833",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7878.130209",
+      "latencyMs" : "0.012916000000586791",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7879.32875",
+      "latencyMs" : "0.011500000000523869",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7891.547709",
+      "latencyMs" : "0.004790999999386258",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7894.353709",
+      "latencyMs" : "0.004208000000289758",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7903.6015",
+      "latencyMs" : "0.004667000000154076",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7909.366042",
+      "latencyMs" : "0.004708000000391621",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7918.61225",
+      "latencyMs" : "0.0034589999995660037",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7924.377959",
+      "latencyMs" : "0.004874999999628926",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7933.622834",
+      "latencyMs" : "0.004125000000385626",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7939.389292",
+      "latencyMs" : "0.003749999999854481",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7948.633417",
+      "latencyMs" : "0.0047079999994821264",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7954.399875",
+      "latencyMs" : "0.003792000000430562",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7963.646125",
+      "latencyMs" : "0.0038340000000971486",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7969.410709",
+      "latencyMs" : "0.003333000000566244",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7978.655959",
+      "latencyMs" : "0.003250000000662112",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7981.115709",
+      "latencyMs" : "0.0036250000002837623",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "7993.66525",
+      "latencyMs" : "0.00408400000014808",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "7993.669084",
+      "latencyMs" : "0.0037910000000920263",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8008.675959",
+      "latencyMs" : "0.0030829999996058177",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8008.67975",
+      "latencyMs" : "0.004874999999628926",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8023.685667",
+      "latencyMs" : "0.0034580000001369626",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8023.690209",
+      "latencyMs" : "0.0034159999995608814",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8035.735",
+      "latencyMs" : "0.003584000000046217",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8038.70075",
+      "latencyMs" : "0.003333999999995285",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8050.745792",
+      "latencyMs" : "0.003875000000334694",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8050.749167",
+      "latencyMs" : "0.003582999999707681",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8065.756667",
+      "latencyMs" : "0.005292000000736152",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8065.764459",
+      "latencyMs" : "0.0033750000002328306",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8080.770084",
+      "latencyMs" : "0.004582999999911408",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8080.773292",
+      "latencyMs" : "0.0040829999998095445",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8095.782084",
+      "latencyMs" : "0.004582999999911408",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8095.782959",
+      "latencyMs" : "0.005583000000115135",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8107.288417",
+      "latencyMs" : "0.006250000000363798",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8110.793625",
+      "latencyMs" : "0.004417000000103144",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8117.37725",
+      "latencyMs" : "0.009625000000596629",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8125.803584",
+      "latencyMs" : "0.004332999999860476",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8132.393584",
+      "latencyMs" : "0.004790999999386258",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8140.814167",
+      "latencyMs" : "0.005624999999781721",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8147.405834",
+      "latencyMs" : "0.006124999999883585",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8151.397917",
+      "latencyMs" : "0.0046249999995779945",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8162.420459",
+      "latencyMs" : "0.008958000000347965",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8166.409584",
+      "latencyMs" : "0.004582999999911408",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8175.41475",
+      "latencyMs" : "0.0057500000002619345",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8177.926959",
+      "latencyMs" : "0.004999999999199645",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8188.093417",
+      "latencyMs" : "0.005874999999832653",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8190.426417",
+      "latencyMs" : "0.004708000000391621",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8200.124542",
+      "latencyMs" : "0.005333000000973698",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8205.436542",
+      "latencyMs" : "0.004625000001396984",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8212.160375",
+      "latencyMs" : "0.004791999999724794",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8218.773667",
+      "latencyMs" : "0.005917000000408734",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8225.830084",
+      "latencyMs" : "0.007000000001426088",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8233.787459",
+      "latencyMs" : "0.005458000001453911",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8236.222959",
+      "latencyMs" : "0.003582999999707681",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8248.288",
+      "latencyMs" : "0.004041999998662504",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8248.803459",
+      "latencyMs" : "0.004582999999911408",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8260.359292",
+      "latencyMs" : "0.004083000001628534",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8263.817334",
+      "latencyMs" : "0.004000000000814907",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8275.368875",
+      "latencyMs" : "0.003500000000713044",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8278.828167",
+      "latencyMs" : "0.008832999999867752",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8287.588667",
+      "latencyMs" : "0.007250000000567525",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8293.845042",
+      "latencyMs" : "0.0059999999994033715",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8302.605334",
+      "latencyMs" : "0.005000000001018634",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8308.857667",
+      "latencyMs" : "0.005541999998968095",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8317.621792",
+      "latencyMs" : "0.011416999999710242",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8320.56675",
+      "latencyMs" : "0.03520899999966787",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8332.646084",
+      "latencyMs" : "0.019625000000814907",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8335.612375",
+      "latencyMs" : "0.004541999998764368",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8347.676792",
+      "latencyMs" : "0.004832999999052845",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8347.680209",
+      "latencyMs" : "0.005541000000448548",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8362.688875",
+      "latencyMs" : "0.004958999999871594",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8362.698875",
+      "latencyMs" : "0.005291999999826658",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8377.707084",
+      "latencyMs" : "0.006624999999985448",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8377.707667",
+      "latencyMs" : "0.010082999999212916",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8392.721709",
+      "latencyMs" : "0.0035410000000410946",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8392.724042",
+      "latencyMs" : "0.004457999999431195",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8407.731584",
+      "latencyMs" : "0.006708000000799075",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8407.733917",
+      "latencyMs" : "0.008875000001353328",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8422.748334",
+      "latencyMs" : "0.0061659999992116354",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8422.751209",
+      "latencyMs" : "0.009165999999822816",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8437.762167",
+      "latencyMs" : "0.004791999999724794",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8437.765875",
+      "latencyMs" : "0.006624999999985448",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8450.316292",
+      "latencyMs" : "0.004291999999622931",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8450.320084",
+      "latencyMs" : "0.004290999999284395",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8464.928834",
+      "latencyMs" : "0.021208000000115135",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8465.327417",
+      "latencyMs" : "0.003666999999040854",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8479.957334",
+      "latencyMs" : "0.003957999999329331",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8480.337084",
+      "latencyMs" : "0.0034159999995608814",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8494.9675",
+      "latencyMs" : "0.003541999998560641",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8495.350542",
+      "latencyMs" : "0.003666999999040854",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8508.607084",
+      "latencyMs" : "0.003916000001481734",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8509.977167000001",
+      "latencyMs" : "0.003707999998368905",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8523.623709",
+      "latencyMs" : "0.01491600000008475",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8524.989834",
+      "latencyMs" : "0.007583000000522588",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8537.041292",
+      "latencyMs" : "0.01787499999954889",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8537.041334",
+      "latencyMs" : "0.02733299999999872",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8552.071625",
+      "latencyMs" : "0.004958999999871594",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8552.081334",
+      "latencyMs" : "0.003875000000334694",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8567.086625",
+      "latencyMs" : "0.004333999999289517",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8567.090459",
+      "latencyMs" : "0.004916000001685461",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8582.097959",
+      "latencyMs" : "0.004832999999052845",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8582.101459",
+      "latencyMs" : "0.005000000001018634",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8592.223917",
+      "latencyMs" : "0.009167000000161352",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8592.224209",
+      "latencyMs" : "0.011749999999665306",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8603.280334",
+      "latencyMs" : "0.0070410000007541385",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8607.242167",
+      "latencyMs" : "0.005917000000408734",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8618.295167",
+      "latencyMs" : "0.0052080000004934845",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8622.255167",
+      "latencyMs" : "0.004458000001250184",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8633.309667",
+      "latencyMs" : "0.01691700000083074",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8637.2715",
+      "latencyMs" : "0.007083999998940271",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8648.335167",
+      "latencyMs" : "0.004625000001396984",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8652.289667000001",
+      "latencyMs" : "0.004207999998470768",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8663.346584",
+      "latencyMs" : "0.0036249999993742676",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8667.301375",
+      "latencyMs" : "0.0037920000013400568",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8678.358209",
+      "latencyMs" : "0.004290999999284395",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8681.485",
+      "latencyMs" : "0.014999999999417923",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8693.37575",
+      "latencyMs" : "0.004709000000730157",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8693.562249999999",
+      "latencyMs" : "0.0035840000018652063",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8705.60075",
+      "latencyMs" : "0.00520900000083202",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8708.387834",
+      "latencyMs" : "0.004582999999911408",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8717.628417",
+      "latencyMs" : "0.006792000000132248",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8723.399417",
+      "latencyMs" : "0.0036249999993742676",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8732.643792",
+      "latencyMs" : "0.003832999998849118",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8738.40975",
+      "latencyMs" : "0.004417000000103144",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8747.655042",
+      "latencyMs" : "0.004208000000289758",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8753.421209",
+      "latencyMs" : "0.004166000000623171",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8762.665542",
+      "latencyMs" : "0.004457999999431195",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8768.433584",
+      "latencyMs" : "0.0040829999998095445",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8777.6835",
+      "latencyMs" : "0.016250000000582077",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8783.4475",
+      "latencyMs" : "0.004791999999724794",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8789.727584",
+      "latencyMs" : "0.0145410000004631",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8798.4655",
+      "latencyMs" : "0.0058339999995951075",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8801.769584",
+      "latencyMs" : "0.004915999999866472",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8813.480625",
+      "latencyMs" : "0.005417000000306871",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8816.783417",
+      "latencyMs" : "0.004457999999431195",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8825.834417",
+      "latencyMs" : "0.014375000000654836",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8831.795209",
+      "latencyMs" : "0.004582999999911408",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8837.869459",
+      "latencyMs" : "0.01170799999999872",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8846.80775",
+      "latencyMs" : "0.006124999999883585",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8852.905834",
+      "latencyMs" : "0.005791000001408975",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8861.820625",
+      "latencyMs" : "0.0046249999995779945",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8867.921584",
+      "latencyMs" : "0.006041000000550412",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8876.832459",
+      "latencyMs" : "0.004666000000725035",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8882.935209",
+      "latencyMs" : "0.004915999999866472",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8891.844167",
+      "latencyMs" : "0.005000000001018634",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8897.949459",
+      "latencyMs" : "0.004708000000391621",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8906.859459",
+      "latencyMs" : "0.005291000001307111",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8912.968166999999",
+      "latencyMs" : "0.005000000001018634",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8921.873042",
+      "latencyMs" : "0.017458000000260654",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8927.98075",
+      "latencyMs" : "0.0047089999989111675",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8934.059084",
+      "latencyMs" : "0.005041000000346685",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8942.992334",
+      "latencyMs" : "0.004707999998572632",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8949.070875",
+      "latencyMs" : "0.0042090000006282935",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8958.00375",
+      "latencyMs" : "0.0037919999995210674",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8964.083084",
+      "latencyMs" : "0.004208000000289758",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8970.173125",
+      "latencyMs" : "0.00408400000014808",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8979.093125",
+      "latencyMs" : "0.003625000001193257",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8982.225667",
+      "latencyMs" : "0.003416999999899417",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "8994.103834",
+      "latencyMs" : "0.0035410000000410946",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "8994.2765",
+      "latencyMs" : "0.0035420000003796304",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9006.31425",
+      "latencyMs" : "0.011167000000568805",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9009.114042",
+      "latencyMs" : "0.0033750000002328306",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9021.332542",
+      "latencyMs" : "0.0040829999998095445",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9021.336209",
+      "latencyMs" : "0.005000000001018634",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9036.347042",
+      "latencyMs" : "0.0037080000001878943",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9036.344084",
+      "latencyMs" : "0.007665999999517226",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9051.358584",
+      "latencyMs" : "0.005415999999968335",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9051.359042",
+      "latencyMs" : "0.009707999999591266",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9066.373292",
+      "latencyMs" : "0.006292000000030384",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9066.377334",
+      "latencyMs" : "0.008957999998528976",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9078.582167",
+      "latencyMs" : "0.005874999998923158",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9078.582167",
+      "latencyMs" : "0.0071250000000873115",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9093.594625",
+      "latencyMs" : "0.006750000000465661",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9093.595917",
+      "latencyMs" : "0.009667000000263215",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9108.610084",
+      "latencyMs" : "0.005290999999488122",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9108.613584",
+      "latencyMs" : "0.003832999998849118",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9123.621959",
+      "latencyMs" : "0.004541000000244821",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9123.624834",
+      "latencyMs" : "0.005083000000013271",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9138.18675",
+      "latencyMs" : "0.005458999999973457",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9138.183625",
+      "latencyMs" : "0.015542000001005363",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9153.202292",
+      "latencyMs" : "0.004333000000769971",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9153.206084",
+      "latencyMs" : "0.003040999999939231",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9166.151",
+      "latencyMs" : "0.004666999999244581",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9168.21525",
+      "latencyMs" : "0.003875000000334694",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9181.160917",
+      "latencyMs" : "0.005000000001018634",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9181.161084",
+      "latencyMs" : "0.011416000001190696",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9193.762084",
+      "latencyMs" : "0.008665999999720952",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9193.762",
+      "latencyMs" : "0.013584000000264496",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9208.778709",
+      "latencyMs" : "0.009000000000014552",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9208.783042",
+      "latencyMs" : "0.009667000000263215",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9223.800292",
+      "latencyMs" : "0.006750000000465661",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9223.800875",
+      "latencyMs" : "0.009749999999257852",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9238.6435",
+      "latencyMs" : "0.005708999999114894",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9238.814917",
+      "latencyMs" : "0.003958000001148321",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9251.54525",
+      "latencyMs" : "0.003500000000713044",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9253.826667",
+      "latencyMs" : "0.003083000001424807",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9266.557084",
+      "latencyMs" : "0.0059999999994033715",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9268.83725",
+      "latencyMs" : "0.004666999999244581",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9281.569959",
+      "latencyMs" : "0.004208000000289758",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9283.848959",
+      "latencyMs" : "0.0033329999987472547",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9293.622084",
+      "latencyMs" : "0.036665999999968335",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9298.862125",
+      "latencyMs" : "0.003917000000001281",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9305.596084",
+      "latencyMs" : "0.004999999999199645",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9313.873",
+      "latencyMs" : "0.003625000001193257",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9320.607542",
+      "latencyMs" : "0.003582999999707681",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9328.884334",
+      "latencyMs" : "0.003957999999329331",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9335.616959",
+      "latencyMs" : "0.0032079999982670415",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9343.894375",
+      "latencyMs" : "0.0036670000008598436",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9350.628209",
+      "latencyMs" : "0.004041000000142958",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9358.904875",
+      "latencyMs" : "0.0034999999988940544",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9365.641834",
+      "latencyMs" : "0.015874999999141437",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9373.914125",
+      "latencyMs" : "0.0032090000004245667",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9380.664917",
+      "latencyMs" : "0.0032499999997526174",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9388.923667",
+      "latencyMs" : "0.0033750000002328306",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9395.672625",
+      "latencyMs" : "0.00316700000075798",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9403.932834",
+      "latencyMs" : "0.002958000000944594",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9410.682292",
+      "latencyMs" : "0.003582999999707681",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9418.945125",
+      "latencyMs" : "0.0033339999990857905",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9425.691459",
+      "latencyMs" : "0.0032499999997526174",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9433.9585",
+      "latencyMs" : "0.0034999999988940544",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9440.700959",
+      "latencyMs" : "0.003666000000521308",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9448.969167",
+      "latencyMs" : "0.003500000000713044",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9455.717167",
+      "latencyMs" : "0.008707999999387539",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9461.933834",
+      "latencyMs" : "0.0031250000010913936",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9470.732667",
+      "latencyMs" : "0.0031669999989389908",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9476.94625",
+      "latencyMs" : "0.003291999999419204",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9485.74075",
+      "latencyMs" : "0.003416999999899417",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9487.833375",
+      "latencyMs" : "0.003666999999040854",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9500.752917",
+      "latencyMs" : "0.009125000000494765",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9500.756292",
+      "latencyMs" : "0.009625000000596629",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9515.776875",
+      "latencyMs" : "0.03683400000045367",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9515.775917",
+      "latencyMs" : "0.05887499999880674",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9530.834542",
+      "latencyMs" : "0.006874999999126885",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9530.831792",
+      "latencyMs" : "0.01395799999954761",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9545.85175",
+      "latencyMs" : "0.005291999999826658",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9545.855834",
+      "latencyMs" : "0.004999999999199645",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9560.866542",
+      "latencyMs" : "0.007499999999708962",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9560.869667",
+      "latencyMs" : "0.007791999998516985",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9575.8825",
+      "latencyMs" : "0.004791999999724794",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9575.883792",
+      "latencyMs" : "0.004708000000391621",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9590.897125",
+      "latencyMs" : "0.004709000000730157",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9590.895709",
+      "latencyMs" : "0.008374999999432475",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9605.910875",
+      "latencyMs" : "0.0038340000010066433",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9605.913584",
+      "latencyMs" : "0.004833000000871834",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9620.92175",
+      "latencyMs" : "0.0041250000012951205",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9620.925375",
+      "latencyMs" : "0.004208999998809304",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9635.934167",
+      "latencyMs" : "0.0055000000011204975",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9635.936167",
+      "latencyMs" : "0.0052080000004934845",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9650.946875",
+      "latencyMs" : "0.004291999999622931",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9650.947917",
+      "latencyMs" : "0.004458000001250184",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9665.465375",
+      "latencyMs" : "0.014417000000321423",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9665.957459",
+      "latencyMs" : "0.004208000000289758",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9677.492709",
+      "latencyMs" : "0.0035410000000410946",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9680.973459",
+      "latencyMs" : "0.0036249999993742676",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9692.506",
+      "latencyMs" : "0.004917000000205007",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9695.986042",
+      "latencyMs" : "0.003832999998849118",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9707.521625",
+      "latencyMs" : "0.005875000000742148",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9707.521417",
+      "latencyMs" : "0.008583000000726315",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9722.5375",
+      "latencyMs" : "0.0060839999987365445",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9722.537542",
+      "latencyMs" : "0.008625000000392902",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9736.462292",
+      "latencyMs" : "0.004208000000289758",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9736.466",
+      "latencyMs" : "0.003958999999667867",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9748.501709",
+      "latencyMs" : "0.003957999999329331",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9751.477042",
+      "latencyMs" : "0.003208000000086031",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9763.512084",
+      "latencyMs" : "0.003208000000086031",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9766.485209",
+      "latencyMs" : "0.0033750000002328306",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9778.525292",
+      "latencyMs" : "0.003749999999854481",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9781.495375",
+      "latencyMs" : "0.0030839999999443535",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9793.535667",
+      "latencyMs" : "0.0037080000001878943",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9796.503542",
+      "latencyMs" : "0.0032499999997526174",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9808.547209",
+      "latencyMs" : "0.0037080000001878943",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9811.51325",
+      "latencyMs" : "0.003291999999419204",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9820.597875",
+      "latencyMs" : "0.003416999999899417",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9826.522084",
+      "latencyMs" : "0.0031249999992724042",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9835.607834",
+      "latencyMs" : "0.0034159999995608814",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9841.530084",
+      "latencyMs" : "0.0031660000004194444",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9850.618459",
+      "latencyMs" : "0.0033750000002328306",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9856.538167",
+      "latencyMs" : "0.0030829999996058177",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9865.628625",
+      "latencyMs" : "0.0032920000012381934",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9871.546125",
+      "latencyMs" : "0.0030419999984587776",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9880.637042",
+      "latencyMs" : "0.003291999999419204",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9882.594167",
+      "latencyMs" : "0.0035420000003796304",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9892.824042",
+      "latencyMs" : "0.0031669999989389908",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9897.603209",
+      "latencyMs" : "0.0032079999982670415",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9907.832834",
+      "latencyMs" : "0.002999999998792191",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9912.612834",
+      "latencyMs" : "0.0035410000000410946",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9922.841625000001",
+      "latencyMs" : "0.004333999999289517",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9922.845167",
+      "latencyMs" : "0.004500000000916771",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9937.313375",
+      "latencyMs" : "0.021375000000261934",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9937.312875",
+      "latencyMs" : "0.03045899999960966",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9950.674375",
+      "latencyMs" : "0.022249999999985448",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9952.374959",
+      "latencyMs" : "0.01487499999893771",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9965.726125",
+      "latencyMs" : "0.015542000001005363",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9967.415667",
+      "latencyMs" : "0.014833000001090113",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9980.7645",
+      "latencyMs" : "0.013625000001411536",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9982.44375",
+      "latencyMs" : "0.0036249999993742676",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "9995.79875",
+      "latencyMs" : "0.013958999999886146",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "9997.461834",
+      "latencyMs" : "0.014083000000027823",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10010.838625",
+      "latencyMs" : "0.012875000000349246",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10012.501875",
+      "latencyMs" : "0.014084000000366359",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10025.876542",
+      "latencyMs" : "0.01508300000023155",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10027.539709",
+      "latencyMs" : "0.013665999998920597",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10040.920375",
+      "latencyMs" : "0.016666999999870313",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10040.925125",
+      "latencyMs" : "0.019416999999521067",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10055.954125",
+      "latencyMs" : "0.006584000000657397",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10055.963959",
+      "latencyMs" : "0.008332999999765889",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10070.973834",
+      "latencyMs" : "0.011207999999896856",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10070.97375",
+      "latencyMs" : "0.015542000001005363",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10084.449459",
+      "latencyMs" : "0.03979100000105973",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10085.99825",
+      "latencyMs" : "0.009874999999738066",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10099.500292",
+      "latencyMs" : "0.010291999999026302",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10101.01575",
+      "latencyMs" : "0.005124999999679858",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10114.519",
+      "latencyMs" : "0.005499999999301508",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10116.026584",
+      "latencyMs" : "0.003791000001001521",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10129.570542",
+      "latencyMs" : "0.0523750000011205",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10131.089459",
+      "latencyMs" : "0.07312499999898137",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10144.700375",
+      "latencyMs" : "0.08029199999873526",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10145.447875",
+      "latencyMs" : "0.03974999999991269",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10158.790417",
+      "latencyMs" : "0.05362500000046566",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10160.524125",
+      "latencyMs" : "0.027708999999958905",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10173.886834",
+      "latencyMs" : "0.4069999999992433",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10175.614167",
+      "latencyMs" : "0.05854200000067067",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10189.331584",
+      "latencyMs" : "0.0406249999996362",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10189.353667",
+      "latencyMs" : "0.039042000000335975",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10200.433792",
+      "latencyMs" : "0.03929199999947741",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10202.800084",
+      "latencyMs" : "0.03537499999947613",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10211.181584",
+      "latencyMs" : "0.04916600000069593",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10215.548667",
+      "latencyMs" : "0.029500000000552973",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10223.596625",
+      "latencyMs" : "0.02970900000036636",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10226.458625",
+      "latencyMs" : "0.031125000001338776",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10237.207084",
+      "latencyMs" : "0.05495800000062445",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10237.459709",
+      "latencyMs" : "0.05195800000001327",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10247.686709",
+      "latencyMs" : "0.040375000000494765",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10252.541292",
+      "latencyMs" : "0.01845800000046438",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10262.007042",
+      "latencyMs" : "0.02995800000098825",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10267.614459",
+      "latencyMs" : "0.048166000000492204",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10273.059542",
+      "latencyMs" : "0.04199999999946158",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10281.497792",
+      "latencyMs" : "0.03225000000020373",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10284.89825",
+      "latencyMs" : "0.04554199999984121",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10296.158292",
+      "latencyMs" : "0.056207999999969616",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10299.372125",
+      "latencyMs" : "0.09033400000043912",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10308.171584",
+      "latencyMs" : "0.03454100000089966",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10312.5505",
+      "latencyMs" : "0.024459000000206288",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10321.311625",
+      "latencyMs" : "0.0702499999988504",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10327.628834",
+      "latencyMs" : "0.06204100000104518",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10334.1975",
+      "latencyMs" : "0.026667000000088592",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10338.58625",
+      "latencyMs" : "0.026041999999506515",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10349.257167",
+      "latencyMs" : "0.03712500000074215",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10353.6325",
+      "latencyMs" : "0.017250000000785803",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10364.328959",
+      "latencyMs" : "0.03595800000039162",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10366.64025",
+      "latencyMs" : "0.022291999999652035",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10375.39325",
+      "latencyMs" : "0.03879200000119454",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10381.711334",
+      "latencyMs" : "0.04270800000085728",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10386.164542",
+      "latencyMs" : "0.03695799999877636",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10395.175584",
+      "latencyMs" : "0.07308299999931478",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10396.274917",
+      "latencyMs" : "0.02283299999908195",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10406.117209",
+      "latencyMs" : "0.06104100000084145",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10411.338459",
+      "latencyMs" : "0.0527910000000702",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10419.283084",
+      "latencyMs" : "0.059665999999197084",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10423.84075",
+      "latencyMs" : "0.055250000001251465",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10432.751667",
+      "latencyMs" : "0.027791999998953543",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10436.850792",
+      "latencyMs" : "0.056583000001410255",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10447.819459",
+      "latencyMs" : "0.05212500000016007",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10449.81775",
+      "latencyMs" : "0.049250000000029104",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10458.584625",
+      "latencyMs" : "0.050333999999566004",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10460.778875",
+      "latencyMs" : "0.052250000000640284",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10473.686084",
+      "latencyMs" : "0.06645799999932933",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10473.7245",
+      "latencyMs" : "0.04695899999933317",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10486.8755",
+      "latencyMs" : "0.05904200000077253",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10486.918125",
+      "latencyMs" : "0.039791999999579275",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10499.391375",
+      "latencyMs" : "0.16737500000090222",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10500.416792",
+      "latencyMs" : "0.03029199999946286",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10513.235375",
+      "latencyMs" : "0.04641699999956472",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10514.603042",
+      "latencyMs" : "0.03258300000015879",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10523.429292",
+      "latencyMs" : "0.01749999999992724",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10529.664084",
+      "latencyMs" : "0.01995800000076997",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10535.329084",
+      "latencyMs" : "0.02641599999878963",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10544.243292",
+      "latencyMs" : "0.030458000001090113",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10550.373792",
+      "latencyMs" : "0.01541700000052515",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10556.386292",
+      "latencyMs" : "0.018167000000175904",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10563.354792",
+      "latencyMs" : "0.030624999999417923",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10568.510292",
+      "latencyMs" : "0.030082999999649473",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10577.309417",
+      "latencyMs" : "0.021457999999256572",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10581.693209000001",
+      "latencyMs" : "0.01508299999841256",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10590.510084",
+      "latencyMs" : "0.030582999999751337",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10592.671459",
+      "latencyMs" : "0.016500000001542503",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10605.569334",
+      "latencyMs" : "0.02750000000014552",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10605.569292",
+      "latencyMs" : "0.044667000000117696",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10619.035084",
+      "latencyMs" : "0.03829100000075414",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10620.644917",
+      "latencyMs" : "0.024542000001019915",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10634.108209",
+      "latencyMs" : "0.03375000000050932",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10634.469000000001",
+      "latencyMs" : "0.03879199999937555",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10647.350959",
+      "latencyMs" : "0.04425000000082946",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10649.527292",
+      "latencyMs" : "0.042041999999128166",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10662.433917",
+      "latencyMs" : "0.03704199999992852",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10664.592542",
+      "latencyMs" : "0.025583000000551692",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10677.508792",
+      "latencyMs" : "0.04362500000024738",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10677.508709",
+      "latencyMs" : "0.06591599999956088",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10688.913875",
+      "latencyMs" : "0.06004199999915727",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10691.065542",
+      "latencyMs" : "0.07300000000032014",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10702.050459",
+      "latencyMs" : "0.0667909999992844",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10706.232125",
+      "latencyMs" : "0.0565839999999298",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10717.00125",
+      "latencyMs" : "0.03508400000100664",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10717.10925",
+      "latencyMs" : "0.038500000000567525",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10731.874292",
+      "latencyMs" : "0.06004199999915727",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10732.157334",
+      "latencyMs" : "0.021000000000640284",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10743.518084",
+      "latencyMs" : "0.07150000000001455",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10743.6325",
+      "latencyMs" : "0.015375000000858563",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10758.670625",
+      "latencyMs" : "0.06491699999969569",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10758.6665",
+      "latencyMs" : "0.09175000000141154",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10770.729084",
+      "latencyMs" : "0.049457999999503954",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10773.818875",
+      "latencyMs" : "0.0562499999996362",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10785.686667",
+      "latencyMs" : "0.03670799999963492",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10785.802334",
+      "latencyMs" : "0.010458000000653556",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10796.717417",
+      "latencyMs" : "0.05258300000059535",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10798.913709",
+      "latencyMs" : "0.02220800000031886",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10811.863875",
+      "latencyMs" : "0.08091700000113633",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10812.175667",
+      "latencyMs" : "0.04745800000091549",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10825.726959",
+      "latencyMs" : "0.09250000000065484",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10827.294792",
+      "latencyMs" : "0.07058299999880546",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10836.764167",
+      "latencyMs" : "0.06533300000046438",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10838.988917",
+      "latencyMs" : "0.05833299999903829",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10850.328625",
+      "latencyMs" : "0.03712500000074215",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10852.217375",
+      "latencyMs" : "0.13404199999968114",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10865.404042",
+      "latencyMs" : "0.042250000000422006",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10865.595584",
+      "latencyMs" : "0.010374999999839929",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10876.506584",
+      "latencyMs" : "0.03558299999895098",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10876.437875",
+      "latencyMs" : "0.12800000000061118",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10891.635084",
+      "latencyMs" : "0.05591600000116159",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10891.647959",
+      "latencyMs" : "0.06516600000031758",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10902.707917",
+      "latencyMs" : "0.03487500000119326",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10902.689167",
+      "latencyMs" : "0.07799999999951979",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10917.287834",
+      "latencyMs" : "0.07604099999844038",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10917.240125",
+      "latencyMs" : "0.24458400000003166",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10928.837417",
+      "latencyMs" : "0.040750000000116415",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10932.444667",
+      "latencyMs" : "0.02616699999998673",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10943.904959",
+      "latencyMs" : "0.023375000000669388",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10946.791417",
+      "latencyMs" : "0.017166999999972177",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10958.961917",
+      "latencyMs" : "0.042083000000275206",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10961.829292",
+      "latencyMs" : "0.021708000000216998",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10974.019292",
+      "latencyMs" : "0.009124999998675776",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10976.872875000001",
+      "latencyMs" : "0.006749999998646672",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "10989.037917",
+      "latencyMs" : "0.005917000000408734",
+      "priority" : "utility"
+    },
+    {
+      "atMs" : "10991.888042",
+      "latencyMs" : "0.005250000000160071",
+      "priority" : "userInitiated"
+    },
+    {
+      "atMs" : "11004.051292",
+      "latencyMs" : "0.004333000000769971",
+      "priority" : "utility"
+    }
+  ]
+}

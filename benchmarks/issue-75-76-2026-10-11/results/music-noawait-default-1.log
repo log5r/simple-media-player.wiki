@@ -1,0 +1,4 @@
+PID 64189
+controller.load begin at 2063.915334 ms on com.apple.main-thread
+controller.load end at 9941.066042 ms on com.apple.main-thread
+Controller status ready, result true, pace 256, tempo 480

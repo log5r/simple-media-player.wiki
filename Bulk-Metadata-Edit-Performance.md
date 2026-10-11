@@ -77,3 +77,69 @@ Issue: [#65](https://github.com/log5r/simple-media-player/issues/65)（元は [#
 - セキュリティスコープ付きブックマークの解決コスト（修正前は曲ごとに 2 回、修正後は 1 回）
 - 余白のある MP3、`moov` が末尾にある M4A、キャッシュが冷えた状態、キャンセル時
 - Music・Finder・ほかのタグエディターでの読み込み
+
+
+## 代替値の限定読取（#74）
+
+確認日: 2026-10-11（JST）。対象は [#74](https://github.com/log5r/simple-media-player/issues/74)。前掲の「代替値を表示している曲」は 88f559c 時点の測定であり、この追加修正の前の結果として残す。
+
+未編集の曲に `Unknown Artist` または `Unknown Album` が表示されている場合、一括編集は、その文字列が原本のタグにもあるかを `editableMetadataDraft` で確かめていた。コメントだけの更新でも、曲ごとに AVAsset の全メタデータと形式リーダーを読み、不要な文字列・画像・歌詞を扱っていた。
+
+追加修正では、変更対象に含まれない artist／album の代替値だけを既存の形式リーダーで読む。`textFields` を指定した読取では、関係のないタグ値と画像・歌詞の復号を省く。ブックマーク解決と同期読取は `BlockingWorkExecutor` 上で実行する。原本に文字どおりの代替値があれば保持し、真の空値と保存済みの空値は復元しない。今回変更する項目も原本から補わない。永続モデルは変えていない。
+
+| 形式・条件 | 読取と優先順位 |
+| --- | --- |
+| MP3 | 指定した ID3v2 の textFields を読む。未解決の項目があり、末尾に ID3v1 の `TAG` がある場合だけ commonMetadata を補完に使い、ID3v2 を優先する。通常のタグなし MP3 では AVAsset に戻らない。 |
+| M4A／MP4／M4V／MOV の iTunes タグ | 指定項目と対応する sort fallback を読む。通常のタグなしファイルでは AVAsset に戻らない。 |
+| QuickTime keyed metadata／user-data | `keys` や udta の文字タグをボックスヘッダで検出した場合、commonMetadata の artist／album を読む。native reader で得られた値を優先する。 |
+| FLAC／WAV／Ogg／Opus | 指定項目を既存リーダーで読み、画像・歌詞の抽出を省く。 |
+| AIFF・その他の AVFoundation 対応形式 | commonMetadata の artist／album を読む。 |
+| WMA／WavPack／Monkey’s Audio／Musepack | ExtendedAudioSource の元情報を使う。この経路は今回の高速化対象外。 |
+| native reader の失敗 | commonMetadata の artist／album に限って補完する。AVAsset の全 metadata formats を走査しない。 |
+
+読み終わった時点で、要求時の項目 ID・ブックマーク・ファイル名と現在の削除状態を照合する。キャンセル後やファイルを差し替えた後の結果は適用しない。読取中に編集された項目は現在のモデル値から作った draft に従う。一括更新と加工コピーの書き出しが同じ判定を使う。
+
+### 有効入力で確認した優先順位
+
+ID3v1 だけに literal artist／album がある入力では、AVFoundation が両方を読む。一方、ID3v2 に artist があり ID3v1 に album がある入力では、macOS と iOS の従来 draft も album が空だった。AVFoundation はこの入力の ID3v1 album を合成していない。新経路も従来の値と一致させる。
+
+QuickTime keyed metadata は `.m4a` の拡張子でも有効な入力となる。AVAssetExportSession が作った `mdta/com.apple.quicktime.artist` と `mdta/com.apple.quicktime.album` を持つ 4,438 bytes の固定 fixture では、従来 draft が literal 値を読んだ。新経路の最初の実装は、`meta` が ISO full box の version／flags を持つと仮定して `keys` を見落とした。この退行を避けるため、version／flags がない legacy QuickTime の配置も同じ境界チェックで検出する。通常の無タグ AAC と iTunes タグ付き AAC は fallback 不要であることを parser probe で確認した。
+
+### 回帰確認の範囲
+
+`ImportOverridePlaceholderTests` に、MP3／M4A／FLAC／WAV／Ogg／Opus／AIFF／M4V／MOV の原本が literal 値・無タグ・保存済み空値の3条件、変更対象の除外、限定読取で不要な値が含まれないことを追加した。ブックマーク解決を意図的に停止するテストでは、MainActor から操作できることと、ID／ブックマーク／ファイル名の変更・削除・キャンセル後の適用防止を扱う。読取中の artist や保存済み編集の変更も対象とする。
+
+修正後の iPhone 17e（iOS 27.0 Simulator／Xcode 27.1 RC）全単体テストは797件・130 suite が54.632秒で成功した。QuickTime と ID3v1/v2 の修正後ケースを含む。macOS の最終全単体804件・129 suite も39.156秒ですべて成功した。証跡は `.build/IssuesFinalIPhoneUnits.xcresult` と `/private/tmp/smp-issues-ui-validation/final-iphone-units.log`。Release 500 曲比較は次項に記録する。実画面の `@Query` 更新、外部ボリューム、冷えたファイルシステムキャッシュはサービス経路の測定には含めない。単項目の書込処理には既存の MainActor 上の同期ブックマーク解決が残るため、一括編集全体の I/O が MainActor 外にあるとは扱わない。
+
+
+### 実測結果
+
+前後3回ずつの実行では、各回とも Swift Testing の対象1 test・1 suite が成功した。未選択で0件成功した最初の3ログは測定に含めず `not-selected-before-*.log` に保存した。再現用スクリプトも1 test／1 suiteと新規JSON1件を必須として、0件成功を防ぐ。
+
+| 版 | 1回目 | 2回目 | 3回目 | 中央値 |
+| --- | --- | --- | --- | --- |
+| 修正前 | 2.522520667 秒 | 2.122585875 秒 | 2.152280250 秒 | 2.152280250 秒 |
+| 修正後 | 1.398556958 秒 | 1.397510958 秒 | 1.465908792 秒 | 1.398556958 秒 |
+
+中央値は2.152280250秒から1.398556958秒になり、35.02%短縮した。6回とも更新500件・失敗0件・未処理0件で、500ファイルの新コメントと別 ModelContext からの永続化500件を確認した。`context.save()` と didSave 通知は各回500件。進捗クロージャと曲ごとの保存を含む。
+
+| 読取 | 修正前（各回） | 修正後（各回） |
+| --- | --- | --- |
+| AVAsset の全metadata（allMetadata） | 500 | 0 |
+| 限定 commonMetadata fallback | 対象カウンターなし | 0 |
+| ID3 reader | 167 | 167 |
+| MP4 reader | 167 | 167 |
+| FLAC reader | 166 | 166 |
+
+修正後も原本の代替値を判定する形式リーダーは残る。短縮したのは全metadataと不要な値を読む経路であり、原本読取をなくした結果ではない。曲ごとの保存時間の合計は、修正前0.388528086／0.330664999／0.345315954秒、修正後0.303131141／0.306848666／0.316056503秒だった。
+
+実行時はほかのbuild／test／エンコード／UI操作を停止した専用枠を使った。修正前3回の後に修正後3回を実行した。元ファイルのキャッシュを強制破棄する操作は行っていないため、冷えたキャッシュの比較ではない。
+
+基準 HEAD は `88f559c81a294505c6a5663beb551ad3a3ab58a1`。実行 source は作業中snapshotで、`results/source-sha256-before.json` と `source-sha256-after.json` に各ソース・project・resourceのSHA-256、`binary-sha256.json` に実行binaryを保存した。前後のソース差は `LibraryService+StoredMetadata.swift` とハーネスの版名だけ。計数箇所は `repro/instrumentation.patch` に残した。
+
+after StoredMetadata の SHA-256（計数hookを含む）: `34d0d4c33f9e034e2f3059913af27890e8d28b8b1a3e4dc546e2b584a4b4bb9d`。
+
+再現資材は `repro/generate.py`／`gen-one.sh`、`prepare.py`、`Issue65BulkBenchmarkTests.swift`、`benchmark.sh`、`run_compiled.py`、`summarize.py`。ビルド済みsnapshotの測定は `python3 repro/run_compiled.py before ROOT PACKAGES` と `after`、照合は `python3 repro/summarize.py ROOT`。toolのパスとroot/repository/package引数は `repro/README.md` に記載した。今回の各回JSONと集計は `results/*-Release-placeholders-*.json` と `summary.json`。
+
+
+今回の再現スクリプトと数値JSON・ソースhash・実行ログは [benchmarks の README](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/benchmarks/issue-74-2026-10-11/README.md) と [集計JSON](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/benchmarks/issue-74-2026-10-11/results/summary.json) に保存した。

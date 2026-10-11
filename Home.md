@@ -34,3 +34,7 @@
 - [一括編集の所要時間と読み込み回数](https://github.com/log5r/simple-media-player/wiki/Bulk-Metadata-Edit-Performance)
 
 - [曲の切り替えの遅延と協調プールの占有](https://github.com/log5r/simple-media-player/wiki/Track-Switch-Latency)
+
+- [楽曲解析時の utility タスクの開始遅延](https://github.com/log5r/simple-media-player/wiki/MusicAnalysis-Executor-Trace)
+
+- [Release ビルドでの一覧の列ソート](https://github.com/log5r/simple-media-player/wiki/Table-Sort-KeyPath-Mapping)

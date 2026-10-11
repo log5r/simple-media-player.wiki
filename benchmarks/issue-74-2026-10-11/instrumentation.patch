@@ -1,0 +1,50 @@
+--- a/SimpleMediaPlayer/Services/LibraryService.swift
++++ b/SimpleMediaPlayer/Services/LibraryService.swift
+@@ -849,6 +849,7 @@
+     }
+ 
+     private func allMetadata(for asset: AVURLAsset) async -> [AVMetadataItem] {
++        Issue74Probe.hit("allMetadata")
+         guard Task.isCancelled == false else { return [] }
+         var metadata = (try? await asset.load(.metadata)) ?? []
+         guard Task.isCancelled == false else { return metadata }
+--- a/SimpleMediaPlayer/Services/ID3TagWriter.swift
++++ b/SimpleMediaPlayer/Services/ID3TagWriter.swift
+@@ -932,6 +932,7 @@
+     nonisolated static func readMetadata(
+         from url: URL, textFields: Set<MediaMetadataEditField>? = nil
+     ) throws -> MediaMetadataEmbeddedValues? {
++        Issue74Probe.hit("id3Reader")
+         guard canWriteMetadata(to: url) else {
+             throw MediaMetadataEditError.unsupportedFileFormat
+         }
+--- a/SimpleMediaPlayer/Services/MP4TitleReader.swift
++++ b/SimpleMediaPlayer/Services/MP4TitleReader.swift
+@@ -19,6 +19,7 @@
+     nonisolated static func read(
+         from url: URL, textFields: Set<MediaMetadataEditField>? = nil
+     ) throws -> MP4MetadataReadResult? {
++        Issue74Probe.hit("mp4Reader")
+         let handle = try FileHandle(forReadingFrom: url)
+         defer {
+             try? handle.close()
+--- a/SimpleMediaPlayer/Services/FLACMetadataWriter.swift
++++ b/SimpleMediaPlayer/Services/FLACMetadataWriter.swift
+@@ -20,6 +20,7 @@
+     }
+ 
+     static func read(from url: URL, textFields: Set<MediaMetadataEditField>? = nil) throws -> AudioTagReadResult {
++        Issue74Probe.hit("flacReader")
+         let source = try FileHandle(forReadingFrom: url)
+         defer { try? source.close() }
+         let size = try source.seekToEnd()
+--- a/SimpleMediaPlayer/Services/LibraryService+StoredMetadata.swift
++++ b/SimpleMediaPlayer/Services/LibraryService+StoredMetadata.swift
+@@ -202,6 +202,7 @@
+     private static func commonValues(
+         from url: URL, fields: Set<MediaMetadataEditField>
+     ) async throws -> MediaMetadataEmbeddedValues {
++        Issue74Probe.hit("commonMetadataFallback")
+         try Task.checkCancellation()
+         let metadata = try await AVURLAsset(url: url).load(.commonMetadata)
+         var values = MediaMetadataEmbeddedValues()

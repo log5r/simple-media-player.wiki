@@ -1,0 +1,17 @@
+Task: 0x229aad9dc (274) priority: Low/Utility (17) actor: MusicUnderstanding.KeyModelWrapper (0x7b0d423720) thread: service-probe-preferred (0x1e30219) (service-probe-preferred, pid: 65424)
+Running start/duration ms: 4002.323125 156.403333 CPU sample at ms: 4002.3555
+method_t* getMethodFromListArray<method_list_t**>(method_list_t**, unsigned int, objc_selector*) [libobjc.A.dylib]
+objc_lookUpImpOrForward [libobjc.A.dylib]
+_objc_msgSend_uncached [libobjcMsgSend1.dylib]
+-[MLDelegateModel _predictionFromFeatures:usingState:options:error:] [CoreML]
+-[MLDelegateModel predictionFromFeatures:options:error:] [CoreML]
+0x229ac9324 [MusicUnderstanding]
+0x229ac92bc [MusicUnderstanding]
+0x229ac93fc [MusicUnderstanding]
+0x2299e659c [MusicUnderstanding]
+0x229a13890 [MusicUnderstanding]
+0x229a12810 [MusicUnderstanding]
+0x229a07af4 [MusicUnderstanding]
+0x229aaf2b8 [MusicUnderstanding]
+0x2299d6b2c [MusicUnderstanding]
+completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*) [libswift_Concurrency.dylib]

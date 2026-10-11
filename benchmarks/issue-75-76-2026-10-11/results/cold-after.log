@@ -1,0 +1,27 @@
+2026-10-11 11:43:21.432 service-probe-after[59965:31606988] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-10-11 11:43:21.433 service-probe-after[59965:31606988] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-10-11 11:43:22.417 service-probe-after[59965:31606988] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-10-11 11:43:23.450 service-probe-after[59965:31607190] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-10-11 11:43:24.409 service-probe-after[59965:31606988] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+2026-10-11 11:43:25.388 service-probe-after[59965:31606920] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.
+["file": "track.wv", "loadToPlayMs": 437.064916, "engineStartMs": -1.0, "prepareMs": 427.172916, "loadToPauseMs": -1.0, "repetition": 0]
+["prepareMs": 384.178584, "loadToPauseMs": -1.0, "loadToPlayMs": 387.578042, "file": "track.wv", "repetition": 1, "engineStartMs": -1.0]
+["loadToPauseMs": -1.0, "loadToPlayMs": 413.620375, "engineStartMs": -1.0, "file": "track.wv", "repetition": 2, "prepareMs": 408.728208]
+["file": "track.wv", "repetition": 3, "loadToPlayMs": 426.533167, "engineStartMs": -1.0, "prepareMs": 424.427708, "loadToPauseMs": -1.0]
+["loadToPlayMs": 570.023, "repetition": 4, "loadToPauseMs": -1.0, "file": "track.wv", "prepareMs": 566.420458, "engineStartMs": -1.0]
+["loadToPlayMs": 230.630417, "prepareMs": 226.751458, "file": "track.wma", "loadToPauseMs": -1.0, "engineStartMs": -1.0, "repetition": 0]
+["loadToPauseMs": -1.0, "repetition": 1, "prepareMs": 270.890958, "file": "track.wma", "loadToPlayMs": 279.583375, "engineStartMs": -1.0]
+["repetition": 2, "prepareMs": 219.406959, "loadToPauseMs": -1.0, "file": "track.wma", "loadToPlayMs": 227.105708, "engineStartMs": -1.0]
+["engineStartMs": -1.0, "file": "track.wma", "repetition": 3, "loadToPlayMs": 250.148667, "prepareMs": 244.966917, "loadToPauseMs": -1.0]
+["repetition": 4, "loadToPlayMs": 252.533375, "prepareMs": 251.149709, "engineStartMs": -1.0, "loadToPauseMs": -1.0, "file": "track.wma"]
+["engineStartMs": -1.0, "repetition": 0, "file": "track.ape", "prepareMs": 946.409666, "loadToPauseMs": -1.0, "loadToPlayMs": 951.115625]
+["repetition": 1, "loadToPlayMs": 982.555125, "loadToPauseMs": -1.0, "prepareMs": 979.684458, "engineStartMs": -1.0, "file": "track.ape"]
+["file": "track.ape", "repetition": 2, "loadToPauseMs": -1.0, "engineStartMs": -1.0, "loadToPlayMs": 956.7775, "prepareMs": 953.081916]
+["file": "track.ape", "repetition": 3, "loadToPlayMs": 964.053125, "engineStartMs": -1.0, "loadToPauseMs": -1.0, "prepareMs": 954.803625]
+["prepareMs": 972.238625, "engineStartMs": -1.0, "repetition": 4, "loadToPlayMs": 976.791125, "file": "track.ape", "loadToPauseMs": -1.0]
+["repetition": 0, "loadToPlayMs": 189.239334, "prepareMs": 179.739084, "file": "track.mpc", "engineStartMs": -1.0, "loadToPauseMs": -1.0]
+["loadToPlayMs": 182.876458, "prepareMs": 179.000459, "engineStartMs": -1.0, "repetition": 1, "loadToPauseMs": -1.0, "file": "track.mpc"]
+["prepareMs": 166.329375, "repetition": 2, "file": "track.mpc", "loadToPlayMs": 168.351209, "engineStartMs": -1.0, "loadToPauseMs": -1.0]
+["prepareMs": 165.501458, "loadToPauseMs": -1.0, "repetition": 3, "file": "track.mpc", "loadToPlayMs": 175.592959, "engineStartMs": -1.0]
+["file": "track.mpc", "loadToPlayMs": 169.647292, "engineStartMs": -1.0, "prepareMs": 164.980792, "loadToPauseMs": -1.0, "repetition": 4]
+Idle pause observed: true

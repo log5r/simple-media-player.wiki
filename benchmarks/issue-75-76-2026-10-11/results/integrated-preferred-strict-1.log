@@ -1,0 +1,4 @@
+cold WV play+normalization+analysis begin at 0.080917 ms on com.apple.main-thread
+cold WV play+normalization+analysis end at 20241.424208 ms on com.apple.main-thread
+Controller status ready, result true, pace 256, tempo 645
+played true

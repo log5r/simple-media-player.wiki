@@ -1,0 +1,7 @@
+{
+  "enginePausedDuringPreparation" : false,
+  "outputBuffersAfterDeadline" : 2,
+  "peakAfterDeadline" : 1.492588097562475e-07,
+  "silentNextTrackPeak" : 5.6487870381261018e-08,
+  "tailPeakAt300To500ms" : 0.017809156328439713
+}

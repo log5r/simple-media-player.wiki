@@ -1,0 +1,50 @@
+{
+  "before": {
+    "files": [
+      "results/before-Release-placeholders-1791688423.json",
+      "results/before-Release-placeholders-1791688428.json",
+      "results/before-Release-placeholders-1791688434.json"
+    ],
+    "elapsedSeconds": [
+      2.522520667,
+      2.122585875,
+      2.15228025
+    ],
+    "medianSeconds": 2.15228025,
+    "saveTotalSeconds": [
+      0.3885280859999997,
+      0.33066499899999996,
+      0.34531595399999987
+    ],
+    "probes": {
+      "allMetadata": 500,
+      "flacReader": 166,
+      "id3Reader": 167,
+      "mp4Reader": 167
+    }
+  },
+  "after": {
+    "files": [
+      "results/after-Release-placeholders-1791688461.json",
+      "results/after-Release-placeholders-1791688466.json",
+      "results/after-Release-placeholders-1791688471.json"
+    ],
+    "elapsedSeconds": [
+      1.398556958,
+      1.397510958,
+      1.465908792
+    ],
+    "medianSeconds": 1.398556958,
+    "saveTotalSeconds": [
+      0.30313114099999994,
+      0.30684866600000005,
+      0.316056503
+    ],
+    "probes": {
+      "flacReader": 166,
+      "id3Reader": 167,
+      "mp4Reader": 167
+    }
+  },
+  "reductionPercent": 35.01975600064164
+}
