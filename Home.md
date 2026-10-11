@@ -38,3 +38,9 @@
 - [楽曲解析時の utility タスクの開始遅延](https://github.com/log5r/simple-media-player/wiki/MusicAnalysis-Executor-Trace)
 
 - [Release ビルドでの一覧の列ソート](https://github.com/log5r/simple-media-player/wiki/Table-Sort-KeyPath-Mapping)
+
+- [一括タグ保存後の Mp3tag／Finder／Music 互換性](https://github.com/log5r/simple-media-player/wiki/Metadata-Native-App-Compatibility)
+
+- [選択件数を伝える編集ボタンのアクセシビリティ](https://github.com/log5r/simple-media-player/wiki/Toolbar-Selection-Accessibility)
+
+- [大規模ライブラリの候補検索と名前入力の実測](https://github.com/log5r/simple-media-player/wiki/Large-Library-Input-Performance)

@@ -20,3 +20,8 @@
 AVFoundation の末尾付近画像取得: `swiftc -parse-as-library AVCo64Probe.swift -o /private/tmp/av-co64-probe`、`/private/tmp/av-co64-probe /absolute/path/saved-real-co64.m4v`。その結果も nativeアプリUI再生として数えない。
 
 source-provenance.md／source-snapshot/／results/source-sha256.json が実compileした入口と関連製品sourceの由来。原本・APFS clone・seed・実行binary・trace・SQLite storeは再現scriptで作るためWikiへ保存しない。
+
+
+### test host 起動の範囲に関する補足
+
+測定対象の `LibraryService` と `ModelContainer` は専用temp領域を使用した。一方、この実行のアプリhostには通常の `App.init` が残り、起動時の通常Serviceのpending removal再開／temporary cleanup／永続container初期化を分離していなかった。したがって全プロセスがユーザーデータへアクセスしない構成だったとは主張しない。ここに保存したsource snapshot／hashは、実際に測定した版の記録として変更しない。後続のnative互換fixture hostでは、専用temp Service、inMemory host container、専用bundle IDへ分離した。測定したAPIのtemp fixture／storeと起動hostの設定を区別する。

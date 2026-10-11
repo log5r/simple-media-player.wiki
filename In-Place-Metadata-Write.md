@@ -73,7 +73,9 @@ Codex のレビューは 4 回で、各回の指摘はすべて妥当だった�
 
 計測の条件として、元ファイルはページキャッシュに載った状態だった。fsync は `F_FULLFSYNC` を含まない。アプリの画面からの保存（編集可否の判定、SwiftData の保存）と iOS は含めていない。
 
-## 未検証
+## 前回計測時点の未検証事項
+
+以下は前回計測時点の記録を保持したもの。実co64の4 GiB超M4Vと再生中保存は本頁の2026-10-11後続節で確認した。今回のXcode 27.1 RCでは変更前後ともiOS Simulatorのbuild-for-testingが成功し、修正後は単体テストの実行も成功した（元の27.1 Betaは未確認）。関連回帰結果を[Bulk Metadata Edit Performance](Bulk-Metadata-Edit-Performance)に記録した。Files実UI／他アプリ表示などは、その後の各結果と未確認範囲を区別する。
 
 - `co64` を持つファイル（4 GiB 超）、64 ビットの大きさや大きさ 0 の `moov`
 - 余白付きのファイルを、AVFoundation と ffprobe／ffmpeg 以外のツール（Music、Mp3tag など）で読み込んだ場合
@@ -102,7 +104,7 @@ Codex のレビューは 4 回で、各回の指摘はすべて妥当だった�
 
 ### 保存入口と結果
 
-#70 の UI 性能枠終了後、ほかの build／再生測定／native GUI を停止した専用枠で実行した。#74 後の作業中 source snapshot（基準 HEAD `88f559c81a294505c6a5663beb551ad3a3ab58a1`）を一時 Release test に追加し、実 `LibraryService.updateEmbeddedMetadata(for:draft:in:)` を通した。書込側の製品処理は変更していない。読取側に #74 の件数計数 hook が残る。ソース hash は `results/source-sha256.json`、入口のハーネスは `repro/Issue71Co64SaveTests.swift`、関連 source は `repro/source-snapshot/`。
+ほかのbuild／再生測定／GUIを停止した専用枠で実行した。#74 後の作業中 source snapshot（基準 HEAD `88f559c81a294505c6a5663beb551ad3a3ab58a1`）を一時 Release test に追加し、実 `LibraryService.updateEmbeddedMetadata(for:draft:in:)` を通した。書込側の製品処理は変更していない。読取側に #74 の件数計数 hook が残る。ソース hash は `results/source-sha256.json`、入口のハーネスは `repro/Issue71Co64SaveTests.swift`、関連 source は `repro/source-snapshot/`。
 
 原本 `real-co64.m4v` は読み取り専用で残し、APFS clone `saved-real-co64.m4v` のタイトルを1回だけ保存した。初回の旧値は `Original co64 fixture`、新値は `Changed co64 title through LibraryService 2026-10-11`。`textFields = [.title]` とし、artist／album／comment を変更しない。専用 SQLite store を使い、保存後の別 ModelContext で editedTitle も一致した。検証コードの Optional／throwing macro 展開のビルドエラー2回を修正後、Release build-for-testing と指定 test 1件が成功した。失敗した build は保存・測定を実行していない。
 
@@ -127,3 +129,54 @@ AVFoundation でも保存後の asset は isPlayable=true、2 tracks、duration=
 再現入口は `repro/run_save.py ROOT CHECKOUT DERIVED PACKAGES`（新しいrootの原本をAPFS cloneし、一度の保存を実施）、照合は `repro/verify_saved_co64.py ROOT FFMPEG FFPROBE`。既存保存済み clone の上書き／再利用を拒否する。大容量 fixture、build成果物、SQLite本体をWikiへ登録しない。
 
 再現資材と小さい結果ファイルは [benchmarks README](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/benchmarks/issue-71-co64-2026-10-11/README.md) と [保存結果JSON](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/benchmarks/issue-71-co64-2026-10-11/results/save-real-co64.json)。再生中保存／他アプリ互換／iOS画面操作は別の残条件であり、この結果だけでは #71 全体を完了としない。
+
+
+### test host 起動の範囲に関する補足
+
+測定対象の `LibraryService` と `ModelContainer` は専用temp領域を使用した。一方、この実行のアプリhostには通常の `App.init` が残り、起動時の通常Serviceのpending removal再開／temporary cleanup／永続container初期化を分離していなかった。したがって全プロセスがユーザーデータへアクセスしない構成だったとは主張しない。ここに保存したsource snapshot／hashは、実際に測定した版の記録として変更しない。後続のnative互換fixture hostでは、専用temp Service、inMemory host container、専用bundle IDへ分離した。測定したAPIのtemp fixture／storeと起動hostの設定を区別する。
+
+
+## 2026-10-11: 再生中の余白内保存とrewrite（#71）
+
+実LibraryServiceを通じた再生中保存は、MP3／M4A／FLAC／M4Vの余白内保存とrewrite各1回、計8条件が成功した。音声6条件は出力sampleTimeとframe数の連続、動画2条件は非zero出力、AVPlayerのplaying状態、新しい映像frameを観測した。確認範囲で保存に伴う中断を観測せず、製品コードに追加修正は行っていない。実機聴取とiPhone実機は未実施である。
+
+macOS27.0.1／arm64、Xcode27.0、Swift6、Release、coverage OFF、ENABLE_TESTABILITY=YES。基準HEADは88f559cで、未commit修正を含む実ソースのSHA-256をsource-SHA256SUMSに残した。test hostはmemory container、専用media／tmp、専用bundle IDへ分離し、通常起動のpending removal／temporary cleanupを迂回した。解析cacheも隔離した。writer、保存処理、デコーダーは製品の処理を使う。実AudioEngineServiceと実VideoPlayerService／AVPlayerで自作合成メディアを再生し、ユーザーの楽曲／Library／defaultsは使っていない。
+
+音声は30秒sine、M4Vは30秒320×180・24fps H264＋48kHz stereo AACのfaststart入力。初期の長いtitleを短縮して余白を作り、短いpatchと余白を超えるpatchで2経路を再現した。変更はtitle/comment、保持対象はartist/album/genre/year/track/artwork/lyrics。MP3入力はID3v2.3のUTF-16のみであり、Latin-1混在の他アプリ確認は別fixtureの結果を使う。
+
+採用runは2 parameterized tests／8 cases、32.809秒で成功した。他agentのGUI／build／test停止を確認した専用枠での1回測定であり、中央値やばらつきの推定ではない。GUI停止確認と重なる可能性があった先行runはfunctional-overlapへ分離し、その時間を採用しない。
+
+| 形式 | 余白内保存 ms | rewrite ms | 余白内／rewriteのinode |
+| --- | ---: | ---: | --- |
+| MP3 | 4.199 | 8.475 | 同一／交換 |
+| M4A | 4.472 | 11.348 | 同一／交換 |
+| FLAC | 3.486 | 7.770 | 同一／交換 |
+| M4V | 6.558 | 13.210 | 同一／交換 |
+
+保存時間は実LibraryService呼び出し前後のsystemUptime差。8条件とも原本title/commentの保存を独立readerで確認し、titleは保存済modelとLibraryService再読み込みでも一致した。音声6条件はcommentのmodel／再読み込みも確認した。未変更タグ／artwork／lyricsと音声decoded float PCM SHA-256は保存前後で一致した。M4A／M4Vはmoov-before-mdat配置とfree余白を記録し、余白超過による自然なrewriteを確認した。
+
+音声tapは固定容量を事前確保し、callback内の同期I/O、可変append、保存側との共有lockを避けた。保存なし1秒＋保存後2秒の30～31buffersは全てnonzero、sampleTimeの次buffer開始と前buffer終端との差は全6条件で0frames、最長zero runは0ms。4800frames／48kHz出力で、hostTime間隔とframe数から算出した間隔との差は最大0.015584msだった。callback間隔はbaseline約106.7ms、保存後最大106.7～107.0ms。保存自体が1bufferより短くduringSaveは0buffersだったため、保存直前と直後の全隣接bufferをsaveBoundaryとして照合した。currentTimeの増加だけを連続性の証拠にしていない。
+
+動画は4096frames／48kHzで、baseline11／post24／whole35buffersが全てnonzeroかつ有効mediaTime。観測開始前のzero／無効mediaTime初期buffer1個を対象区間から除いた。media開始間隔は81.375→81.375→93msの周期で、frame数からの85.333msとの差は-3.958／+7.667ms。保存なし区間にも同じ周期があり、保存前後の最大差はどちらも7.667ms、保存境界は両条件-3.958msだった。保存時だけの逆行／新しいジャンプは観測しなかったが、media時刻とframe数の厳密な一致を証明したとは扱わない。
+
+AVPlayerの各141samplesは全てplayingで、player／item errorとwait reasonによる停止はなし。保存前26／24、保存後各47の新しい映像frameを確認した。最長zero runは0ms。停止後のAVAssetReaderはbefore/after全720映像frameを完了し、さらにFFmpegで各before/afterの映像・音声streamを終端までdecodeしてerrorなし／decoded SHA-256一致を確認した。frame数の完了だけを内容一致の根拠にしていない。
+
+再確認では、専用hostで上記の30秒音声／動画を実AudioEngineService／VideoPlayerServiceから再生し、保存なし1秒と保存後2秒のbufferを固定容量へ記録する。短いpatchと余白超過patchを実LibraryServiceへ渡し、sampleTime＋frame数の全隣接境界、zero run、player状態／error、保存後のfresh decodeとdecoded SHA-256を照合する。実装は[PR #77](https://github.com/log5r/simple-media-player/pull/77)を参照する。採用8条件のscenario JSON、callback行、summary、source hash、計測コピーと合成入力はローカルに保全した。聴感や未実施のiPhone実機まで、この観測結果を拡張しない。
+
+外部アプリの表示確認は [Mp3tag／Finder／Music互換性](https://github.com/log5r/simple-media-player/wiki/Metadata-Native-App-Compatibility) に記録した。実co64はMp3tag／Finderで確認し、Musicでは小M4Vの保存前後を確認した。
+
+## 2026-10-11追試: iPhone／iPad FilesからのOpus／M4V保存
+
+
+完了条件は、既存の挿入済み fixture を使わず、Files picker から Opus と m4v を取り込み、各形式を1件ずつ選択して新しい title を画面から保存し、保存所要時間・再起動後のモデル title・アプリ管理下のファイルの title・iPhone/iPad 両方の再生を確認すること。album と artist は未変更値の保持を確認する。Files に置いた原本と、取り込み後の保存先を区別し、保存したファイルのタグ読み戻しと原本の保持を確認する。iPhone/iPad Simulator で検証する。
+
+iPhone17e Simulator27.0 の実 Files picker で、Browse → On My iPhone → 検証用アプリの Documents → fixture folder から Opus と m4v を選択し、取り込み後の音声・動画一覧へ到達した。各形式を1件ずつ選び、画面から `Saved Issue71 Opus` / `Saved Issue71 Video` を保存した。成功表示、再起動後のモデル title、両形式の再生時間の進行が成功した。Apply から成功表示確認までは Opus1.855秒 / m4v1.750秒だった（Debug Simulator、別担当のmacOS native GUI検証と並走。writer内部の時間ではない）。
+
+現在の隔離 data container の managed copy を FFprobe で読み戻し、両 title が新しい値、artist が `Files Validation`、album が `Before saving` のまま保たれていることを確認した。Documents の Files原本2件は生成時の SHA-256 と一致し、元の title を維持した。XCTest再インストールにより container path が変わるため、読み戻し直前に `simctl get_app_container` で現在の path を解決した。iPad Pro13 M5 Simulator27.0でも、実Files取り込み、両title保存、各再起動後title、両形式の再生clock進行まで到達した。Apply→summaryはOpus2.142秒 / m4v2.066秒（native GUIおよび後半のmacOS UI testと並走した機能条件）。managed両title・未変更artist/album・Files原本SHAの読み戻しも成功した。ただし全操作testの最後の余分な一覧再訪で、sidebar切替直後に即existsを確認して失敗した（119.054秒）。Runnerの末尾も表示待ち15秒へ揃え、保存済みdataを使った再起動・一覧再訪の確認専用caseが23.136秒で成功した。その後のmanagedタグと原本SHA読み戻しも成功した。全操作testの失敗と、確認caseの成功は別xcresultとして保持し、最初のxcresult全体を成功へ書き換えない。
+
+隔離した Debug コピーの iOS UI-only build と Runner修正版は成功している。生成 Info.plist の `UIFileSharingEnabled` と `LSSupportsOpeningDocumentsInPlace` は両方 true。この2設定と表示名・別 bundle ID はコピーの Documents を Filesへ公開する検証用変更で、本体の product設定には加えない。import・保存・再生は本体と同じコードで、fixture自動挿入を使わず実 fileImporter を通した。入力は30秒の Opus音声とMP4 containerのH.264/AAC動画（m4v拡張子）。実機 Files、iCloud、外部 file provider は未検証。大容量・互換性は別担当の結果と分けて記録する。
+
+初回iPhone試験は Opus保存後、「phone row が album も表示する」というテストの仮定で停止した。実際のrow labelはtitle/artistなのでalbumをmanagedタグ読み戻しへ移し、原本・初回保存dataを退避して隔離appのみresetした後、フル操作を再試験して成功した。
+
+
+再確認は専用DebugコピーでDocumentsをFilesへ公開し、自作Opus／M4Vを置く。上記Browse経由で実fileImporterから取り込み、各title保存→再起動→一覧確認→再生clock進行を操作する。直後に `simctl get_app_container` で現在containerを解決し、managed copyのFFprobeタグとDocuments原本のSHAを別々に照合する。実import／保存／再生実装は[PR #77](https://github.com/log5r/simple-media-player/pull/77)を参照する。採用ログ・両OS summary・managedタグ・原本SHA・検証コピーのsource hashとxcresultはローカルに保全し、初回採用外部分結果とiPad全操作失敗を成功へ書き換えていない。

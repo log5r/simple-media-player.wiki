@@ -143,3 +143,20 @@ after StoredMetadata の SHA-256（計数hookを含む）: `34d0d4c33f9e034e2f30
 
 
 今回の再現スクリプトと数値JSON・ソースhash・実行ログは [benchmarks の README](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/benchmarks/issue-74-2026-10-11/README.md) と [集計JSON](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/benchmarks/issue-74-2026-10-11/results/summary.json) に保存した。
+
+
+### test host 起動の範囲に関する補足
+
+測定対象の `LibraryService` と `ModelContainer` は専用temp領域を使用した。一方、この実行のアプリhostには通常の `App.init` が残り、起動時の通常Serviceのpending removal再開／temporary cleanup／永続container初期化を分離していなかった。したがって全プロセスがユーザーデータへアクセスしない構成だったとは主張しない。ここに保存したsource snapshot／hashは、実際に測定した版の記録として変更しない。後続のnative互換fixture hostでは、専用temp Service、inMemory host container、専用bundle IDへ分離した。測定したAPIのtemp fixture／storeと起動hostの設定を区別する。
+
+
+#74のMP3入力には、encoding=1のCOMMで空descriptionが00 00、本文がFF FEから始まるframeが残っていた。後続のnative互換確認でffmpegが`Incorrect BOM value`を表示した。[ID3v2.3 §3.3](https://id3.org/id3v2.3.0)は空のNULL終端Unicode文字列のBOMをmayとしているため、元タグ全体を不正形式とは断定しない。#74の比較は同一入力条件であり、既存の各回値・中央値を維持する。native互換確認では今回専用seedに明示Latin-1 frameを用意し、UTF-16 patch後との比較を別に記録する。
+
+
+## 2026-10-11追試: 進捗と保存中止の画面操作
+
+macOS DebugとiPhone／iPad iOS27.0 Simulatorで、一括編集の進捗とキャンセル、編集画面を閉じた後の別選択への再表示を確認した。検証専用のasync待機を2件目の書込前へ入れ、3項目中1件を更新した状態で中止した。ファイルごとの結果適用guardと実形式writerは製品処理を使い、待機はMainActorを同期停止しない。原本タグとmodelを読み戻し、1件更新／2件未処理と一致することを確認した。
+
+iPhoneの関連2 UI caseは105.281秒、iPadは97.453秒で成功した。macOSは閉じる→別選択36.958秒、保存中止44.098秒で成功した。macOS中止testでは画面外のCancelへ届かない合成clickとlabel/valueの取得差を補正し、原本3件とmodel3件を正確一致で確認した。製品の保存処理は追加変更していない。各test全体の秒数は操作遅延や保存性能の指標に使わない。
+
+[日英の件数labelとmacOS UI testの原因・最終確認](https://github.com/log5r/simple-media-player/wiki/Toolbar-Selection-Accessibility) に関連4操作、iPad最終2→1追随、採用外の失敗と公開範囲をまとめた。外部アプリでの保存後の変更・未変更項目は [Mp3tag／Finder／Music互換性](https://github.com/log5r/simple-media-player/wiki/Metadata-Native-App-Compatibility) に記録した。

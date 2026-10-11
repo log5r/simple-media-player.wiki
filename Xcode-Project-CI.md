@@ -42,3 +42,12 @@ CI 環境でのタイムアウト解消は、変更反映後に確認する。�
 
 2. 全体実行とスイート単独実行の失敗行、assertion、所要時間を比較する。単独実行だけが成功する場合はスイート間の競合や実行負荷を、単独でも失敗する場合はスイート内の並列実行や実装を調べる。単独実行の成否だけで原因を断定しない。
 3. 直列化後も同じ待機タイムアウトが発生する場合は、測定スタブの同期ブロッキングを非同期の待機に変更し、単独実行と全体実行を比較する。歌詞テストの失敗も解消するか、全体実行で確認する。
+
+
+## 2026-10-11: iOS単体テストの型推論（Issue #73）
+
+Issueの元条件はXcode27.1 Beta／iOS27 Simulator。Beta同版が手元にないため、後続Xcode27.1 RC（27A9275）で検証した。VideoSpectrumAnalysisTestsとVisualizationSuppressionTestsの正弦波生成式は、Doubleの位相とFloatのmap戻り値へ型を明記して分割した。周波数／振幅／サンプル数／演算順序を維持し、同様の式の型コンテキストも確認した。
+
+RCでは変更前後とも通常schemeのiOS Simulator build-for-testingがUI targetを含め成功した。修正後は関連23単体／4suitesが4.965秒で成功し、検索背景化を含む統合版の通常iPhone全単体809件／131suitesも57.248秒で成功した。元Betaの時間切れ再現や、変更前の全単体実行成功は確認していない。今回の型注釈がBeta失敗を解消したという因果まで主張しない。
+
+RCでは既存packageを用い、generic/platform=iOS Simulator、arm64、CODE_SIGNING_ALLOWED=NOで通常schemeをbuild-for-testingした。単体の実行にはiPhone17e iOS27.0 Simulatorを指定した。修正前ログsimple-media-player-issue73-before.log、修正後simple-media-player-issues72-73-65-build.logと最終final-search-iphone-units.logはローカルに保全している。macOSの統合Release全単体816件／130suitesも成功し、SwiftLintは新規違反をbaselineへ追加していない。

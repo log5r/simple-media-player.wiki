@@ -24,3 +24,8 @@ zsh benchmark.sh after /private/tmp/smp-issues-74 /Users/judau/dev/github/log5r/
 今回の実sourceは基準HEAD88f559cの作業中snapshot。resultsのsource-sha256-before/after.jsonとbinary-sha256.json、repro/instrumentation.patchに内容と計数差分を残した。前後のソース差はStoredMetadataとharnessの版名だけ。実行はbefore3回→after3回の順で、ほかのbuild/test/encode/UI操作を止めた。キャッシュを強制破棄する操作は行わない。
 
 `prepare.py` のbaselineは固定88f559cであり、後の修正commitから実行してもbeforeに今回の修正が混入しない。実測時の全snapshotを保存していないため、完全な同一sourceを再構成するには後の製品commitとsource hashを照合する必要がある。結果の数値を再測定で必ず再現するものではない。
+
+
+### test host 起動の範囲に関する補足
+
+測定対象の `LibraryService` と `ModelContainer` は専用temp領域を使用した。一方、この実行のアプリhostには通常の `App.init` が残り、起動時の通常Serviceのpending removal再開／temporary cleanup／永続container初期化を分離していなかった。したがって全プロセスがユーザーデータへアクセスしない構成だったとは主張しない。ここに保存したsource snapshot／hashは、実際に測定した版の記録として変更しない。後続のnative互換fixture hostでは、専用temp Service、inMemory host container、専用bundle IDへ分離した。測定したAPIのtemp fixture／storeと起動hostの設定を区別する。
