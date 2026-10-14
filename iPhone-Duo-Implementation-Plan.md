@@ -532,3 +532,23 @@ Duo の Closed（外側画面 466 × 678 pt）で、一時的な UI テストか
 - `ToolbarOverflowMenu` の項目は、iOS 27.0／27.1 とも `accessibilityIdentifier` を保持しない。UI テストは overflow ボタンの識別子の末尾 `OverflowBarButtonItem` と項目の表示名で探す（`ToolbarOverflowUITestSupport.swift`）。
 - 既存の問題（[#82](https://github.com/log5r/simple-media-player/issues/82)）：複数選択中の `.safeAreaInset(edge: .bottom)` の Edit Selected バーは、背景の右側約70 pt が縦のタブバーの下に入る。Closed のデッキの Display ページは縦スクロールの構成で、再生ボタンの列が初期表示では下端で切れる。いずれも今回の差分より前からの動作である。
 - Duo の Closed では、`app.navigationBars.buttons` で戻るボタンを探す既存の UI テスト（`LibraryArtworkUITests` の iPhone 経路、`testAACResultSurvivesClosingDeck`）が失敗する。変更前の HEAD でも同じように失敗した。
+
+
+## 展開画面の下端で隠れる検索・フィルター（2026年10月15日）
+
+Duo の Open 横向きで、右側の縦ツールバーの下端がシークバーと再生パネルに覆われた。`desktopView` の VStack では NavigationSplitView の割り当て高が下部パネルの分だけ短くなる。`DetailAreaView` に付けた `.searchable(placement: .toolbar)` の浮動検索ボタンはその下端ではみ出し、重なり順だけを上げても円の枠だけが見えてアイコンが欠けた。
+
+最終的な変更は以下の3点。
+
+- iOS の `libraryNavigation` に `.zIndex(1)` を付け、浮動ツールバーを下部パネルより手前に描く。
+- iOS の Filters に `.visibilityPriority(.high)` を付け、使用頻度の高い検索条件の入口を overflow より優先する。
+- 展開した iOS の `.searchable` を `DetailAreaView` から `expandedIOSView` の画面全体へ移す。標準の検索欄はサイドバー側に配置され、下端で切れていた右側の検索ボタンを使わずに入力できる。検索文字列は引き続き同じ `LibraryBrowsingState.searchText` に保存する。compact iPhone の検索と macOS の検索の提示元は従来どおり。
+
+Xcode 27.1 RC / iOS 27.1 の Duo を Device Hub の内側画面で直接操作し、フィルター画面の開閉、検索入力で一覧が空になること、検索をクリアすると元の曲が戻ることを確認した。検索欄の移動は、下部パネルの寸法やプレイヤーの所有を変えずに浮動検索のクリップを避けるための設計判断。
+
+`DuoToolbarUITests` に検索・フィルター・再生操作の回帰ケースを追加した。この環境では XCTest のスクリーンショットが非表示のディスプレイを取得して黒い縦向き画像になる。内側画面の AX 要素は取得できても `isHittable` は使用できないため、実際の横向き画面とキャプチャの向きが合わない場合は skip する。UI runner の起動待ちも長くなる場合があるため、この入力テストは `TEST_RUNNER_DUO_TOOLBAR_INPUT_TESTS=1` を指定した場合だけ実行する。操作検証は Device Hub での直接操作と区別して記録する。UI runner の失敗をボタンの回帰と判断する前に、対象ディスプレイを確認すること。
+
+Book・Closed への実際の開閉、回転中の検索、ソフトウェアキーボード、最大アクセシビリティ文字サイズは今回の再検証対象に含めていない。
+
+
+最終コードの検証では、Duo 向け iOS ビルドと macOS Release ビルドが成功。iPad Pro 13（iOS 27.0）単独の `test-without-building` で `LibraryLayoutPolicyTests`・`AdaptiveBottomPanelTests` の16件と `IPadLayoutUITests/testMainScreenAndSettingsKeepTabletLayout` が成功した。lint は既存の38警告、エラー0で変更ファイルの新規違反はない。Duo の入力 UI テストはキャプチャ／ターゲットの制約により直接操作で代替し、複数 destination のテスト実行は中断後に iPad 単独で再確認した。クリーンビルド前の途中生成物では起動時にクラッシュしたことがあったが、クリーンビルド後の実画面の起動と操作は成功している。ログはアプリの `.build-logs/toolbar-final-ios-*`、`toolbar-final-macos-*`、`toolbar-final-ipad-*`、`toolbar-final-lint.log` に保存した。
