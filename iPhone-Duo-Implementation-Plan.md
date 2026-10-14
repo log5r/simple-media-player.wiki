@@ -552,3 +552,5 @@ Book・Closed への実際の開閉、回転中の検索、ソフトウェアキ
 
 
 最終コードの検証では、Duo 向け iOS ビルドと macOS Release ビルドが成功。iPad Pro 13（iOS 27.0）単独の `test-without-building` で `LibraryLayoutPolicyTests`・`AdaptiveBottomPanelTests` の16件と `IPadLayoutUITests/testMainScreenAndSettingsKeepTabletLayout` が成功した。lint は既存の38警告、エラー0で変更ファイルの新規違反はない。Duo の入力 UI テストはキャプチャ／ターゲットの制約により直接操作で代替し、複数 destination のテスト実行は中断後に iPad 単独で再確認した。クリーンビルド前の途中生成物では起動時にクラッシュしたことがあったが、クリーンビルド後の実画面の起動と操作は成功している。ログはアプリの `.build-logs/toolbar-final-ios-*`、`toolbar-final-macos-*`、`toolbar-final-ipad-*`、`toolbar-final-lint.log` に保存した。
+
+最終コードで `DuoPlayerDesignUITests/testLandscapeLEDConsumesRightHalf` が成功し、新しい入力2ケースは opt-in 未指定で意図どおり skip した。Device Hub では曲のタップ再生、一時停止、停止、フィルターの開閉も確認し、元の All Videos / 停止状態へ戻した。修正後の画面は `.build-logs/duo-toolbar-fixed.png` に保存した。
