@@ -55,3 +55,20 @@ Developer Portal の Bundle ID 登録と、App Store Connect のアプリレコ�
 今回の両 platform のローカル export は App Store Connect 用の配布署名で成功した。macOS の installer 署名と、取り出した本体・19 framework の署名、profile、アプリ識別子を確認した。iOS IPA では配布 profile、get-task-allow=false、開発用端末一覧の不在、本体・19 framework の署名を確認した。両者の3 manifest は再署名後もソースと一致した。export 成功は Apple サーバーによる Validate／Upload、輸出申告の受理、TestFlight 審査の成功を意味しない。
 
 SDK 組み込み後の macOS の既存 LocalizationTests、ExtendedAudioSourceTests、ExtendedAudioValidationTests は24件成功し、失敗・skipはなかった。APE decode、WavPack metadata、前置 ID3v2、部分出力後の破損検出など、関連する既存の確認経路を対象にした。lint は既存警告43件で成功し、baseline を増やしていない。iOS の実機操作、署名済み Sandbox の Music／外部 LAME、他 SDK 全体の申告・ライセンス・暗号化分類は別に確認する。
+
+## iPhone Duo のスクリーンショット（2026年10月14日追記）
+
+[Prepare and submit your apps for iPhone Duo](https://developer.apple.com/news/?id=kkphp5qo)（2026年10月5日）によると、iPhone Duo の発売日は2026年10月23日である。Xcode 27.1 で再コンパイルし、Device Hub で全ポーズ・全方向の挙動を確認するよう求めている。App Store Connect に Duo のスクリーンショットを登録すると、製品ページに Duo 向けに最適化されたことを示すバッジが表示される。2027年4月以降に提出するアプリでは Duo のスクリーンショットが必須になる。[スクリーンショットの仕様](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)は、この必須条件を iOS 27.1 以降の SDK を使うアプリに限定している。
+
+仕様の画素数は外側画面と内側画面で異なる。
+
+| 画面 | 縦 | 横 |
+|---|---|---|
+| 外側（Closed） | 1398 × 2034 | 2034 × 1398 |
+| 内側（Open） | 2007 × 2853 | 2853 × 2007 |
+
+他の iPhone の行と異なり、Duo の行には不足時に代わりに使うサイズの記載がない。他機種の画像の縮小で代用できるとは扱わない。形式は他機種と同じで、1サイズにつき10枚まで、`.jpeg`／`.jpg`／`.png`、アルファチャンネルなし。
+
+Simulator で撮影するときは、`xcrun simctl io <device> enumerate` で表示先を確認する。外側画面は既定の LCD、内側画面は `--display=LCD-1` で撮影する（[実装記録](iPhone-Duo-Implementation-Plan)を参照）。撮影した画像の画素数を上の表と照合し、合わない場合は縮小や切り抜きではなく撮影条件を見直す。
+
+App Store Connect には、スクリーンショット・製品ページのヘッダー・その他のメタデータを Duo の製品ページで確認するプレビューツールが追加された。提出前にこのツールで外側・内側の見え方を確認する。現時点で Duo の撮影、App Store Connect への登録、プレビューツールの確認はいずれも未実施である。

@@ -486,3 +486,49 @@ Xcode 27.1 beta を使用した。macOS と iPad Pro 11-inch（M5、iOS 27.0）�
 通常検索と複数選択の保持、およびアーティスト・ジャンルの検索と解除は `.build/pr21-album-filter-ui-semantic.xcresult` の各ケースで成功した。これらの2ケースは A を隠して B を残す条件と全件不一致の条件を含む。詳細フィルターは終了判定を修正したハーネスで、A を隠して B を残す条件と解除が成功した。結果は `.build/pr21-album-filter-advanced-verified.xcresult`。全件不一致の詳細フィルターは、XCTest の60秒の待機が繰り返されたため最終 UI ケースに含めない。途中の `.build/pr21-album-filter-advanced-final.xcresult` は中断結果であり、完了したテストの成功とは扱わない。実機の開閉・ウインドウのリサイズ・フィルター保持中のレイアウト移行も今回の UI 試験に含めず、経路を入力とする表示分岐と既存の状態テストで確認した。UI の成功を応答時間の測定結果にはしない。
 
 全体 lint は233 files で42警告・エラー0。変更前の警告とファイル・ルール・件数を照合し、増減はなかった。変更4ファイルの strict lint は違反0、baseline の変更はない。
+
+## 縦バー向けのツールバー整理と idiom 判定（2026年10月14日、#80）
+
+[#80](https://github.com/log5r/simple-media-player/issues/80) で、Apple の Duo 向け資料（Technology Overviews、prepare ページ、HIG、Tech Talk 111461／111462）と照合して残っていた不足点に対応した。比較元は `f600ed4`。Xcode 27.1 RC（27A9275）を使用した。
+
+### ツールバーの構成
+
+ライブラリのルート、曲一覧、デッキにあった独自の「More」（`ellipsis` の `Menu`）を `ToolbarOverflowMenu` に移した。省略記号のボタンはシステムの overflow ボタンだけになり、項目が収まらない場合に「…」が二重にならない。曲一覧の `HStack` は Add Tracks、Done、overflow の個別の項目に分けた。デッキの Close と Edit Lyrics…、調整シートの Close から `.frame(minWidth: 44, minHeight: 44)` を、デッキの More から `.labelStyle(.iconOnly)` を外し、custom view として扱われないようにした。
+
+`visibilityPriority(.high)` は Filters、Add Tracks、Done、デッキの Close と Edit Lyrics… に付けた。状態を示す項目と、画面を閉じる・モードを抜ける項目である。Import や Play from Music などは従来どおり overflow に置く。macOS と共有する `DetailAreaView+Toolbar.swift` は変更していない。
+
+Close だけのシート（設定、再生の調整、イコライザー2か所）は、iOS 27.1 以降で `toolbarVerticalBehavior(.disabled)` を指定する。修飾子は NavigationStack の内側の内容に付ける。
+
+### idiom 判定の置き換え
+
+`AppMenuCommands` は、`AppMenuActions` がないとき `UIDevice.current.userInterfaceIdiom == .phone` の場合だけ Space／Command+左右キーで player を直接操作していた。調べると、compact の画面（iPhone と compact の iPad）はデッキ表示中も含めて `CompactLibraryCommandValues` が、展開した画面は `DetailAreaView` が操作を提供している。提供元がないのは展開した Duo の縦向き再生画面（`expandedIOSView` の `portraitPlayer`）で、idiom 判定はこの画面の再生操作を補っていた。
+
+新しい FocusedValue `allowsDirectPlaybackCommands` を iOS の `MainView` の root から `focusedSceneValue` で公開し、idiom の代わりに使う。macOS は公開しないため、補助ウインドウでは従来どおり無効になる。compact の iPad でも提供元がない場合は player を操作するようになるが、compact の画面は通常提供元を持つ。
+
+### 確認結果
+
+| 確認 | 結果 |
+|---|---|
+| ビルド | macOS、Duo（iOS 27.1）、iPhone 18 Pro と iPad Pro 13（iOS 27.0）で成功 |
+| 単体テスト | macOS の SimpleMediaPlayerTests 824件成功。iPhone 18 Pro で CompactLibraryCommandDestinationTests、DuoPortraitPlayerLayoutTests、LocalizationTests の20件成功 |
+| キーボードコマンド | iPad（27.0）の `CompactLibraryCommandsUITests/testCompactIPadPlaybackCommandsPauseAndChangeTracks` 成功 |
+| overflow を使う UI テスト | iPhone 18 Pro（27.0）で変更した25件を実行。初回は `testExportUsesShareSheet` が共有シートの終了前に overflow ボタンを探して失敗し、終了を待つよう直して成功。Duo の Closed では `testSettingsAndBulkEditing`、`testExportUsesShareSheet`、Music の入口のケースが成功 |
+| lint | `scripts/lint.sh` は変更前と同じ38件。baseline は変更していない |
+
+Duo の Closed（外側画面 466 × 678 pt）で、一時的な UI テストから各画面を撮影し、要素の座標を記録した。画像は `.build/DuoToolbarScreens/` に保存した。
+
+- ライブラリのルート、曲一覧、プレイリスト、Search、デッキで、overflow ボタンは右端の縦の列（x ≈ 396〜440）に並ぶ。省略記号は各画面に1つだけである。overflow ボタンの大きさは縦の列で 38 × 38 pt、iOS 27.0 のナビゲーションバーで 36 × 36 pt。システムの寸法であり、44 pt には満たない。
+- プレイリストでは戻る、Add Tracks、overflow の順に縦に並ぶ。Search の Filters も縦の列に入り、キーボード表示中も残る。
+- 文字だけの Done は縦の列ではなく、上端の横のバーに置かれる。#80 の調査で確認した Apple の説明（文字だけの項目は縦に並ばない）どおりの動作であり、このままにした。
+- 設定と再生の調整のシートは、修飾子ありでは横のバー（タイトル中央、Close は右端 x = 369）になる。修飾子を一時的に外して撮影すると、ツールバーの右側に列を確保し、Close が x = 309 に移り、フォームの幅が狭くなった。修飾子が効いていることを外した状態との比較で確認した。
+
+### 未検証の条件と見つかった既存の問題
+
+- Device Hub が必要な確認は [#81](https://github.com/log5r/simple-media-player/issues/81) に切り出した。
+- Closed の横向き：`XCUIDevice.orientation` を変更しても window が 466 × 678 pt のまま変わらなかった。横向きで overflow に移る項目と、キーボード表示中の overflow は Device Hub での回転が必要である。
+- イコライザーのシート：Closed のデッキからは開けず、Command+Option+E でもライブラリのシートは開かなかった。2か所とも未確認。
+- Duo 縦向き再生画面の Space：`DuoPlayerDesignUITests/testPortraitPlayerSpaceTogglesPlayback` を追加したが、Device Hub で Open／Book の縦向きにしないと skip する。提供元を外したときに失敗することも未確認。
+- Open での左右の Split View、Book のシートとポップオーバー、内側カメラ使用中の occlusion、Reduce Transparency・VoiceOver・Reduce Motion、実機・AirPlay は未実施。
+- `ToolbarOverflowMenu` の項目は、iOS 27.0／27.1 とも `accessibilityIdentifier` を保持しない。UI テストは overflow ボタンの識別子の末尾 `OverflowBarButtonItem` と項目の表示名で探す（`ToolbarOverflowUITestSupport.swift`）。
+- 既存の問題（[#82](https://github.com/log5r/simple-media-player/issues/82)）：複数選択中の `.safeAreaInset(edge: .bottom)` の Edit Selected バーは、背景の右側約70 pt が縦のタブバーの下に入る。Closed のデッキの Display ページは縦スクロールの構成で、再生ボタンの列が初期表示では下端で切れる。いずれも今回の差分より前からの動作である。
+- Duo の Closed では、`app.navigationBars.buttons` で戻るボタンを探す既存の UI テスト（`LibraryArtworkUITests` の iPhone 経路、`testAACResultSurvivesClosingDeck`）が失敗する。変更前の HEAD でも同じように失敗した。
