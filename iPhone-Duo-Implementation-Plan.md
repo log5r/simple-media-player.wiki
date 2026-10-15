@@ -627,8 +627,17 @@ macOS Debugビルドも成功（`.build-logs/duo-portrait-mac-20261015-112540-54
 - `scripts/lint.sh --quiet`：既存の 38 警告のみ、エラー 0。変更ファイルの違反なし。ベースラインは変更していない。`git diff --check` も成功。
 - 半折り横向きの UI テスト `testPartiallyFoldedLandscapePanelsMeetTheDivisionFrame` を追加した。実際の division frame の端に操作部の右端と LED の左端が接すること、44 pt の再生操作が操作部に収まることを確認する。Device Hub で Partially Open・横向きを選ばない場合は skip する。
 
+### Device Hub での実画面の確認
+
+ユーザーが Device Hub で Duo を Partially Open にし、横向き、続いて縦向きへ実際に回転させてから実行した。XCTest の合成回転は使っていない。
+
+- 横向き：`testPartiallyFoldedLandscapePanelsMeetTheDivisionFrame` が skip なしで成功（`.build-logs/margin-duo-landscape-ui2-20261015-170244-28974.log`、`.build/margin-landscape2-170244.xcresult`）。診断値はルート 867 × 635 pt（global 原点 0, 0）、safe area の trailing 84 pt・bottom 34 pt、active division は x 455.5・y 0・幅 40・高さ 669 pt（左右 margins 各 20 pt）。操作部は x 0〜455.5 pt（幅 455.5 pt）、LED は x 495.5〜867 pt（幅 371.5 pt）で、ともに y 419 pt・高さ 216 pt。両方が division の端に接し、修正前の計算値（操作部 435.5 pt、LED は x 515.5 pt から）にあった左右 20 pt ずつの余分な隙間がなくなった。active な occlusion（x 867・幅 84 pt）はルートの外にある。再生は同じ項目 ID・queue・generation 1 で、playing true、左右 RMS 約 0.575 を保った。
+- 当初の横向きケースは縦向き用の `sceneContentFrame`（ルートと画面の座標範囲の一致）を前提にしていたため skip した。xcsift の要約はこの skip も passed として数えるため、ログの `Test Case ... skipped` を確認する必要がある。DEBUG の `duoLayoutMetrics` にルートの `globalX`／`globalY` を加え、division をその原点で画面座標へ変換するよう改めた。
+- `testLandscapeLEDConsumesRightHalf` は Open 横向き専用で、active division があるため想定どおり skip した。
+- 縦向き：`testPartiallyFoldedPortraitDoesNotReserveACenterGap`、`testPortraitVisualsStayAboveControlsAndLibraryReturns`、`DuoFullScreenVideoUITests/testPartiallyFoldedPortraitVideoStaysAboveTheFold` の 3 件が skip なしで成功（`.build-logs/margin-duo-portrait-ui-20261015-170808-30595.log`、`.build/margin-portrait-170808.xcresult`）。診断値はルート 669 × 835 pt（global 原点 0, 82）、active division は x 0・y 373.5・幅 669・高さ 40 pt（上下 margins 各 20 pt）。再生画面は division を使わずルートの中央で上下に分かれ、フルスクリーン動画は frame の上端（y 373.5 pt）までに収まる。active な occlusion（y −82 pt・高さ 82 pt）はルートの外にある。
+- `XCUIApplication.screenshot()` の添付は展開画面では黒い画像だった。配置の確認は診断値に基づき、画像による目視確認は含まない。
+
 ### 未検証の条件
 
-- 検証時点の Duo Simulator は Closed だった。Device Hub の姿勢は simctl から変更できないため、Book 横向き・縦向きの実画面での UI テストと診断値の再取得はこの時点で未実施。上の配置の変化は実測した division の値を使った計算であり、修正後の実画面の測定ではない。
-- 非ゼロの margins を持つ occlusion（カメラ）の実測値はない。occlusion の回避は単体テストの矩形計算の範囲にとどまる。
+- 今回測定した active な occlusion の margins はすべて 0 だった。margins が 0 でない occlusion の実測値はなく、その回避は単体テストの矩形計算の範囲にとどまる。
 - 全画面デッキ（Closed から Now Playing を開いて展開）の `DeckSafeControlsOverlay` と `shouldArrange` の実画面での変化は確認していない。
