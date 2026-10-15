@@ -599,3 +599,36 @@ macOS Debugビルドも成功（`.build-logs/duo-portrait-mac-20261015-112540-54
 - iPad（A16）、iOS 27.0：配置6件と `IPadLayoutUITests/testMainScreenAndSettingsKeepTabletLayout` の計7件が成功。27.1 APIのfallbackで起動し、既存のメイン画面・Settings操作を確認。`.build-logs/duo-video-ipad-20261015-120032-68007.log`。
 - macOS Debugビルド成功。`.build-logs/duo-video-final-macos-20261015-120029-67988.log`。最終のiOS限定のframe取得変更はmacOS分岐に影響しない。
 - `scripts/lint.sh --quiet` はエラー0、既存38警告で終了コード0。変更したSwiftファイルの新規lint警告なし。`.build-logs/duo-video-lint.log`。ベースラインは変更していない。`git diff --check` も成功。
+
+## ReservedRegion のマージンの二重加算を解消（2026年10月15日）
+
+`ReservedRegion.frame` は margins を含む矩形である。[Apple の frame 仕様](https://developer.apple.com/documentation/swiftui/reservedregion/frame)と、iOS 27.1 SDK（Xcode 27.1 RC）の `UIViewReservedRegion.h` の説明（frame は "including the margins"、margins は "included in the frame"）で確認した。2026-10-04 のコミット 8baed34 で導入した `DeckReservedRegions.frames` は frame をさらに margins の分だけ広げていた。そのため、margins が 0 でない division では回避範囲が上下または左右に 20 pt ずつ余分に広がっていた。UI テストの `DuoPlayerDesignUITests.activeRegions` も同じ計算をしており、アプリとテストが同じ誤りを前提に一致していた。
+
+修正では、active な region の frame をそのまま返す。PR #86 で `FullScreenVideoView` に追加した独自の division 取得は、同じ値を返すようになった `DeckReservedRegions.activeDivisionFrames` に戻した。UI テストの helper も margins を加算しない。
+
+### 呼び出し元と配置の変化
+
+| 呼び出し元 | 経路 | 変化 |
+| --- | --- | --- |
+| `DuoLandscapePlayerView` | 展開した Duo の横向き再生画面 | Book 横向きの実測値（ルート 867 pt、division x 455.5 pt・幅 40 pt）で計算すると、操作部の幅は 435.5→455.5 pt、LED は x 515.5→495.5 pt から始まり幅 351.5→371.5 pt。両方が division の端に接する |
+| `AdaptiveBottomPanelView` | 共通のデッキ下部パネル | 同じ `AdaptiveBottomPanelPlacement.make` を使うため、縦方向 division の左右の余分な 20 pt がなくなる。`controlWidthForVerticalDivision` の幅も同じ分広がる |
+| `SeekBarView`、`DeckSafeControlsOverlay`、`DeckSafeContentRegion` | シーク、全画面デッキの操作・内容 | division／occlusion の回避範囲が frame と一致する |
+| `IPhoneDeckArrangementView.shouldArrange` | 全画面デッキの配置切替 | division と View の交差判定が frame で行われる。View の端から 20 pt 以内に margins 分だけ広げた矩形が掛かる場合にのみ結果が変わる |
+| `DuoPortraitPlayerView` | 縦向き再生画面 | PR #86 以降は occlusion だけを渡し、division は使わない。半折り縦向きの配置は変わらない |
+| `FullScreenVideoView` | フルスクリーン動画 | 以前から frame を直接使っていたため、値は変わらない |
+
+なお、上記「今回の確認結果」の Book・Portrait の行にある「表示部は y 353.5 pt まで、操作部は y 433.5 pt から」は、二重加算した 80 pt の division による配置だった（frame は y 373.5〜413.5 pt）。この縦向きの配置は PR #86 で division を使わない方式に置き換わっている。
+
+### 検証結果
+
+- 単体テストの division fixture を Duo Simulator の実測値（Book 横向きの幅 40 pt）に合わせた。`verticalDivisionHeightConvergesUsingTheLocalControlWidth` は操作部と LED の幅が各 455.5 pt で、両方が division の端に接することを確認する。旧 fixture の幅 80 pt は二重加算後の値だった。
+- macOS：Xcode 27.1 RC で `SimpleMediaPlayerTests` の 827 件・132 suites が成功（`.build-logs/margin-macos-test-20261015-165310-24099.log`）。
+- iOS：Duo iOS 27.1 Simulator 向け build-for-testing が成功（`.build-logs/margin-ios-build-20261015-165611-26383.log`）。同じ Simulator で `AdaptiveBottomPanelTests`、`DuoPortraitPlayerLayoutTests`、`FullScreenVideoLayoutTests` の 23 件が成功（`.build-logs/margin-duo-unit-20261015-165642-26654.log`）。
+- `scripts/lint.sh --quiet`：既存の 38 警告のみ、エラー 0。変更ファイルの違反なし。ベースラインは変更していない。`git diff --check` も成功。
+- 半折り横向きの UI テスト `testPartiallyFoldedLandscapePanelsMeetTheDivisionFrame` を追加した。実際の division frame の端に操作部の右端と LED の左端が接すること、44 pt の再生操作が操作部に収まることを確認する。Device Hub で Partially Open・横向きを選ばない場合は skip する。
+
+### 未検証の条件
+
+- 検証時点の Duo Simulator は Closed だった。Device Hub の姿勢は simctl から変更できないため、Book 横向き・縦向きの実画面での UI テストと診断値の再取得はこの時点で未実施。上の配置の変化は実測した division の値を使った計算であり、修正後の実画面の測定ではない。
+- 非ゼロの margins を持つ occlusion（カメラ）の実測値はない。occlusion の回避は単体テストの矩形計算の範囲にとどまる。
+- 全画面デッキ（Closed から Now Playing を開いて展開）の `DeckSafeControlsOverlay` と `shouldArrange` の実画面での変化は確認していない。
