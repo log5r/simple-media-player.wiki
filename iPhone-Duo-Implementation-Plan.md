@@ -575,3 +575,27 @@ Book・Closed への実際の開閉、回転中の検索、ソフトウェアキ
 補足：[Appleのframe仕様](https://developer.apple.com/documentation/swiftui/reservedregion/frame)では `ReservedRegion.frame` 自体がmarginsを含む。既存の `DeckReservedRegions.frames` はさらにmarginsを加算するため、非ゼロのmarginsで回避範囲が広がる別の課題がある。今回の変更は縦向きの再生画面でdivisionを除外する範囲に限定し、共通の余白計算や横向きの挙動は変更していない。
 
 macOS Debugビルドも成功（`.build-logs/duo-portrait-mac-20261015-112540-54376.log`）。既存のlint・Info.plist警告は残るがエラー0。最終lintログは `.build-logs/duo-portrait-lint-20261015-112736-56582.log`。ユーザーへの対象確認でも「縦向きの再生画面」が明示され、この範囲で確定した。
+
+
+## 縦向き・半折りのフルスクリーン動画を上側へ配置（2026年10月15日）
+
+フルスクリーンの `PlayerLayerView` が画面全体を占有し、AVPlayerLayerの `resizeAspect` が画面全体の中央に動画を置いていたため、半折りの縦向きで映像が折り目をまたいでいた。`FullScreenVideoView` 内で現在のローカル座標におけるactive divisionを読み、縦長の画面を横切る分割領域がある場合だけ、その上端までを動画領域にする。Openや横向きでは全画面へ戻す。画面寸法や端末名は固定せず、同じAVPlayerとPlayerLayerViewのサイズを更新する。再読み込みや再生世代の変更は行わない。
+
+調査した提示経路は `VideoAreaView` のフルスクリーンボタン／ダブルタップ、`IOSLibraryPresentations`、`IPhoneDeckView`、macOSの `VideoFullScreenPresenter`。共通のFullScreenVideoViewを修正し、macOSの描画経路は維持した。iOS 27.1 APIはiOS内でavailability guardを通し、27.0では分割領域を空配列として扱う。再生・閉じるボタンの既存の安全領域回避も維持する。
+
+[Appleのframe仕様](https://developer.apple.com/documentation/swiftui/reservedregion/frame)はmarginsを含む矩形を返す。そのため今回の動画配置は `reservedRegions(kind: .division, layoutDirectionBehavior: .fixed)` のactiveなframeを直接使用し、marginsを再加算しない。既存の `DeckReservedRegions.activeDivisionFrames` は追加の余白を含む別の計算であり、呼び出し元全体の変更は今回の修正に含めない。
+
+検証用動画はUIテスト内で320×180、60秒の赤いH.264動画を生成し、base64でDEBUGの電話レイアウトfixtureへ渡す。既存のautoplay probeで動画を開始し、ライブラリのフィルターや行選択と分けてフルスクリーン配置を検証する。UIテストは実際のportrait・active divisionとスクリーン座標の一致を前提にし、不一致ならskipする。XCTestのsynthetic rotationで姿勢を代用しない。動画のGeometryReader診断は `fullScreenVideoMetrics` で読める。
+
+- `FullScreenVideoLayoutTests` は上側領域、原点の異なる矩形、画面幅を超えるdivision、Openへの復帰、横向き、範囲外・画面端・縦方向・部分的・高さゼロのdivision、複数divisionの順序を確認する。
+- `DuoFullScreenVideoUITests/testPartiallyFoldedPortraitVideoStaysAboveTheFold` は実際のdivision上端と動画配置の一致、一時停止／再開、Close、再提示後のダブルタップで閉じる操作を確認する。
+- Device Hubの直接操作でも半折りの上側表示と、一時停止中にOpenへ切り替えた際の中央表示を目視確認した。動作中のOpen↔Book遷移における時間・item ID・generationの連続性、横向きへの実際の回転、Closedからの展開、VoiceOver実機操作は今回未検証。状態を保つ実装と、連続性の実測は区別する。
+
+最初のUIテストはAll Songs内から動画を探して失敗した。All Videosへの移動後もタップによる再生開始を安定して検証できなかったため、フルスクリーン配置のテストでは既存のautoplay probeで開始条件をそろえた。動画ライブラリのタップ動作をこのテストの成功範囲に含めない。
+
+検証ログ：
+
+- Xcode 27.1 RC、Duo iOS 27.1：`.build-logs/duo-video-verified-20261015-120231-68632.log`で配置6件＋半折りフルスクリーンUI1件の計7件がskipなしで成功。
+- iPad（A16）、iOS 27.0：配置6件と `IPadLayoutUITests/testMainScreenAndSettingsKeepTabletLayout` の計7件が成功。27.1 APIのfallbackで起動し、既存のメイン画面・Settings操作を確認。`.build-logs/duo-video-ipad-20261015-120032-68007.log`。
+- macOS Debugビルド成功。`.build-logs/duo-video-final-macos-20261015-120029-67988.log`。最終のiOS限定のframe取得変更はmacOS分岐に影響しない。
+- `scripts/lint.sh --quiet` はエラー0、既存38警告で終了コード0。変更したSwiftファイルの新規lint警告なし。`.build-logs/duo-video-lint.log`。ベースラインは変更していない。`git diff --check` も成功。
