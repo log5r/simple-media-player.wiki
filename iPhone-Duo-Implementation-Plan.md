@@ -554,3 +554,24 @@ Book・Closed への実際の開閉、回転中の検索、ソフトウェアキ
 最終コードの検証では、Duo 向け iOS ビルドと macOS Release ビルドが成功。iPad Pro 13（iOS 27.0）単独の `test-without-building` で `LibraryLayoutPolicyTests`・`AdaptiveBottomPanelTests` の16件と `IPadLayoutUITests/testMainScreenAndSettingsKeepTabletLayout` が成功した。lint は既存の38警告、エラー0で変更ファイルの新規違反はない。Duo の入力 UI テストはキャプチャ／ターゲットの制約により直接操作で代替し、複数 destination のテスト実行は中断後に iPad 単独で再確認した。クリーンビルド前の途中生成物では起動時にクラッシュしたことがあったが、クリーンビルド後の実画面の起動と操作は成功している。ログはアプリの `.build-logs/toolbar-final-ios-*`、`toolbar-final-macos-*`、`toolbar-final-ipad-*`、`toolbar-final-lint.log` に保存した。
 
 最終コードで `DuoPlayerDesignUITests/testLandscapeLEDConsumesRightHalf` が成功し、新しい入力2ケースは opt-in 未指定で意図どおり skip した。Device Hub では曲のタップ再生、一時停止、停止、フィルターの開閉も確認し、元の All Videos / 停止状態へ戻した。修正後の画面は `.build-logs/duo-toolbar-fixed.png` に保存した。
+
+## 縦向きの半折り再生画面で中央の空白を追加しない（2026年10月15日）
+
+ユーザーの指定により、展開したDuoを縦向きで持つ場合は、半折り（Book / Partially Open）でも再生画面の中央にdivision由来の空白を追加しない。Openと同様に、現在のViewの上半分をLEDとメーター、下半分を操作部に割り当てる。横向きの再生パネルとライブラリのNavigationSplitViewによる標準の適応は別の経路であり、今回の変更対象は縦向きの再生画面。
+
+従来は `DuoPortraitPlayerPlacement` が横方向のactive divisionの上下端から表示部・操作部の端を決め、さらに `reservedFrames` からdivisionを差し引いていた。縦向きの配置計算にはocclusionだけを渡すようにし、上下の境界をViewの `midY` に固定した。共通の `SeekBarView` にも独立した予約領域回避があるため、縦向きの再生画面からだけdivision回避を無効にする。カメラなどのactive occlusionは両経路で引き続き避ける。回転・compactへの切り替えでは既存の別Viewと既定の回避方針が適用される。プレイヤー、キュー、再生世代、シートの所有は変更しない。
+
+確認した呼び出し元は、通常の縦向き画面を提示する `MainView.expandedIOSView` と、ClosedからNow Playingを開いて展開した場合の `IPhoneDeckView.expandedDisplay`。両方とも同じ `DuoPortraitPlayerView` を使用する。後者の実際のClosed→Bookの操作は今回再実行していない。
+
+検証結果：
+
+- 既存の80pt幅の横方向division fixtureを使い、HEADの旧配置計算と変更後の配置計算を同じSwiftスクリプトで比較。表示部と操作部の中央の隙間は旧処理80pt、変更後0pt。これは配置計算の比較であり、旧アプリを実画面で再実行した結果ではない。
+- Xcode 27.1 RC / Duo iOS 27.1で、`DuoPortraitPlayerLayoutTests` と `AdaptiveBottomPanelTests` の17件が成功。中心の連続性、原点と高さの異なるView、上下両方のカメラ回避、範囲外のocclusion、および既存の横向きdivision回避を確認。
+- Device Hubで対象DuoをPartially Openにして縦向きへ実際に回転。診断値は `portrait: true`、`hasActiveDivision: true`、Viewの寸法669×835pt、divisionのframeはx=0、y=373.5、width=669、height=40pt（top/bottom margins各20pt）。この状態で `testPartiallyFoldedPortraitDoesNotReserveACenterGap` と `testPortraitVisualsStayAboveControlsAndLibraryReturns` の2件がskipなしで成功。表示部と操作部がViewの中央で接すること、シークバーの存在とhittability、44ptの再生操作、Library・Settingsの開閉と再生継続を確認。
+- SwiftLint 0.65.1をリポジトリの設定で実行。全体は既存の38警告・エラー0、変更したSwiftファイルだけのlintは警告・エラー0。ベースラインは変更していない。`git diff --check` も成功。
+
+全ログはアプリ側の `.build-logs/duo-portrait-ios-20261015-112129-52337.log` と `.build-logs/duo-portrait-ui-20261015-112403-54114.log` に保存した。最大アクセシビリティ文字サイズ、active cameraが画面内を覆う状態の実UI、Open↔Bookの連続操作、Closedからの展開、iPadの実UIは今回再検証していない。occlusionは単体テストで確認した範囲と区別する。
+
+補足：[Appleのframe仕様](https://developer.apple.com/documentation/swiftui/reservedregion/frame)では `ReservedRegion.frame` 自体がmarginsを含む。既存の `DeckReservedRegions.frames` はさらにmarginsを加算するため、非ゼロのmarginsで回避範囲が広がる別の課題がある。今回の変更は縦向きの再生画面でdivisionを除外する範囲に限定し、共通の余白計算や横向きの挙動は変更していない。
+
+macOS Debugビルドも成功（`.build-logs/duo-portrait-mac-20261015-112540-54376.log`）。既存のlint・Info.plist警告は残るがエラー0。最終lintログは `.build-logs/duo-portrait-lint-20261015-112736-56582.log`。ユーザーへの対象確認でも「縦向きの再生画面」が明示され、この範囲で確定した。
