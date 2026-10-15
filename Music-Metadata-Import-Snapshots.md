@@ -54,3 +54,15 @@ Xcode 27.1 Beta / Swift 6 で macOS のビルドと Music 照合・編集・MP4 
 実際の大規模 Music ライブラリからの情報取得時間、最大メモリ使用量、オートメーションの許可・拒否ダイアログ、および実機の操作は確認していない。全 file track のプロパティを一度取得するため、取得時のコストは Music ライブラリの規模に依存する。1,000 件のテストはセッション共有と照合回数の検証であり、実際の 1,000 曲の取り込み時間を測った結果ではない。
 
 Music の終了と起動状態の確認が同時に起きる場合の挙動も手動では未確認。取得した情報はその取り込み操作で固定し、取り込みの途中に Music で行った編集を即時に反映する設計にはしていない。
+
+## Actual Music response record types: investigation on 2026-10-15
+
+At application revision `f524b38`, importing a supplied M4A through the macOS development app reproduced the generic warning that Music metadata could not be read. The audio file was imported using embedded metadata.
+
+The production AppleScript successfully returned a list of file-track property records. Their descriptor type was `cFlT`, which the installed Music scripting dictionary defines as `file track`. Each element was a record descriptor (`isRecordDescriptor == true`) and its name property was readable. However, `snapshot(from:)` required `descriptorType == typeAERecord` (`reco`), so it rejected these valid records and returned nil. `readSynchronously()` converted that nil to the generic localized access failure. This failure occurs before per-file matching and does not mean the imported audio is corrupt or that no matching Music song exists.
+
+A standalone diagnostic compiled unchanged copies of the production provider and its value/localization dependencies. It sent the exact production AppleScript to running Music, without modifying the library. The response failed the production snapshot reader. Converting its record-like elements to `typeAERecord`, then passing that same response to the unchanged reader, succeeded. Diagnostics logged types, counts, and acceptance booleans without publishing song metadata.
+
+The existing tests create literal AppleScript records with Music terminology. Those ordinary records do not reproduce the descriptor type of Music's actual property response. A future fix should accept record-like descriptors (or normalize them to `typeAERecord`) and add regression coverage for `cFlT` typed records, while continuing to reject non-record list elements. Apple's [`isRecordDescriptor`](https://developer.apple.com/documentation/foundation/nsappleeventdescriptor/isrecorddescriptor) tests whether a descriptor is record-like; [`coerce(toDescriptorType:)`](https://developer.apple.com/documentation/foundation/nsappleeventdescriptor/coerce(todescriptortype:)) can normalize its type.
+
+This was a cause investigation, not an application fix. Successful decoding after normalization does not establish that the supplied copy matches a Music song under the separate path/sort-name/duration rules. No post-fix UI import or application build/test run was performed. The diagnosis is macOS-specific; the iPhone/iPad Music picker uses a different path.
