@@ -1,0 +1,12 @@
+format before <AVAudioFormat 0x79fb471180:  2 ch,  44100 Hz, Float32, deinterleaved> <AVAudioFormat 0x79fb4711d0:  2 ch,  48000 Hz, Float32, deinterleaved>
+format after <AVAudioFormat 0x79fb4715e0:  2 ch,  48000 Hz, Float32, deinterleaved> <AVAudioFormat 0x79fb471630:  2 ch,  48000 Hz, Float32, deinterleaved>
+length64-overlap32.0-filetrue-bypassfalse pitchLatency 0.0 limLatency 0.0020000000949949026 nonzeroCount 2 first 96 last 159 firstValues ["96:0.054166675", "159:-0.046583425"] sourcefile 64
+format before <AVAudioFormat 0x79fb471c20:  2 ch,  44100 Hz, Float32, deinterleaved> <AVAudioFormat 0x79fb471c70:  2 ch,  48000 Hz, Float32, deinterleaved>
+format after <AVAudioFormat 0x79fb472030:  2 ch,  48000 Hz, Float32, deinterleaved> <AVAudioFormat 0x79fb472080:  2 ch,  48000 Hz, Float32, deinterleaved>
+length64-overlap32.0-filetrue-bypasstrue pitchLatency 0.0 limLatency 0.0020000000949949026 nonzeroCount 2 first 96 last 159 firstValues ["96:0.1", "159:-0.08"] sourcefile 64
+format before <AVAudioFormat 0x79fb4723f0:  2 ch,  44100 Hz, Float32, deinterleaved> <AVAudioFormat 0x79fb472440:  2 ch,  48000 Hz, Float32, deinterleaved>
+format after <AVAudioFormat 0x79fb472800:  2 ch,  48000 Hz, Float32, deinterleaved> <AVAudioFormat 0x79fb472850:  2 ch,  48000 Hz, Float32, deinterleaved>
+length4800-overlap32.0-filetrue-bypassfalse pitchLatency 0.0 limLatency 0.0020000000949949026 nonzeroCount 2 first 96 last 4895 firstValues ["96:0.054166675", "4895:-0.08"] sourcefile 4800
+format before <AVAudioFormat 0x79fb472bc0:  2 ch,  44100 Hz, Float32, deinterleaved> <AVAudioFormat 0x79fb472c10:  2 ch,  48000 Hz, Float32, deinterleaved>
+format after <AVAudioFormat 0x79fb472fd0:  2 ch,  48000 Hz, Float32, deinterleaved> <AVAudioFormat 0x79fb473020:  2 ch,  48000 Hz, Float32, deinterleaved>
+length4800-overlap32.0-filetrue-bypasstrue pitchLatency 0.0 limLatency 0.0020000000949949026 nonzeroCount 2 first 96 last 4895 firstValues ["96:0.1", "4895:-0.08"] sourcefile 4800

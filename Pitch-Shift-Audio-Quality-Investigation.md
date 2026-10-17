@@ -1,6 +1,6 @@
 # キーを下げたときの音の荒れの調査
 
-調査日: 2026-10-17。対象リビジョン: [`d3dd9b44d20ad787ae70caa5cc71d9570d889d71`](https://github.com/log5r/simple-media-player/commit/d3dd9b44d20ad787ae70caa5cc71d9570d889d71)。アプリのコード変更は行っていない。
+調査日: 2026-10-17。対象リビジョン: [`d3dd9b44d20ad787ae70caa5cc71d9570d889d71`](https://github.com/log5r/simple-media-player/commit/d3dd9b44d20ad787ae70caa5cc71d9570d889d71)。以下はコード変更前の初期調査の記録である。その後の実装内容と検証状況は[ピッチ品質改善と出力ピーク保護の実装](Pitch-Shift-Audio-Quality-Implementation)を参照。
 
 報告された条件は、iPhone で音声ファイルを再生し、速度100%、EQなしでキーを約3半音下げると、ノイズが乗ったような、ガビガビした音が聞こえるというもの。キーを戻すと消え、同じようにキーを下げた Music Speed Changer では問題を感じないとのことだった。iPhone の機種・OS、音源、音量、音量の自動調整、出力先の設定は未確認。
 

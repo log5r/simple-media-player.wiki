@@ -1,0 +1,5 @@
+manual BEFORE input <AVAudioFormat 0x101180170:  2 ch,  44100 Hz, Float32, deinterleaved> output <AVAudioFormat 0x1011801c0:  2 ch,  48000 Hz, Float32, deinterleaved>
+manual STARTED input <AVAudioFormat 0x7cf34d84b0:  2 ch,  48000 Hz, Float32, deinterleaved> output <AVAudioFormat 0x7cf34d8500:  2 ch,  48000 Hz, Float32, deinterleaved> postgain <AVAudioFormat 0x7cf34d8550:  2 ch,  48000 Hz, Float32, deinterleaved>
+manual render 0 256
+live BEFORE input <AVAudioFormat 0x7cf34d97c0:  2 ch,  44100 Hz, Float32, deinterleaved> output <AVAudioFormat 0x7cf34d96d0:  2 ch,  48000 Hz, Float32, deinterleaved>
+live STARTED input <AVAudioFormat 0x7cf34d99f0:  2 ch,  48000 Hz, Float32, deinterleaved> output <AVAudioFormat 0x7cf34d96d0:  2 ch,  48000 Hz, Float32, deinterleaved> postgain <AVAudioFormat 0x7cf34d9a40:  2 ch,  48000 Hz, Float32, deinterleaved>
