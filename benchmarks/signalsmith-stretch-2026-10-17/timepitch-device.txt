@@ -1,0 +1,3 @@
+mode=0 (0=direct,1=bypass,2=activeUnity) latency=0 impulses=3 event0DelayMs=-0.00658352 event1DelayMs=-0.00300002 event2DelayMs=0.000124797
+mode=1 (0=direct,1=bypass,2=activeUnity) latency=0.0853333 impulses=3 event0DelayMs=85.3339 event1DelayMs=85.345 event2DelayMs=85.3393
+mode=2 (0=direct,1=bypass,2=activeUnity) latency=0.0853333 impulses=3 event0DelayMs=85.3294 event1DelayMs=85.3373 event2DelayMs=85.3391

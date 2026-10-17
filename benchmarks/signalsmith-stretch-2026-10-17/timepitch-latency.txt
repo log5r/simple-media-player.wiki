@@ -1,0 +1,110 @@
+latency stage=new mode=0 rate=0.25 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=0 rate=0.25 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=0 rate=0.25 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=0 rate=0.25 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=rendered mode=0 rate=0.25 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=new mode=0 rate=0.25 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=0 rate=0.25 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=0 rate=0.25 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=0 rate=0.25 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=rendered mode=0 rate=0.25 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=new mode=0 rate=0.5 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=0 rate=0.5 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=0 rate=0.5 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=0 rate=0.5 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=rendered mode=0 rate=0.5 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=new mode=0 rate=0.5 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=0 rate=0.5 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=0 rate=0.5 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=0 rate=0.5 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=rendered mode=0 rate=0.5 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=new mode=0 rate=1 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=0 rate=1 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=0 rate=1 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=0 rate=1 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=rendered mode=0 rate=1 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=new mode=0 rate=1 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=0 rate=1 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=0 rate=1 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=0 rate=1 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=rendered mode=0 rate=1 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=new mode=0 rate=2 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=0 rate=2 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=0 rate=2 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=0 rate=2 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=rendered mode=0 rate=2 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=new mode=0 rate=2 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=0 rate=2 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=0 rate=2 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=0 rate=2 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=rendered mode=0 rate=2 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=new mode=0 rate=4 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=0 rate=4 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=0 rate=4 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=0 rate=4 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=rendered mode=0 rate=4 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=new mode=0 rate=4 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=0 rate=4 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=0 rate=4 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=0 rate=4 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=rendered mode=0 rate=4 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=1
+latency stage=new mode=1 rate=0.25 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=1 rate=0.25 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=1 rate=0.25 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=1 rate=0.25 bypass=0 node=0.213333333333 au=0.213333333333 raw=0.213333333333 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=rendered mode=1 rate=0.25 bypass=0 node=0.213333333333 au=0.213333333333 raw=0.213333333333 rawStatus=0 downstream=0 renderingOffline=0
+comparison rate=0.25 bypass=0 firstOffline=38207 firstRealtime=48447 shiftFrames=10240 shiftSeconds=0.213333333333 alignedMaxError=0 alignedRMSError=0
+latency stage=new mode=1 rate=0.25 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=1 rate=0.25 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=1 rate=0.25 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=1 rate=0.25 bypass=1 node=0.213333333333 au=0.213333333333 raw=0.213333333333 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=rendered mode=1 rate=0.25 bypass=1 node=0.213333333333 au=0.213333333333 raw=0.213333333333 rawStatus=0 downstream=0 renderingOffline=0
+comparison rate=0.25 bypass=1 firstOffline=12000 firstRealtime=16096 shiftFrames=4096 shiftSeconds=0.0853333333333 alignedMaxError=0 alignedRMSError=0
+latency stage=new mode=1 rate=0.5 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=1 rate=0.5 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=1 rate=0.5 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=1 rate=0.5 bypass=0 node=0.128 au=0.128 raw=0.128 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=rendered mode=1 rate=0.5 bypass=0 node=0.128 au=0.128 raw=0.128 rawStatus=0 downstream=0 renderingOffline=0
+comparison rate=0.5 bypass=0 firstOffline=18239 firstRealtime=24383 shiftFrames=6144 shiftSeconds=0.128 alignedMaxError=0 alignedRMSError=0
+latency stage=new mode=1 rate=0.5 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=1 rate=0.5 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=1 rate=0.5 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=1 rate=0.5 bypass=1 node=0.128 au=0.128 raw=0.128 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=rendered mode=1 rate=0.5 bypass=1 node=0.128 au=0.128 raw=0.128 rawStatus=0 downstream=0 renderingOffline=0
+comparison rate=0.5 bypass=1 firstOffline=12000 firstRealtime=16096 shiftFrames=4096 shiftSeconds=0.0853333333333 alignedMaxError=0 alignedRMSError=0
+latency stage=new mode=1 rate=1 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=1 rate=1 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=1 rate=1 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=1 rate=1 bypass=0 node=0.0853333333333 au=0.0853333333333 raw=0.0853333333333 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=rendered mode=1 rate=1 bypass=0 node=0.0853333333333 au=0.0853333333333 raw=0.0853333333333 rawStatus=0 downstream=0 renderingOffline=0
+comparison rate=1 bypass=0 firstOffline=12000 firstRealtime=16096 shiftFrames=4096 shiftSeconds=0.0853333333333 alignedMaxError=0 alignedRMSError=0
+latency stage=new mode=1 rate=1 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=1 rate=1 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=1 rate=1 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=1 rate=1 bypass=1 node=0.0853333333333 au=0.0853333333333 raw=0.0853333333333 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=rendered mode=1 rate=1 bypass=1 node=0.0853333333333 au=0.0853333333333 raw=0.0853333333333 rawStatus=0 downstream=0 renderingOffline=0
+comparison rate=1 bypass=1 firstOffline=12000 firstRealtime=16096 shiftFrames=4096 shiftSeconds=0.0853333333333 alignedMaxError=0 alignedRMSError=0
+latency stage=new mode=1 rate=2 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=1 rate=2 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=1 rate=2 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=1 rate=2 bypass=0 node=0.064 au=0.064 raw=0.064 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=rendered mode=1 rate=2 bypass=0 node=0.064 au=0.064 raw=0.064 rawStatus=0 downstream=0 renderingOffline=0
+comparison rate=2 bypass=0 firstOffline=3291 firstRealtime=6363 shiftFrames=3072 shiftSeconds=0.064 alignedMaxError=0 alignedRMSError=0
+latency stage=new mode=1 rate=2 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=1 rate=2 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=1 rate=2 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=1 rate=2 bypass=1 node=0.064 au=0.064 raw=0.064 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=rendered mode=1 rate=2 bypass=1 node=0.064 au=0.064 raw=0.064 rawStatus=0 downstream=0 renderingOffline=0
+comparison rate=2 bypass=1 firstOffline=12000 firstRealtime=16096 shiftFrames=4096 shiftSeconds=0.0853333333333 alignedMaxError=0 alignedRMSError=0
+latency stage=new mode=1 rate=4 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=1 rate=4 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=1 rate=4 bypass=0 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=1 rate=4 bypass=0 node=0.0533333333333 au=0.0533333333333 raw=0.0533333333333 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=rendered mode=1 rate=4 bypass=0 node=0.0533333333333 au=0.0533333333333 raw=0.0533333333333 rawStatus=0 downstream=0 renderingOffline=0
+comparison rate=4 bypass=0 firstOffline=736 firstRealtime=3296 shiftFrames=2560 shiftSeconds=0.0533333333333 alignedMaxError=0 alignedRMSError=0
+latency stage=new mode=1 rate=4 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=connected mode=1 rate=4 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=manual mode=1 rate=4 bypass=1 node=0 au=0 raw=0 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=started mode=1 rate=4 bypass=1 node=0.0533333333333 au=0.0533333333333 raw=0.0533333333333 rawStatus=0 downstream=0 renderingOffline=0
+latency stage=rendered mode=1 rate=4 bypass=1 node=0.0533333333333 au=0.0533333333333 raw=0.0533333333333 rawStatus=0 downstream=0 renderingOffline=0
+comparison rate=4 bypass=1 firstOffline=12000 firstRealtime=16096 shiftFrames=4096 shiftSeconds=0.0853333333333 alignedMaxError=0 alignedRMSError=0
