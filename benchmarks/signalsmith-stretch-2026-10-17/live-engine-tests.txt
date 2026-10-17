@@ -1,0 +1,4 @@
+mode=file sourceFrames=64 impulses=2 completed=1 completionMinusLastImpulseHostMs=-4.29342
+mode=segment sourceFrames=64 impulses=2 completed=1 completionMinusLastImpulseHostMs=-2.63429
+mode=file sourceFrames=4800 impulses=2 completed=1 completionMinusLastImpulseHostMs=-6.43779
+mode=segment sourceFrames=4800 impulses=2 completed=1 completionMinusLastImpulseHostMs=-4.56388

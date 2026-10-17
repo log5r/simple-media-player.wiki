@@ -1,0 +1,18 @@
+unity sr=44100 frames=64 latency=0.12 maxError=8.69504e-08
+unity sr=44100 frames=4800 latency=0.12 maxError=1.48282e-07
+unity sr=44100 frames=22050 latency=0.12 maxError=1.48285e-07
+reset inside pull sr=44100 stalePeak=0
+pitch irregular sr=44100 maxError=0
+reset A440->B880 sr=44100 maxError=0
+unity sr=48000 frames=64 latency=0.12 maxError=8.9407e-08
+unity sr=48000 frames=4800 latency=0.12 maxError=1.19209e-07
+unity sr=48000 frames=22050 latency=0.12 maxError=1.19209e-07
+reset inside pull sr=48000 stalePeak=0
+pitch irregular sr=48000 maxError=0
+reset A440->B880 sr=48000 maxError=0
+unity sr=96000 frames=64 latency=0.12 maxError=1.32525e-07
+unity sr=96000 frames=4800 latency=0.12 maxError=5.96046e-08
+unity sr=96000 frames=22050 latency=0.12 maxError=1.75067e-07
+reset inside pull sr=96000 stalePeak=0
+pitch irregular sr=96000 maxError=0
+reset A440->B880 sr=96000 maxError=0

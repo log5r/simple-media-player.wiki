@@ -1,0 +1,3 @@
+reset inside pull sr=44100 stalePeak=0.5
+reset inside pull sr=48000 stalePeak=0.5
+reset inside pull sr=96000 stalePeak=0.5

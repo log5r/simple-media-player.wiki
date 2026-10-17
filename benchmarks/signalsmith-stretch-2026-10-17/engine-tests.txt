@@ -1,0 +1,4 @@
+mode=file sourceFrames=64 latency=5760 firstPeak=0.5 lastPeak=0.5 completionObservedAt=-1 expectedLastFrame=5823
+mode=segment sourceFrames=64 latency=5760 firstPeak=0.5 lastPeak=0.5 completionObservedAt=-1 expectedLastFrame=5823
+mode=file sourceFrames=4800 latency=5760 firstPeak=0.5 lastPeak=0.5 completionObservedAt=-1 expectedLastFrame=10559
+mode=segment sourceFrames=4800 latency=5760 firstPeak=0.5 lastPeak=0.5 completionObservedAt=-1 expectedLastFrame=10559
