@@ -1,5 +1,7 @@
 # Simple Media Player Wiki
 
+- [Signalsmith Stretch によるピッチ処理と検証](Pitch-Shifting-with-Signalsmith-Stretch)
+- [Signalsmith Stretch と Apple TimePitch の比較分析](Signalsmith-Pitch-Shifting-Algorithm-Analysis)
 - [キーを下げたときの音の荒れの調査](https://github.com/log5r/simple-media-player/wiki/Pitch-Shift-Audio-Quality-Investigation)
 - [TestFlight 配布前の準備と確認方法](https://github.com/log5r/simple-media-player/wiki/TestFlight-Distribution-Preparation)
 - [Ogg Vorbis の読み込み検証（iOS 27）](https://github.com/log5r/simple-media-player/wiki/Ogg-Vorbis-Readability-on-iOS-27)

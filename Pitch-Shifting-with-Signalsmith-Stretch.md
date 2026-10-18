@@ -6,6 +6,8 @@
 
 実装は [PR #95](https://github.com/log5r/simple-media-player/pull/95) で main に統合した。追加の遅延修正と最終検証の対象は `31801c662c7083b9b748f653a972cf19e3fe8454`、マージコミットは `aa356b6b3d9954029e9f6265ed9625cc99fdfad6` である。
 
+信号処理とアルゴリズムの違いは [Signalsmith Stretch と Apple TimePitch の比較分析](Signalsmith-Pitch-Shifting-Algorithm-Analysis)に記録した。ソース・SDK で確認した事実、既存の実測結果、改善理由の推定、未確認事項を区別している。
+
 **採用バージョンと配布条件**
 
 採用したのは C++11 のヘッダーライブラリ Signalsmith Stretch の default preset である。計算を分散する `splitComputation` は無効、tonality の追加指定と formant 補正は無効とした。アプリには公式リポジトリの必要なヘッダーを改変せずに取り込み、FFT には Accelerate を使用する。
