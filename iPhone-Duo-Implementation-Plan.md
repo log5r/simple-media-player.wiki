@@ -724,3 +724,39 @@ Closedのように、横の安全領域がある縦に短いcompactのDisplayペ
 - SwiftLintは既存37警告・エラー0、変更ファイルのstrict lintは違反0。ベースラインは変更せず、`git diff --check`も成功。
 
 スペクトラムのViewは現在1種類しかないため通常のAXツリーでは隠れている。DEBUGの`phoneDeckSpectrumMetrics`と`phoneDeckLEDContentMetrics`で描画領域を測り、単なる存在確認に加えて親枠によるクリップも検出する。実機とOpenの左右Split Viewは今回も未確認である。
+
+## Open のライブラリの詳細列と検索フィールドの重なり（2026年10月21日、#100）
+
+[#100](https://github.com/log5r/simple-media-player/issues/100) の対応（PR [#101](https://github.com/log5r/simple-media-player/pull/101)）。比較元は `a7da2c0`。Xcode 27.1 RC の iPhone Duo Simulator（iOS 27.1）を Device Hub で Open の縦向き・横向きに切り替え、一時的な UI テストで要素の座標と画面を記録した。DPLA 9.1 に従い、画像はリポジトリの `tmp/issue-100/`（gitignore 対象）にだけ置いた。
+
+### 実測した寸法
+
+| 状態 | 修正前 | 修正後 |
+|---|---|---|
+| Open 縦向き（669 × 951 pt）の詳細列 | 一覧の横に 240 pt の列を置き、一覧は 429 pt。Artist 以降の列と列ヘッダーが詳細列の下に隠れる | 一覧を全幅（669 pt）で表示。Details はシートで開く |
+| Open 縦向きの検索フィールド | 詳細列の `.toolbar`。y = 795〜823 pt に浮き、Close は y = 865 pt | 変更なし |
+| Open 縦向きの一覧の安全領域 | 上 134 pt、下 82 pt。33 曲を末尾までスクロールすると最下行は y = 731〜775 pt で、検索フィールドより上で止まる | 変更なし |
+| Open 横向き（951 × 669 pt）の検索フィールド | 画面全体の `.toolbar`。サイドバーの下部（x = 20〜180、y = 313〜341 pt）に浮き、Artists の行（y = 282〜334 pt）を隠す | 詳細列の `.navigationBarDrawer(displayMode: .always)`。タイトルの下（x = 220〜867、y = 82〜126 pt）に置き、一覧は y = 136 pt から |
+| Open 横向きの一覧の右端 | 縦ツールバー（x = 884〜922 pt）が一覧の右側の安全領域 84 pt になる。右端まで横スクロールすると Time 列の右端は x = 861 pt | 変更なし（drawer でも同じ） |
+
+issue の「一覧は横にスクロールしない」は再現しなかった。一覧は横スクロールでき、末尾では最後の列がツールバーの手前で止まる。初期表示で Genre 列の一部がツールバーの下に入るのは、浮いたバーの下にスクロール内容が入る標準の表示である。
+
+### 変更
+
+- `LibraryLayoutPolicy.showsInlineDetails` の条件を「幅 620 pt 以上」から「幅から詳細列 240 pt を引いて 480 pt 以上」に変えた。iPad の全画面表示でいちばん狭い iPad mini の縦向き（744 pt、一覧 504 pt）は従来どおり横に置く。幅 620〜719 pt の領域（iPad の分割表示など）はシートに変わる。
+- phone の idiom の広いレイアウトの横向きでは、検索を詳細列の drawer に置く。10月15日の変更で画面全体の `.toolbar` に移した検索欄は、縦のツールバーに入らずサイドバーの下部に浮いていた。drawer は詳細列のナビゲーションバーの中にあるため、10月15日に避けた「縦ツールバーの下端で検索ボタンが切れる」状態にも戻らない。iPad は画面全体の `.toolbar` のまま。size class は Duo の Open 横向きも iPad も regular／regular なので、判定には使えない。
+- 縦向きは詳細列の `.toolbar` を維持した。drawer にすると、縦向きではツールバーが横一列に並ぶため、大きいタイトル（All Songs）が表示されなくなった。
+
+### 検証と UI テストの注意
+
+- `DuoLibraryOverlapUITests` を追加した。`--ui-testing-multiple-selection --ui-testing-media-count=30` を併用して 33 曲にし、一覧をライブラリより長くする。縦向き・横向きとも、修正前のビルドでは失敗し（縦は詳細列の検査、横は `sidebarLibraryRow.artists` と検索フィールドの交差）、修正後は成功した。
+- Duo の横向きでは、`XCUIElement.tap()` が対象の行より4行上（約 176 pt 上）を叩くことがあった。`app.coordinate` を基点にしたドラッグも効かない。`app.windows.firstMatch.coordinate` を基点にすると、タップもドラッグも意図した位置に届く。
+- スクロール直後のタップは慣性を止めるだけで行を選ばない。1秒待ってから叩く。
+- 追加 fixture の曲には再生できるファイルがないため、タップの到達は `duoPlaybackMetrics` の `itemID` で確かめる。
+- `XCUIScreen.main.screenshot()` は外側の画面（黒）を撮る。内側の画面は `app.windows.firstMatch.screenshot()` で撮れる（画像は 90°／180° 回転して保存される）。
+- main のビルドでも失敗する既存の UI テスト：`DuoBrowsingUITests/testCompactPlaylistBackClearsTheExpandedDestination`（戻るボタンが見つからない）、`DuoToolbarUITests/testLandscapeFiltersButtonOpensAbovePlaybackPanel`、iPad mini（iOS 27.0）の `IPadLayoutUITests/testLEDGlassPickerAtLargestAccessibilitySize`。`DuoBrowsingUITests/testAlbumArtistAndGenreGroupsPlayAndReturnToTheirCategory` は `XCUIDevice` の回転で実画面が回らず失敗する。
+
+### 未検証の条件と気づいた点
+
+- iPhone（Duo 以外）の広いレイアウトの横向き、Book 姿勢、Closed 横向き、実機は確認していない。
+- 33 曲の一覧を開いた直後、1行目が固定の列ヘッダー（44 pt）の下に入っていた（縦向きは y = 134 pt でヘッダーと同じ位置、横向きは y = 82 pt）。3 曲では起きない。今回の差分はスクロール位置の処理を変えていない。
