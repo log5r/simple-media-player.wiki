@@ -664,3 +664,37 @@ macOS Debugビルドも成功（`.build-logs/duo-portrait-mac-20261015-112540-54
 今回のUIテストは生成した60秒のH.264動画と既存のautoplay probeを使い、フルスクリーン表示後の配置と操作を確認する。ライブラリでの動画行の選択や、再生中の実際の開閉・回転遷移はこのテストの成功範囲に含めない。iPadとiOS 27.0上での実操作、marginsが0でないactive occlusionの実表示も未検証。
 
 `XCUIApplication.screenshot()` の添付は今回も黒一色だったため、別途Device Hubの表示を目視確認した。半折り縦向きで赤い検証用動画が上半分、青い「一時停止」「閉じる」ボタンが下半分にあり、一時停止するとラベルが「再生」に変わることを確認した。一時停止したままOpenへ切り替えると動画が中央、操作ボタンが右上へ戻り、Partially Openへ戻すと上下の配置に復帰した。横向きへ回転した場合の全画面配置と、縦向きへ戻した場合の上下配置も確認した。この手動確認は一時停止中の表示とラベルの確認であり、再生中の連続性や項目ID・世代の保持を実測したものではない。
+
+## Closed の選択バー背景とデッキの再生列（2026年10月21日）
+
+[Issue #82](https://github.com/log5r/simple-media-player/issues/82)の2件を[PR #98](https://github.com/log5r/simple-media-player/pull/98)で修正する。Xcode 27.1 / iOS 27.1 SimulatorのDuo Closed（466 × 678pt）で再現した。選択バーの背景は、`.background(.bar)` が既定で左右の安全領域にも広がるため、右端の縦タブバーの下に入っていた。背景の拡張方向を `.bottom` だけに制限し、ボタン、選択状態、編集画面の提示、再生ドックとの既存の配置を維持した。標準の `.bottomBar` も試したが、通常iPhoneではタブバーに隠れることをUIテストで確認したため採用していない。
+
+デッキでは、compactのDisplayページがLEDに300ptを固定で割り当て、その下にシーク・ランプ・再生・音量を並べていた。Closedのデッキ内の有効領域は382 × 498pt、右の安全領域は84ptで、再生列の下端がページ切り替えに隠れた。横の安全領域がある縦向きcompact画面に限り、操作部の実測高と余白を引いた残りをLEDへ割り当てる。今回の通常文字サイズではLEDが186pt、ベゼル込み196ptとなり、既存のphoneStrip表示へ切り替わる。再生列と音量行が初期表示に収まり、一時停止と再開も操作できた。通常の縦向きiPhone、横向き、アクセシビリティ文字サイズでは従来の300ptと縦スクロールを維持する。
+
+Closedでは、inactiveを含めてもdivisionが空だったため、折り目情報を機種判定に使っていない。NavigationStack内にも残る横の安全領域と、現在のViewの縦横寸法で判断する。展開用ArrangementView、プレイヤーの所有、項目の読み込み、再生世代は変更していない。関連する曲一覧・分類・プレイリスト・Videos・Searchは共通のIPhoneTrackListViewを使い、音声と動画のデッキは共通の配置Viewを使う。
+
+### Closed の修正前後
+
+DEBUGのレイアウト診断を有効にし、Device Hubで表示と操作を確認した。`simctl io <device> enumerate`で画面を列挙し、`screenshot --display=1`で外側LCDを撮影した。既定のdisplay=3は非表示の内側LCDを撮影し、黒い画像になる。
+
+| 対象 | 修正前 | 修正後 |
+| --- | --- | --- |
+| 選択バー | <img src="https://raw.githubusercontent.com/wiki/log5r/simple-media-player/images/issue-82/before-selection.png" width="280" alt="修正前: 背景が右の縦タブの下に広がる"> | <img src="https://raw.githubusercontent.com/wiki/log5r/simple-media-player/images/issue-82/after-selection.png" width="280" alt="修正後: 背景が右の安全領域の手前で止まる"> |
+| デッキ初期表示 | <img src="https://raw.githubusercontent.com/wiki/log5r/simple-media-player/images/issue-82/before-deck.png" width="280" alt="修正前: 再生列の下端が切れる"> | <img src="https://raw.githubusercontent.com/wiki/log5r/simple-media-player/images/issue-82/after-deck.png" width="280" alt="修正後: 再生列と音量行が見える"> |
+
+### 検証結果とテスト上の注意
+
+- macOSのビルドと、IPhoneDeckLayoutTests・LibraryLayoutPolicyTests・AdaptiveBottomPanelTests・DuoPortraitPlayerLayoutTestsの計30件が成功。`.build-logs/issue-82-macos-tests-20261021-164203-71622.log`。
+- iPhone 18 Pro / iOS 27.0で、英語通常文字と日本語最大アクセシビリティ文字の選択・編集テスト2件が成功（`.build-logs/issue-82-iphone-selection-verified-20261021-170638-86364.log`）。再生ドック表示中に選択0件の無効化、2件選択、編集画面の対象数、閉じた後の選択クリア、Doneでの終了を確認した。
+- Duo Closedで、新しいレイアウト単体テスト5件とデッキUIテスト2件がskipなしで成功。再生・音量がページ切り替えより上に収まること、44ptの操作領域、一時停止・再開、最大アクセシビリティ文字での310pt維持とスクロールを確認した。`.build-logs/issue-82-duo-deck-final-20261021-170649-86249.log`。
+- 同じ通常iPhoneで、従来のLED高300pt（ベゼル込み310pt）と、最大アクセシビリティ文字でのスクロール操作が成功。`.build-logs/issue-82-iphone-final-20261021-165111-77312.log`のデッキ2件。前半の選択テストにはAX矩形に関する不適切なassertがあったため、同ログ全体を成功とは扱わない。
+- 選択ボタンのAX矩形は、背景が下の安全領域へ広がる分も含み、通常iPhoneでは高さ199ptとなった。ドックとAX矩形が交差することだけで実際の重なりとは判定できない。テストは各操作の到達性と編集フローを確認し、背景の重なりは上記の画像比較で確認する。
+- 既存の`--ui-testing-phone-large-text`はContentViewのSwiftUI環境値を上書きするが、全画面デッキには伝わらなかった。デッキの新テストでは、既存の情報表示Accessibilityテストと同じ `-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL` を指定し、ページ切り替えがメニューになることを確認してから表示高とスクロールを検証する。
+- iPad Pro 13 / iOS 27.0の `IPadLayoutUITests/testMainScreenAndSettingsKeepTabletLayout` が成功。`.build-logs/issue-82-ipad-final-20261021-170535-85593.log`。
+- SwiftLintは既存37警告・エラー0。変更ファイルのstrict lintは違反0で、ベースラインは変更していない。`git diff --check`も成功。
+
+### 検証範囲
+
+Duo Closedの選択から編集画面を開く操作はDevice Hubで成功した。一方、XCTestは非表示の内側画面を取得し、システムのoverflowメニュー表示後に応答待ちになったため、そのテストは中断した。新テストにはキャプチャとアプリの縦横比が合わない場合のskipを追加し、通常iPhoneでの成功と区別する。
+
+Openへの実際の切り替えと展開した画面への復帰は確認した。Openの左右Split Viewでは、Device Hubの操作から対象の分割配置まで到達できず、選択バーの実表示は未検証。実機、VoiceOver、Reduce Motion、動画デッキの短縮表示も今回の確認には含めない。
