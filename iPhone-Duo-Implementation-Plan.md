@@ -669,11 +669,11 @@ macOS Debugビルドも成功（`.build-logs/duo-portrait-mac-20261015-112540-54
 
 [Issue #82](https://github.com/log5r/simple-media-player/issues/82)の2件を[PR #98](https://github.com/log5r/simple-media-player/pull/98)で修正する。Xcode 27.1 / iOS 27.1 SimulatorのDuo Closed（466 × 678pt）で再現した。選択バーの背景は、`.background(.bar)` が既定で左右の安全領域にも広がるため、右端の縦タブバーの下に入っていた。背景の拡張方向を `.bottom` だけに制限し、ボタン、選択状態、編集画面の提示、再生ドックとの既存の配置を維持した。標準の `.bottomBar` も試したが、通常iPhoneではタブバーに隠れることをUIテストで確認したため採用していない。
 
-デッキでは、compactのDisplayページがLEDに300ptを固定で割り当て、その下にシーク・ランプ・再生・音量を並べていた。Closedのデッキ内の有効領域は382 × 498pt、右の安全領域は84ptで、再生列の下端がページ切り替えに隠れた。横の安全領域がある縦向きcompact画面に限り、操作部の実測高と余白を引いた残りをLEDへ割り当てる。今回の通常文字サイズではLEDが186pt、ベゼル込み196ptとなり、既存のphoneStrip表示へ切り替わる。再生列と音量行が初期表示に収まり、一時停止と再開も操作できた。通常の縦向きiPhone、横向き、アクセシビリティ文字サイズでは従来の300ptと縦スクロールを維持する。
+デッキでは、compactのDisplayページがLEDに300ptを固定で割り当て、その下にシーク・ランプ・再生・音量を並べていた。Closedのデッキ内の有効領域は382 × 498pt、右の安全領域は84ptで、再生列の下端がページ切り替えに隠れた。横の安全領域がある縦向きcompact画面に限り、操作部の実測高と余白を引いた残りをLEDへ割り当てる。初版の通常文字サイズではLEDが186pt、ベゼル込み196ptとなり、既存のphoneStrip表示へ切り替わった。この表示はスペクトラムを省略するため、後述の追加修正で置き換えた。再生列と音量行が初期表示に収まり、一時停止と再開も操作できた。通常の縦向きiPhone、横向き、アクセシビリティ文字サイズでは従来の300ptと縦スクロールを維持する。
 
 Closedでは、inactiveを含めてもdivisionが空だったため、折り目情報を機種判定に使っていない。NavigationStack内にも残る横の安全領域と、現在のViewの縦横寸法で判断する。展開用ArrangementView、プレイヤーの所有、項目の読み込み、再生世代は変更していない。関連する曲一覧・分類・プレイリスト・Videos・Searchは共通のIPhoneTrackListViewを使い、音声と動画のデッキは共通の配置Viewを使う。
 
-### Closed の修正前後
+### Closed の修正前後（初版）
 
 DEBUGのレイアウト診断を有効にし、Device Hubで表示と操作を確認した。`simctl io <device> enumerate`で画面を列挙し、`screenshot --display=1`で外側LCDを撮影した。既定のdisplay=3は非表示の内側LCDを撮影し、黒い画像になる。
 
@@ -698,3 +698,29 @@ DEBUGのレイアウト診断を有効にし、Device Hubで表示と操作を�
 Duo Closedの選択から編集画面を開く操作はDevice Hubで成功した。初期のXCTest実行はシステムのoverflowメニュー表示後に応答待ちになり、中断した。その後Duoを再起動し、最終コードの英語の選択・編集テストがskipなしで成功した（`.build-logs/issue-82-duo-selection-capture-20261021-170956-88239.log`）。キャプチャとアプリの縦横比が合わない場合のskipも追加したが、この最終実行では発生していない。日本語最大アクセシビリティ文字の選択・編集は通常iPhoneで確認した範囲であり、Duoでは再実行していない。
 
 Openへの実際の切り替えと展開した画面への復帰は確認した。Openの左右Split Viewでは、Device Hubの操作から対象の分割配置まで到達できず、選択バーの実表示は未検証。実機、VoiceOver、Reduce Motion、動画デッキの短縮表示も今回の確認には含めない。
+
+## スペクトラムの維持と四角い操作ボタン（2026年10月21日）
+
+PR #98の初版は、ClosedでLEDを186ptに縮めた結果、既存のphoneStrip表示へ切り替わり、スペクトラムが省略されていた。ユーザーの指定により、LEDの情報とステレオスペクトラムを残し、ボタンの寸法と間隔を調整する方式へ変更した。再生・停止・曲送り・ミュートの円形ボタンも、macOSと同じ角丸3ptの四角い形へ揃えた。
+
+Closedのように、横の安全領域がある縦に短いcompactのDisplayページでは、再生ボタンを76→52pt、EQ／KEY／SPEEDを54→44pt、操作行同士の間隔を18→6pt、LEDと操作部の間隔を18→8pt、下の余白を12→8ptにする。操作領域はすべて44pt以上を維持する。通常iPhone、アクセシビリティ文字サイズ、展開したDuoの配置は従来の寸法を使い、iPhoneのデッキのボタン形状だけは全ページで四角へ統一する。
+
+通常文字サイズのClosedでは、操作部202pt、LED270pt、ベゼル10pt、間隔と下余白各8ptとなり、有効な高さ498ptに収まる。スペクトラムは60ptを確保する。Device Hubの診断でも、表示枠はベゼル込み350×280pt、LED内容は316×252pt、スペクトラムは316×60ptだった。LEDの文字・時刻・解析情報などに必要な高さを見込み、compact専用のスペクトラム高はLED高から210ptを引いて求める。LEDの最小高は254pt、スペクトラムは44ptとし、さらに狭い領域ではスクロールする。単にLEDを200pt以上へ戻すだけでは、既存のスペクトラム高の計算によって内容が見切れるため、高さの配分も変えている。
+
+小さいボタンを選ぶ条件には、測定後の操作部の高さを使わない。標準配置に必要な612ptとViewの寸法・安全領域・文字サイズで判断し、測定値の変化で標準と小さい配置を往復しないようにする。LEDの高さは実際の操作部の測定値から求める。
+
+### 最終表示
+
+音のあるfixtureで左右の正のRMSとスペクトラムのバーを確認し、ClosedのDisplayページを撮影した。曲名・アーティスト／アルバム・時刻・解析情報・ステレオスペクトラムと、四角い再生列・音量行を同時に表示する。
+
+<img src="https://raw.githubusercontent.com/wiki/log5r/simple-media-player/images/issue-82/after-spectrum-square-deck.png" width="360" alt="Closedでステレオスペクトラムと四角い再生ボタンを同時表示">
+
+### 検証
+
+- 旧PRの配置に新しいUIテストを適用すると、スペクトラムの計測要素が存在しないため失敗した。修正版を保存し、配置関連の3ファイルと単体テストを変更前へ戻して確認した後、修正版へ復帰した。`.build-logs/issue-82-spectrum-regression-before-20261021-180906-16291.log`。
+- Xcode 27.1 / Swift 6でmacOSとiOSのビルドが成功。macOSのIPhoneDeckLayoutTestsとPlaybackClockObservationTests計18件が成功（`.build-logs/issue-82-spectrum-square-macos-20261021-181221-18212.log`）。
+- Duo Closed / iOS 27.1では同じ単体18件とUI2件がskipなしで成功（`.build-logs/issue-82-spectrum-square-duo-20261021-181216-18068.log`）。スペクトラム高44pt以上、LED内容全体とスペクトラムの矩形が表示枠内に収まること、再生列と音量がページ切り替えより上にあること、52ptの再生ボタン・44ptの調整ボタンを確認した。再生ボタンの左上隅をタップして一時停止し、中央のタップで再開できることも確認した。
+- 最大アクセシビリティ文字サイズは既存の300ptのLEDとスクロールを維持する。Duoの上記UIテストと、iPhone 18 Pro / iOS 27.0のUI2件（`.build-logs/issue-82-spectrum-square-iphone-20261021-181410-19398.log`）が成功。通常iPhoneではLED300pt・再生76pt・調整54ptが維持されることも確認した。
+- SwiftLintは既存37警告・エラー0、変更ファイルのstrict lintは違反0。ベースラインは変更せず、`git diff --check`も成功。
+
+スペクトラムのViewは現在1種類しかないため通常のAXツリーでは隠れている。DEBUGの`phoneDeckSpectrumMetrics`と`phoneDeckLEDContentMetrics`で描画領域を測り、単なる存在確認に加えて親枠によるクリップも検出する。実機とOpenの左右Split Viewは今回も未確認である。
