@@ -1,0 +1,286 @@
+--- a/SpectrumAnalyzer.swift
++++ b/SpectrumAnalyzer.swift
+@@ -36,10 +36,8 @@
+     private var responseMode = VisualizerResponseMode.normal
+     private var chunkHistoryL: [Float] = []
+     private var chunkHistoryR: [Float] = []
+-    private let chunkWindowSize = 2048
+     private let fft = SpectrumFFT()
+     private var lastFrameTime: TimeInterval = 0
+-
+     var onFrame: (@MainActor (AudioFrameData) -> Void)?
+ 
+     func setPlaybackActive(_ active: Bool, currentTime: TimeInterval) {
+@@ -88,33 +86,23 @@
+     }
+ 
+     private func processChunk(
+-        chunkL: [Float],
+-        chunkR: [Float],
+-        sampleRate: Float,
+-        currentTime: TimeInterval,
+-        isPlaying: Bool,
+-        params: SpectrumSmoothing,
+-        generation: Int,
+-        isSourceCurrent: (@Sendable () -> Bool)? = nil,
+-        usesHistory: Bool = true
++        chunkL: [Float], chunkR: [Float], sampleRate: Float,
++        currentTime: TimeInterval, isPlaying: Bool, params: SpectrumSmoothing, generation: Int,
++        isSourceCurrent: (@Sendable () -> Bool)? = nil
+     ) {
+-        var historyL = usesHistory ? chunkHistoryL : []
+-        var historyR = usesHistory ? chunkHistoryR : []
+-        if usesHistory {
+-            appendChunkHistory(&historyL, chunkL)
+-            appendChunkHistory(&historyR, chunkR)
+-        }
+-        let newL = fft.bandLevels(for: usesHistory ? historyL : chunkL,
+-                                  sampleRate: sampleRate, bandCount: requestedBandCount)
+-        let newR = fft.bandLevels(for: usesHistory ? historyR : chunkR,
+-                                  sampleRate: sampleRate, bandCount: requestedBandCount)
+-        let rms = (left: normalizedDB(vDSP.rootMeanSquare(chunkL)), right: normalizedDB(vDSP.rootMeanSquare(chunkR)))
++        let windowSize = SpectrumFFT.windowSize(sampleRate: sampleRate, bandCount: requestedBandCount)
++        var historyL = chunkHistoryL
++        var historyR = chunkHistoryR
++        appendChunkHistory(&historyL, chunkL, windowSize: windowSize)
++        appendChunkHistory(&historyR, chunkR, windowSize: windowSize)
++        let newL = fft.bandLevels(for: historyL, sampleRate: sampleRate, bandCount: requestedBandCount)
++        let newR = fft.bandLevels(for: historyR, sampleRate: sampleRate, bandCount: requestedBandCount)
++        let rms = (left: SpectrumFFT.normalizedDB(vDSP.rootMeanSquare(chunkL)),
++                   right: SpectrumFFT.normalizedDB(vDSP.rootMeanSquare(chunkR)))
+         // FFT and RMS run without stateLock. Revalidate before applying their result.
+         guard isCurrent(generation), isSourceCurrent?() != false else { return }
+-        if usesHistory {
+-            chunkHistoryL = historyL
+-            chunkHistoryR = historyR
+-        }
++        chunkHistoryL = historyL
++        chunkHistoryR = historyR
+         levelsL = zip(newL, levelsL).map { $0 > $1 ? min(1, $0 * 1.12) : max($0, $1 * params.levelRelease) }
+         levelsR = zip(newR, levelsR).map { $0 > $1 ? min(1, $0 * 1.12) : max($0, $1 * params.levelRelease) }
+         params.updatePeaks(levels: levelsL, peaks: &peaksL, ages: &peakAgesL)
+@@ -143,10 +131,10 @@
+         rmsPeakAgeR = 0
+     }
+ 
+-    private func appendChunkHistory(_ history: inout [Float], _ chunk: [Float]) {
++    private func appendChunkHistory(_ history: inout [Float], _ chunk: [Float], windowSize: Int) {
+         history.append(contentsOf: chunk)
+-        if history.count > chunkWindowSize {
+-            history.removeFirst(history.count - chunkWindowSize)
++        if history.count > windowSize {
++            history.removeFirst(history.count - windowSize)
+         }
+     }
+ 
+@@ -219,11 +207,6 @@
+         queue.asyncAfter(deadline: .now() + 1 / responseMode.framesPerSecond) { [weak self] in
+             self?.decayUntilSilent(currentTime: currentTime, generation: generation, deadline: deadline)
+         }
+-    }
+-
+-    private func normalizedDB(_ value: Float) -> Float {
+-        let decibels = 20 * log10(max(value, 0.000_001))
+-        return min(1, max(0, (decibels + 60) / 60))
+     }
+ 
+     private func updateRMS(levels: (left: Float, right: Float), params: SpectrumSmoothing) {
+@@ -352,7 +335,7 @@
+             self.processChunk(
+                 chunkL: left, chunkR: right, sampleRate: sampleRate,
+                 currentTime: currentTime, isPlaying: isPlaying,
+-                params: .slow, generation: generation, usesHistory: false
++                params: .slow, generation: generation
+             )
+         }
+     }
+@@ -388,13 +371,8 @@
+     // 通常・高速モードでは指定fps分のチャンクに分割し、実再生タイミングに
+     // 合わせて時間差で解析・発光する。
+     private func scheduleChunkedAnalysis(
+-        left: [Float],
+-        right: [Float],
+-        sampleRate: Float,
+-        currentTime: TimeInterval,
+-        isPlaying: Bool,
+-        mode: VisualizerResponseMode,
+-        generation: Int
++        left: [Float], right: [Float], sampleRate: Float,
++        currentTime: TimeInterval, isPlaying: Bool, mode: VisualizerResponseMode, generation: Int
+     ) {
+         let updateRate = mode.framesPerSecond
+         let chunkFrames = max(1, Int(Double(sampleRate) / updateRate))
+--- a/SpectrumFFT.swift
++++ b/SpectrumFFT.swift
+@@ -3,6 +3,7 @@
+ 
+ // Confined to SpectrumAnalyzer's serial analysis queue.
+ nonisolated final class SpectrumFFT {
++    private static let minimumFrequency: Float = 20
+     private var cachedFFTSize = 0
+     private var cachedFFTWindow: [Float] = []
+     private var cachedFFTSetup: FFTSetup?
+@@ -11,6 +12,16 @@
+         if let cachedFFTSetup {
+             vDSP_destroy_fftsetup(cachedFFTSetup)
+         }
++    }
++
++    // Resolve the narrowest logarithmic band across at least two FFT bins
++    // to account for the Hann window's main lobe.
++    // The display's update rate must not determine its frequency resolution.
++    static func windowSize(sampleRate: Float, bandCount: Int) -> Int {
++        let maximumFrequency = min(Float(20_000), sampleRate / 2)
++        let bandWidth = minimumFrequency * (pow(maximumFrequency / minimumFrequency, 1 / Float(bandCount)) - 1)
++        let samples = min(Float(131_072), max(Float(2_048), 2 * sampleRate / bandWidth))
++        return 1 << Int(ceil(log2(samples)))
+     }
+ 
+     func bandLevels(for samples: [Float], sampleRate: Float, bandCount: Int) -> [Float] {
+@@ -25,7 +36,7 @@
+             return Array(repeating: 0, count: bandCount)
+         }
+ 
+-        let input = samples.count == fftSize ? samples : Array(samples.prefix(fftSize))
++        let input = samples.count == fftSize ? samples : Array(samples.suffix(fftSize))
+         var windowed = [Float](repeating: 0, count: fftSize)
+         vDSP.multiply(input, cachedFFTWindow, result: &windowed)
+ 
+@@ -54,22 +65,24 @@
+             }
+         }
+ 
+-        let minFreq = Float(20)
++        let minFreq = Self.minimumFrequency
+         let maxFreq = min(Float(20_000), sampleRate / 2)
+         return (0..<bandCount).map { band in
+             let startFraction = Float(band) / Float(bandCount)
+             let endFraction = Float(band + 1) / Float(bandCount)
+             let startFrequency = minFreq * pow(maxFreq / minFreq, startFraction)
+             let endFrequency = minFreq * pow(maxFreq / minFreq, endFraction)
+-            let startBin = max(1, min(halfSize - 1, Int(startFrequency / sampleRate * Float(fftSize))))
+-            let endBin = max(startBin + 1, min(halfSize, Int(endFrequency / sampleRate * Float(fftSize))))
++            // A bin belongs only to the band containing its frequency. During
++            // warm-up a narrow band can have no bins; do not borrow its neighbor's.
++            let startBin = max(1, min(halfSize, Int(ceil(startFrequency / sampleRate * Float(fftSize)))))
++            let endBin = min(halfSize, Int(ceil(endFrequency / sampleRate * Float(fftSize))))
+             let count = endBin - startBin
+             guard count > 0 else { return Float(0) }
+             var peak = Float(0)
+             magnitudes.withUnsafeBufferPointer { pointer in
+                 vDSP_maxv(pointer.baseAddress! + startBin, 1, &peak, vDSP_Length(count))
+             }
+-            return min(1, normalizedDB(peak) * 1.18)
++            return min(1, Self.normalizedDB(peak) * 1.18)
+         }
+     }
+ 
+@@ -91,7 +104,7 @@
+         return cachedFFTSetup != nil
+     }
+ 
+-    private func normalizedDB(_ value: Float) -> Float {
++    static func normalizedDB(_ value: Float) -> Float {
+         let decibels = 20 * log10(max(value, 0.000_001))
+         return min(1, max(0, (decibels + 60) / 60))
+     }
+--- a/VideoSpectrumAccumulator.swift
++++ b/VideoSpectrumAccumulator.swift
+@@ -17,6 +17,7 @@
+     private var left: [Float] = []
+     private var right: [Float] = []
+     private var nextTime: TimeInterval?
++    private var expectedSourceTime: TimeInterval?
+     private var sampleRate = 0.0
+     private var sourceEpoch: UInt64 = 0
+     private var generation = 0
+@@ -24,15 +25,19 @@
+     private(set) var revision = 0
+ 
+     func append(_ batch: VideoAudioSampleRing.Batch, mode: VisualizerResponseMode) -> Result {
+-        let expectedTime = nextTime.map { $0 + Double(left.count) / batch.sampleRate }
++        // The tap's asset time range may be quantized independently of its PCM
++        // frame count. Keep source continuity separate from the chunk clock.
+         let didReset = batch.startsStream || generation != batch.analysisGeneration
+             || sourceEpoch != batch.sourceEpoch || sampleRate != batch.sampleRate || self.mode != mode
+-            || expectedTime.map({ abs($0 - batch.time) > 2 / batch.sampleRate }) == true
++            || expectedSourceTime.map({ abs($0 - batch.time) > 2 / batch.sampleRate }) == true
+         if didReset { reset() }
+         generation = batch.analysisGeneration
+         sourceEpoch = batch.sourceEpoch
+         sampleRate = batch.sampleRate
+         self.mode = mode
++        expectedSourceTime = batch.sourceEndTime.flatMap {
++            $0.isFinite && $0 >= batch.time ? $0 : nil
++        } ?? batch.time + Double(batch.left.count) / batch.sampleRate
+         if nextTime == nil { nextTime = batch.time }
+         left.append(contentsOf: batch.left)
+         right.append(contentsOf: batch.right)
+@@ -54,6 +59,7 @@
+         left.removeAll(keepingCapacity: true)
+         right.removeAll(keepingCapacity: true)
+         nextTime = nil
++        expectedSourceTime = nil
+         revision &+= 1
+     }
+ }
+--- a/VideoAudioSampleRing.swift
++++ b/VideoAudioSampleRing.swift
+@@ -26,6 +26,7 @@
+         let analysisGeneration: Int
+         let sourceEpoch: UInt64
+         let startsStream: Bool
++        var sourceEndTime: TimeInterval? = nil
+     }
+ 
+     struct Stamp {
+@@ -33,6 +34,7 @@
+         let analysisGeneration: Int
+         let sourceEpoch: UInt64
+         let startsStream: Bool
++        var sourceEndTime: TimeInterval? = nil
+     }
+ 
+     private struct Slot {
+@@ -43,6 +45,7 @@
+         var analysisGeneration = 0
+         var sourceEpoch: UInt64 = 0
+         var startsStream = false
++        var sourceEndTime: TimeInterval?
+     }
+ 
+     private let slots: UnsafeMutablePointer<Slot>
+@@ -147,6 +150,7 @@
+         slot.pointee.analysisGeneration = stamp.analysisGeneration
+         slot.pointee.sourceEpoch = stamp.sourceEpoch
+         slot.pointee.startsStream = stamp.startsStream || needsDiscontinuity
++        slot.pointee.sourceEndTime = stamp.sourceEndTime
+         needsDiscontinuity = false
+         // Publish PCM and metadata together, after the entire slot has been copied.
+         writeIndex.store(next, ordering: .releasing)
+@@ -164,7 +168,7 @@
+                 right: Array(UnsafeBufferPointer(start: slot.right, count: slot.count)),
+                 sampleRate: sampleRate, time: slot.time,
+                 analysisGeneration: slot.analysisGeneration, sourceEpoch: slot.sourceEpoch,
+-                startsStream: slot.startsStream
++                startsStream: slot.startsStream, sourceEndTime: slot.sourceEndTime
+             )
+             index = (index + 1) % slotCount
+             readIndex.store(index, ordering: .releasing)
+--- a/VideoPlayerService.swift
++++ b/VideoPlayerService.swift
+@@ -299,11 +299,13 @@
+         if startsStream { processor.equalizer.reset() }
+         let frameCount = numberFramesOut.pointee
+         processor.equalizer.process(bufferListInOut, frameCount: frameCount)
++        let sourceEndTime = timeRange.end.seconds
+         processor.sampleRing?.enqueue(
+             bufferListInOut, frameCount: frameCount,
+             stamp: VideoAudioSampleRing.Stamp(
+                 time: timeRange.start.seconds, analysisGeneration: analysisGeneration,
+-                sourceEpoch: sourceEpoch, startsStream: startsStream
++                sourceEpoch: sourceEpoch, startsStream: startsStream,
++                sourceEndTime: sourceEndTime.isFinite ? sourceEndTime : nil
+             )
+         )
+     }

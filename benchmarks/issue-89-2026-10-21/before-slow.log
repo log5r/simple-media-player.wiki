@@ -1,0 +1,69 @@
+BEGIN mode=slow
+ASSET_FORMAT sampleRate=48000.0 fps=10.0
+TAP_FORMAT sampleRate=48000.0 channels=2 interleaved=false commonFormat=1 maxFrames=4096
+TAP_BATCH frames=4096 time=nan duration=nan flags=0 sourceEpoch=3 generation=1
+TAP_BATCH frames=4096 time=-0.023229166666666665 duration=0.081375 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=-0.023229166666666665 expected=nil frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.058125 duration=0.093 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.058125 expected=Optional(0.06210416666666667) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.151125 duration=0.081375 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.151125 expected=Optional(0.14345833333333333) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.2325 duration=0.081375 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.2325 expected=Optional(0.23645833333333333) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.313875 duration=0.093 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.313875 expected=Optional(0.31783333333333336) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.406875 duration=0.081375 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.406875 expected=Optional(0.39920833333333333) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.48825 duration=0.081375 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.48825 expected=Optional(0.4922083333333333) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.569625 duration=0.093 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.569625 expected=Optional(0.5735833333333333) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.662625 duration=0.081375 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.662625 expected=Optional(0.6549583333333334) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.744 duration=0.081375 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.744 expected=Optional(0.7479583333333334) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.825375 duration=0.093 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.825375 expected=Optional(0.8293333333333334) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.918375 duration=0.081375 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.918375 expected=Optional(0.9107083333333333) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=0.99975 duration=0.081375 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=0.99975 expected=Optional(1.0037083333333334) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=1.081125 duration=0.093 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=1.081125 expected=Optional(1.0850833333333334) frames=4096 startsStream=false sampleRate=48000.0
+TAP_BATCH frames=4096 time=1.174125 duration=0.081375 flags=0 sourceEpoch=3 generation=1
+ACCUM_RESET batchTime=1.174125 expected=Optional(1.1664583333333332) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=1.2555 expected=Optional(1.2594583333333333) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=1.336875 expected=Optional(1.3408333333333333) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=1.429875 expected=Optional(1.4222083333333333) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=1.51125 expected=Optional(1.5152083333333333) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=1.592625 expected=Optional(1.5965833333333332) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=1.685625 expected=Optional(1.6779583333333332) frames=4096 startsStream=false sampleRate=48000.0
+PLAYBACK clock=1.632060417 status=2 error=nil
+PHASE startup frames=0 playing=0 silentPlaying=0
+PHASE pause frames=1 playing=0 silentPlaying=0
+ACCUM_RESET batchTime=1.871625 expected=nil frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=4.0 expected=Optional(1.9569583333333334) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=4.0 expected=Optional(4.085333333333334) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=4.025166666666666 expected=Optional(4.085333333333334) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=4.118166666666666 expected=Optional(4.1105) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=4.199541666666667 expected=Optional(4.2035) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=4.280916666666666 expected=Optional(4.284875) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=4.373916666666666 expected=Optional(4.36625) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=4.455291666666667 expected=Optional(4.45925) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=4.536666666666667 expected=Optional(4.540625) frames=4096 startsStream=false sampleRate=48000.0
+ACCUM_RESET batchTime=4.629666666666667 expected=Optional(4.622000000000001) frames=4096 startsStream=false sampleRate=48000.0
+PHASE seek frames=0 playing=0 silentPlaying=0
+ASSET_FORMAT sampleRate=48000.0 fps=10.0
+TAP_FORMAT sampleRate=48000.0 channels=2 interleaved=false commonFormat=1 maxFrames=4096
+TAP_BATCH frames=4096 time=nan duration=nan flags=0 sourceEpoch=3 generation=5
+TAP_BATCH frames=4096 time=-0.023229166666666665 duration=0.081375 flags=0 sourceEpoch=3 generation=5
+TAP_BATCH frames=4096 time=0.058125 duration=0.093 flags=0 sourceEpoch=3 generation=5
+TAP_BATCH frames=4096 time=0.151125 duration=0.081375 flags=0 sourceEpoch=3 generation=5
+TAP_BATCH frames=4096 time=0.2325 duration=0.081375 flags=0 sourceEpoch=3 generation=5
+TAP_BATCH frames=4096 time=0.313875 duration=0.093 flags=0 sourceEpoch=3 generation=5
+TAP_BATCH frames=4096 time=0.406875 duration=0.081375 flags=0 sourceEpoch=3 generation=5
+TAP_BATCH frames=4096 time=0.48825 duration=0.081375 flags=0 sourceEpoch=3 generation=5
+TAP_BATCH frames=4096 time=0.569625 duration=0.093 flags=0 sourceEpoch=3 generation=5
+TAP_BATCH frames=4096 time=0.662625 duration=0.081375 flags=0 sourceEpoch=3 generation=5
+PHASE source-reset frames=1 playing=0 silentPlaying=0
+END playingFrames=0
