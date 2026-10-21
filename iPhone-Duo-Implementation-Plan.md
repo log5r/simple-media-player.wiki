@@ -641,3 +641,26 @@ macOS Debugビルドも成功（`.build-logs/duo-portrait-mac-20261015-112540-54
 
 - 今回測定した active な occlusion の margins はすべて 0 だった。margins が 0 でない occlusion の実測値はなく、その回避は単体テストの矩形計算の範囲にとどまる。
 - 全画面デッキ（Closed から Now Playing を開いて展開）の `DeckSafeControlsOverlay` と `shouldArrange` の実画面での変化は確認していない。
+
+## 半折り縦向きのフルスクリーン動画と操作ボタンの重なり（2026年10月21日）
+
+[Issue #88](https://github.com/log5r/simple-media-player/issues/88)では、動画を折り目より上へ移した後も、再生／一時停止・閉じるボタンが同じ上側領域に残っていた。動画の領域だけを制限し、操作部には画面全体から右上の空き領域を選ぶ `DeckSafeControlsOverlay` を使っていたことが原因だった。従来のUIテストは動画の配置とボタンの操作可否だけを確認し、両者の重なりを検出していなかった。
+
+修正では、縦長の表示を横切るactive divisionがある場合に、動画をdivisionの上端まで、操作部を下端より下へ配置する。動画と操作部で分割領域の選択処理を共有し、frameに含まれるmarginsを重ねて加算しない。操作部の内側では既存の安全領域回避を使い、ローカル座標でカメラなどのactive occlusionを避ける。Open、横向き、通常のiPhoneとiPadでは従来の右上配置に戻り、macOSの表示分岐は変えない。iOS 27.0では既存のavailability guardによりdivisionが空になり、通常配置を使う。
+
+調査した提示元は `VideoAreaView` のボタンとダブルタップ、`IOSLibraryPresentations`、`IPhoneDeckView`、macOSの `VideoFullScreenPresenter`。共通の `FullScreenVideoView` で配置を変えるため、提示元ごとの修正は不要だった。レイアウト変更では同じAVPlayerを使い、再生状態や項目の読み込み世代を変更しない。
+
+### 検証結果
+
+- Xcode 27.1、Swift 6でmacOSとDuo iOS 27.1 Simulator向けにビルドした。macOSの `FullScreenVideoLayoutTests` と `PlayerPlaybackGenerationTests` 計12件が成功（`.build-logs/issue-88-macos-adhoc-tests-20261021-124920-65965.log`）。最初のmacOSテストはアプリとテストバンドルのTeam ID不一致で起動に失敗したため、ローカル検証用の `CODE_SIGN_IDENTITY=-` でそろえて再実行した。プロジェクトの署名設定は変更していない。
+- Device HubでDuoをPartially Open・縦向きへ実際に切り替え、英語で配置の単体テスト6件とUIテスト1件がskipなしで成功（`.build-logs/issue-88-duo-tests-20261021-124649-63383.log`、`.build/issue-88-duo-en.xcresult`）。両ボタンが分割領域より下にあり、動画と重ならず、画面内で44pt以上のタッチ領域を持つことを確認した。一時停止・再開、Close、再提示後のダブルタップで閉じる操作も成功した。
+- 修正版に戻した後、日本語の同じUIテストと `FullScreenVideoLayoutTests`、`AdaptiveBottomPanelTests` 計20件がskipなしで成功（`.build-logs/issue-88-duo-ja-20261021-125607-69352.log`、`.build/issue-88-duo-ja.xcresult`）。
+- 同じUIテストを修正前の画面配置で実行すると、再生ボタンの上端100ptが画面座標でのdivision下端495.5ptを下回り、追加した配置条件で失敗した（`.build-logs/issue-88-before-fix-20261021-125041-66792.log`）。意図した失敗の記録後、Xcodeの失敗時診断が終了待ちになったため、その検証用プロセスを終了した（終了コード143）。修正版のソースは復元済み。後続の修正版テストは `-collect-test-diagnostics never` で実行する。
+- 単体テストでは原点の異なる矩形、marginsを含むdivision、動画と操作領域の非交差、Openへの復帰、横向き、範囲外・端・縦方向・部分的・高さゼロの領域、複数divisionの順序を確認する。UIテストは `TEST_RUNNER_DUO_FULL_SCREEN_TEST_LANGUAGE=ja` をxcodebuildの環境に指定すると日本語の再生／一時停止・閉じる・ビデオのラベルでも実行できる。
+- `scripts/lint.sh --quiet` はエラー0、既存警告37件で成功。変更したSwift 4ファイルはstrict lintでも違反なし。ベースラインは変更していない。
+
+### 検証範囲
+
+今回のUIテストは生成した60秒のH.264動画と既存のautoplay probeを使い、フルスクリーン表示後の配置と操作を確認する。ライブラリでの動画行の選択や、再生中の実際の開閉・回転遷移はこのテストの成功範囲に含めない。iPadとiOS 27.0上での実操作、marginsが0でないactive occlusionの実表示も未検証。
+
+`XCUIApplication.screenshot()` の添付は今回も黒一色だったため、別途Device Hubの表示を目視確認した。半折り縦向きで赤い検証用動画が上半分、青い「一時停止」「閉じる」ボタンが下半分にあり、一時停止するとラベルが「再生」に変わることを確認した。一時停止したままOpenへ切り替えると動画が中央、操作ボタンが右上へ戻り、Partially Openへ戻すと上下の配置に復帰した。横向きへ回転した場合の全画面配置と、縦向きへ戻した場合の上下配置も確認した。この手動確認は一時停止中の表示とラベルの確認であり、再生中の連続性や項目ID・世代の保持を実測したものではない。
