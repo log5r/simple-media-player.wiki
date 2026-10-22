@@ -1,0 +1,54 @@
+{
+  "platform": "macOS",
+  "result": "Passed",
+  "passedMethods": 914,
+  "expandedCases": 1493,
+  "failed": 0,
+  "skipped": 0,
+  "branchCoverage": {
+    "FFmpegAudioBridge.m": {
+      "covered": 123,
+      "total": 200,
+      "percent": 61.5,
+      "previous": {
+        "covered": 107,
+        "total": 186,
+        "percent": 57.53
+      },
+      "changePercentagePoints": 3.97
+    },
+    "PitchShiftAudioUnit.mm": {
+      "covered": 52,
+      "total": 92,
+      "percent": 56.52,
+      "previous": {
+        "covered": 52,
+        "total": 92,
+        "percent": 56.52
+      },
+      "changePercentagePoints": 0.0
+    }
+  },
+  "lineCoverage": {
+    "FFmpegAudioBridge.m": {
+      "covered": 268,
+      "total": 297,
+      "percent": 90.24
+    },
+    "PitchShiftAudioUnit.mm": {
+      "covered": 187,
+      "total": 201,
+      "percent": 93.03
+    }
+  },
+  "provenance": {
+    "resultBundle": ".build/test-hardening-20261023/macos-final.xcresult",
+    "coverageProfile": "DerivedData/Build/ProfileData/Coverage.profdata",
+    "coverageExport": "branch-audit/exported-coverage-final",
+    "runLog": ".build-logs/hardening-coverage-macos-verified-20261023-024210-41999.log",
+    "profileUpdatedAt": "2026-10-23 02:43:55 JST",
+    "cFamilyObjects": "Unchanged arm64 object maps from the preceding final run; the Swift-only rerun did not recompile these files.",
+    "resultBundleModifiedAt": "2026-10-23 02:43:56 JST"
+  },
+  "scope": "Objective-C and Objective-C++ translation units only; Swift branch coverage is not inferred."
+}

@@ -1,0 +1,283 @@
+{
+  "target": {
+    "name": "SimpleMediaPlayer.app",
+    "coveredLines": 18608,
+    "executableLines": 39970,
+    "lineCoverage": 0.46554916187140355
+  },
+  "applicationExcludingVendor": {
+    "files": 214,
+    "coveredLines": 18608,
+    "executableLines": 39970,
+    "lineCoverage": 0.46554916187140355
+  },
+  "applicationSwiftExcludingVendor": {
+    "files": 212,
+    "coveredLines": 18153,
+    "executableLines": 39472,
+    "lineCoverage": 0.45989562221321445
+  },
+  "groups": {
+    "(root)": {
+      "files": 3,
+      "coveredLines": 150,
+      "executableLines": 166,
+      "lineCoverage": 0.9036144578313253
+    },
+    "Models": {
+      "files": 20,
+      "coveredLines": 2235,
+      "executableLines": 2292,
+      "lineCoverage": 0.975130890052356
+    },
+    "Services": {
+      "files": 79,
+      "coveredLines": 11880,
+      "executableLines": 12690,
+      "lineCoverage": 0.9361702127659575
+    },
+    "Settings": {
+      "files": 1,
+      "coveredLines": 307,
+      "executableLines": 473,
+      "lineCoverage": 0.6490486257928119
+    },
+    "Support": {
+      "files": 15,
+      "coveredLines": 790,
+      "executableLines": 2014,
+      "lineCoverage": 0.39225422045680236
+    },
+    "ViewModels": {
+      "files": 7,
+      "coveredLines": 705,
+      "executableLines": 731,
+      "lineCoverage": 0.9644322845417237
+    },
+    "Views": {
+      "files": 89,
+      "coveredLines": 2541,
+      "executableLines": 21604,
+      "lineCoverage": 0.11761710794297352
+    }
+  },
+  "zeroCoverageFiles": [
+    "Views/Bottom/DuoNavigationButtons.swift",
+    "Views/Bottom/AuxiliaryLEDColumns.swift",
+    "Support/ArtworkUITestFixture.swift",
+    "Views/Top/PanelContent.swift",
+    "Views/Top/LibraryProgressPanels.swift",
+    "Support/DuoPanelRegionDiagnostics.swift",
+    "Views/Top/MainView+DuoPortrait.swift",
+    "Views/Top/MediaListView+Actions.swift",
+    "Views/Top/LibraryListUpdates.swift",
+    "Views/Top/LibraryArtworkView.swift",
+    "Views/Top/AdaptiveToolbarPlacement.swift",
+    "Views/Settings/AppSettingsView.swift",
+    "Views/Top/LibraryLayoutEnvironment.swift",
+    "Views/Settings/LEDSettingsControls.swift",
+    "Views/Bottom/IPhoneLEDDock.swift",
+    "Views/Bottom/LEDBezelPlate.swift",
+    "Views/Bottom/IPhoneDeckView.swift",
+    "Views/Bottom/LEDHalfBottomPanelView.swift",
+    "Views/Top/BulkMetadataEditView.swift",
+    "Views/Settings/AdaptiveSettingsPicker.swift",
+    "Views/Top/MediaListView+MobileTable.swift",
+    "Views/Top/VideoAreaView.swift",
+    "Views/Bottom/VUMeterView.swift",
+    "Views/Bottom/BottomPanelPalette.swift",
+    "Views/Bottom/TransportButtonsView.swift",
+    "Views/Top/MediaListView+Rows.swift",
+    "Views/Bottom/DuoPortraitPlayerView.swift",
+    "Views/Bottom/BottomPanelView.swift",
+    "Views/Top/LibraryArtworkPreviewView.swift",
+    "Views/Bottom/IPhoneAdjustmentView.swift",
+    "Views/Top/LyricsEditorView.swift",
+    "Views/Top/PlaylistAddItemsView.swift",
+    "Views/Top/MediaListView+Table.swift",
+    "Views/Bottom/DuoLandscapePlayerView.swift",
+    "Support/AppIconArtwork.swift",
+    "Views/Bottom/IndicatorColumnView.swift",
+    "Views/Top/SaveTransformedCopyView.swift",
+    "Views/Bottom/IPhoneDeckArrangementView.swift",
+    "Views/Top/AdvancedSearchView.swift",
+    "Views/Top/BulkMetadataEditStatusViews.swift",
+    "Views/Top/EqualizerPanelView.swift",
+    "Views/Top/LyricsPanelView+Information.swift",
+    "Views/Top/MusicLibraryPicker.swift",
+    "Views/Bottom/AdaptiveBottomControlsView.swift",
+    "Item.swift",
+    "Views/Bottom/LEDGlassOverlay.swift",
+    "Views/Top/DetailAreaView+Toolbar.swift",
+    "Views/Bottom/AdaptiveBottomPanelView.swift",
+    "Views/Top/MediaInfoView.swift",
+    "Views/Settings/LibrarySettingsSections.swift",
+    "Views/Bottom/MusicAnalysisPlaybackViews.swift",
+    "Views/Bottom/VolumeSlotView.swift",
+    "Views/Bottom/IPhoneTransportControls.swift",
+    "Views/Top/MediaListView.swift",
+    "Views/Top/LyricsPanelView.swift",
+    "Views/Top/SidebarView.swift"
+  ],
+  "largestUncoveredFiles": [
+    {
+      "relativePath": "Views/Top/MediaInfoView.swift",
+      "coveredLines": 0,
+      "executableLines": 792,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Bottom/IPhoneDeckView.swift",
+      "coveredLines": 0,
+      "executableLines": 790,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Top/BulkMetadataEditView.swift",
+      "coveredLines": 0,
+      "executableLines": 784,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Top/EqualizerPanelView.swift",
+      "coveredLines": 0,
+      "executableLines": 783,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Top/LyricsPanelView.swift",
+      "coveredLines": 0,
+      "executableLines": 635,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Top/AlbumBrowserView.swift",
+      "coveredLines": 82,
+      "executableLines": 709,
+      "lineCoverage": 0.1156558533145275
+    },
+    {
+      "relativePath": "Views/Bottom/VUMeterView.swift",
+      "coveredLines": 0,
+      "executableLines": 614,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Settings/AppSettingsView.swift",
+      "coveredLines": 0,
+      "executableLines": 595,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Top/IPhoneTrackListView.swift",
+      "coveredLines": 1,
+      "executableLines": 594,
+      "lineCoverage": 0.0016835016835016834
+    },
+    {
+      "relativePath": "Views/Bottom/PitchSpeedControlsView.swift",
+      "coveredLines": 15,
+      "executableLines": 523,
+      "lineCoverage": 0.028680688336520075
+    },
+    {
+      "relativePath": "Views/Top/LibraryProgressPanels.swift",
+      "coveredLines": 0,
+      "executableLines": 473,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Top/DetailAreaView+Toolbar.swift",
+      "coveredLines": 0,
+      "executableLines": 449,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Bottom/IPhoneAdjustmentView.swift",
+      "coveredLines": 0,
+      "executableLines": 446,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Bottom/BottomPanelView.swift",
+      "coveredLines": 0,
+      "executableLines": 390,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Support/AppIconArtwork.swift",
+      "coveredLines": 0,
+      "executableLines": 389,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Top/ExportMissingTitlesView.swift",
+      "coveredLines": 12,
+      "executableLines": 400,
+      "lineCoverage": 0.03
+    },
+    {
+      "relativePath": "Views/Top/DetailAreaView.swift",
+      "coveredLines": 6,
+      "executableLines": 382,
+      "lineCoverage": 0.015706806282722512
+    },
+    {
+      "relativePath": "Views/Top/MediaListView.swift",
+      "coveredLines": 0,
+      "executableLines": 357,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Top/PlaylistAddItemsView.swift",
+      "coveredLines": 0,
+      "executableLines": 356,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Top/VideoAreaView.swift",
+      "coveredLines": 0,
+      "executableLines": 348,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Top/MainViewActions.swift",
+      "coveredLines": 21,
+      "executableLines": 348,
+      "lineCoverage": 0.0603448275862069
+    },
+    {
+      "relativePath": "Views/Top/LyricsEditorView.swift",
+      "coveredLines": 0,
+      "executableLines": 301,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Settings/LEDSettingsControls.swift",
+      "coveredLines": 0,
+      "executableLines": 290,
+      "lineCoverage": 0
+    },
+    {
+      "relativePath": "Views/Top/DetailAreaView+Actions.swift",
+      "coveredLines": 111,
+      "executableLines": 396,
+      "lineCoverage": 0.2803030303030303
+    },
+    {
+      "relativePath": "Views/Bottom/AdaptiveBottomControlsView.swift",
+      "coveredLines": 0,
+      "executableLines": 283,
+      "lineCoverage": 0
+    }
+  ],
+  "sourceFilesAbsentFromReport": [
+    "Support/DockIcon.swift",
+    "Support/SettingsSheetPrewarmer.swift",
+    "Support/TextEditingKeyRouting.swift",
+    "ViewModels/PlayerPlaybackControlling.swift",
+    "Views/Top/ArtworkPreviewWindow.swift",
+    "Views/Top/FocusOnTapModifier.swift",
+    "Views/Top/MediaListTableInput.swift"
+  ]
+}

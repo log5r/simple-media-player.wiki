@@ -1,0 +1,346 @@
+{
+  "base": "269937a56e0045681806f3da5ce6fd5f857012ec",
+  "branch": "codex/test-coverage-hardening",
+  "files": [
+    {
+      "path": ".github/workflows/swift.yml",
+      "sha256": "679f2354c1511d5ea21180dc42b6b48df9dc7cb4c637f2984716a546a2a62bfc"
+    },
+    {
+      "path": "SimpleMediaPlayer/Models/LibraryListProjection.swift",
+      "sha256": "99f8a73ed05b4576a5bb1dca783530882289323a97eec6d1e336614aa4915860"
+    },
+    {
+      "path": "SimpleMediaPlayer/Models/PlaylistAddCandidateProjection.swift",
+      "sha256": "f9513ab15fa237fbcb9a66edb1511e6d498452f63ae7055be78ed93833ddcfb1"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/AudioEngineService+Playback.swift",
+      "sha256": "c7e5e87f1e25573843b096ed8dcf756fc5bc4bf34396a047a3f2d14713b98f28"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/AudioEngineService+Processing.swift",
+      "sha256": "29438c9969a4c7ca325cdb56c23eefcbfe63196968282083f61fa48e543c9f24"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/AudioEngineService+Transport.swift",
+      "sha256": "8f1fe816963a1f037b81e10845ff9170d632f6e2f6d9d978fac8bdad85764362"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/AudioEngineService.swift",
+      "sha256": "890dcd7d36e4ada99d940e86c45acd25a09f4a23d2066c811120ff431a6e5837"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/ExtendedAudioSource.swift",
+      "sha256": "f9f57c91a10a97b69b2901d07f08f0edb1034b78c456eb42f2d0ef3f7a6a87c2"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/FFmpegAudioBridge.h",
+      "sha256": "1c8afc84b9b1a996f1eee58b2c913969909d24608349da30d3d72fbffd5b7b20"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/FFmpegAudioBridge.m",
+      "sha256": "9067ad9ab22b8cec73496065ad4f6b7b805ddc394fb4ad18aa83e61aa76e29d2"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/ID3TagWriter+Frames.swift",
+      "sha256": "2f5d6c3ff461df0ab7a9a3e1009e0dd63e0429a242af1b03355de6f7eda58345"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/ID3TagWriter+Models.swift",
+      "sha256": "a1fd6627e41fc622ae75bab7a53097ca83408515ebd2413c7f3fa5b7d3835fc2"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/ID3TagWriter+Reading.swift",
+      "sha256": "d9021e8eddf175bf058f3a7e1b277e2f1d20fb5b082933865dcc041aa4fb0569"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/ID3TagWriter.swift",
+      "sha256": "8e7db39e532359eb3458443cc0f05831d5acf8759d38b5a4df7ed02d1c138bcb"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/LibraryService+Import.swift",
+      "sha256": "bfc0129796e41bd456a002d4f31e8def48f1b12519c4f88acecc919280f2019e"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/LibraryService+ImportSources.swift",
+      "sha256": "4c97c268d23576d0952ab2d5cf431c3d15466b43635ad353df95c3b64a8a4a1d"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/LibraryService+MetadataEditing.swift",
+      "sha256": "700a2629919d6dc370c1704120292b3b439c2855b1f25779f4d70165c49ba15e"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/LibraryService+MetadataReading.swift",
+      "sha256": "e430565785ee4a59393babb0196de7e2d6185d69af71ab8a0322bc49931db67b"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/LibraryService.swift",
+      "sha256": "3a83a77d7796047de1a0041cad288642a815362914a3f5c88e9e8ae3c1e7032d"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/MediaInfoInspector+Tracks.swift",
+      "sha256": "21b0e27f77d4396e8f3a4548ba204db70ca70272f80275f06957847215f2ac95"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/MediaInfoInspector.swift",
+      "sha256": "78e34969c6b39b4a676a076b9bb46c7b4d15fd8c4b9803c154408641d4c72b9e"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/MusicAnalysisService.swift",
+      "sha256": "2d2994a7795f6c114f6ca22cf509b7b705f574f5bc1a1f27081f0e041f32a69b"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/MusicLibraryAccess.swift",
+      "sha256": "3495bea29980dc3d1e0499a51d63654bcfed5dc0012827b317bf611907752224"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/MusicLibraryTrackExporter.swift",
+      "sha256": "4f350d498bff74468f9058cca01e60905f13e622a1752c85a577ec1998485778"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/OggMetadataWriter.swift",
+      "sha256": "105f82c06503cce83c874b26602697f5258fd43a5e065282c2bf7c1846a36e17"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/PlaybackAudioSession.swift",
+      "sha256": "cfde596c426f1fdacffd4a174bd00ca39440fadf2bd1d9fdfe652880f39eac14"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/TransformedTrackExporter.swift",
+      "sha256": "b1e4181ec226e90d05cab093905ffc18cf7b29d48c6a82359c45b8d4b69a3bf6"
+    },
+    {
+      "path": "SimpleMediaPlayer/Services/WAVMetadataWriter.swift",
+      "sha256": "2bcd70d8bb401173a16bd4ace93b2a16caaa1152abb3af403cb6d865dd95038b"
+    },
+    {
+      "path": "SimpleMediaPlayer/Support/AppMenuCommands.swift",
+      "sha256": "c57beaed778d72dc519c5f3ad51f1921084c148483176575f29108ee93f70c79"
+    },
+    {
+      "path": "SimpleMediaPlayer/ViewModels/PlayerPlaybackControlling.swift",
+      "sha256": "a54a93cb592aa6c8b1a3bfef703ddd3b90d3dc2a7f65220b0ba737838c15be76"
+    },
+    {
+      "path": "SimpleMediaPlayer/ViewModels/PlayerViewModel+AudioSession.swift",
+      "sha256": "537be8589d50f63f69ae37fc32acf1027aa5b7ba04be41a527b81ecedfa5c1fc"
+    },
+    {
+      "path": "SimpleMediaPlayer/ViewModels/PlayerViewModel+Capabilities.swift",
+      "sha256": "60aa2be17ef20662a57642e7470b0245158202952d5e03f70a1a3256f4437e74"
+    },
+    {
+      "path": "SimpleMediaPlayer/ViewModels/PlayerViewModel+Settings.swift",
+      "sha256": "9e2d7d448aa60cb8286709500ac095b1c9a460dd18e7774323250699d83cdc14"
+    },
+    {
+      "path": "SimpleMediaPlayer/ViewModels/PlayerViewModel+Visualization.swift",
+      "sha256": "d807c911194d87bc48f5589a9b77e3943b1b856dd06f4c1778779229d20df2f3"
+    },
+    {
+      "path": "SimpleMediaPlayer/ViewModels/PlayerViewModel.swift",
+      "sha256": "1b1ed82adbd88fd63349ffc7caa507759c74f6f31186e7c96bc0963f6b791a9c"
+    },
+    {
+      "path": "SimpleMediaPlayer/Views/Bottom/IPhoneLEDDock.swift",
+      "sha256": "92e114d7a56d7ae2186c2612a280378ab1c7ffca81906183b8df269ff280cf90"
+    },
+    {
+      "path": "SimpleMediaPlayer/Views/Bottom/IPhoneTransportControls.swift",
+      "sha256": "459f03da5ea9222bcf53b1b208ce21cb45933e391ea3664bc0cea0fc3429cbfd"
+    },
+    {
+      "path": "SimpleMediaPlayer/Views/Bottom/TransportButtonsView.swift",
+      "sha256": "becdc5d63c187864a52f4e58c685e78f708535eb2b0dec4b639de03ab5ea3ffd"
+    },
+    {
+      "path": "SimpleMediaPlayer/Views/Bottom/VisualizerHostView.swift",
+      "sha256": "fc8cbf58971bac8f9781e5436e00f708bbf33bf801c2881a42d12ca5597b2275"
+    },
+    {
+      "path": "SimpleMediaPlayer/Views/Top/VideoAreaView.swift",
+      "sha256": "5c854fb19887e4ddc2e3dce93e46461359a2263478582bb84324bf8e67848c3f"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/AdditionalAudioMetadataReviewTests.swift",
+      "sha256": "93873d7cb1da5af77be493f39d8345dc9e37f95db860bcce0ba63fc9f6745cab"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/AdditionalAudioMetadataTests.swift",
+      "sha256": "5f4a78f75a740127ae52e7822ba3bfa6be11785fd38badf700d8fc850d5bd4e3"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/AudioEngineFinishNotificationTests.swift",
+      "sha256": "72f89582c4a65bfe646c9bc18cbb09153cbc52953a7e8f18858ec45339d77366"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/AudioFileEncodingTests.swift",
+      "sha256": "afcb1c925b63463ba98007d63cd2e71362690a8ae3f3485e62cafdb464167f19"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/BookmarkResolutionRecorderTests.swift",
+      "sha256": "d46e0e1b1d5d2205eafe186bf2aaa6a86ab0380622c6032cc963b88cf571785c"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/CompactLibraryCommandDestinationTests.swift",
+      "sha256": "b3c7bf33dbfa7abaa50be4fa495fd1e7ae5a836b88f3784cf86ae64694a8211c"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/DetailAreaCommandTests.swift",
+      "sha256": "a08eee24230f771ff95006cd9fca29e919d83531ccc6c64c0c29256e9fc620ac"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/ExportPlanPreparationTests.swift",
+      "sha256": "b23d706b75bdd78db1ba002e3a75c9ed082b760552e72d34c3e8473859633bc9"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/ExtendedAudioDecodeCancellationTests.swift",
+      "sha256": "79288451a68515b3fd9919954df4732c3bcaa67d04dafd20e7ff9c34c6dcb45e"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/ExtendedAudioImportPlaybackTests.swift",
+      "sha256": "99811d3e2a598bcf8bfad997e33f002fad7f99a3a8add4bcf1b66143a9131c3f"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/ExtendedAudioSignalTestSupport.swift",
+      "sha256": "fc5fe6eaba621560a85ce28f52ab28faca0e884fe8a79fbb0bbf57a9294e358e"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/ExtendedAudioSignalTests.swift",
+      "sha256": "d27a2863398400fdc1a0e8d2a85051bcfaa1623dac0c232aa2a6a35cf0b379e4"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/ExtendedAudioSourceTests.swift",
+      "sha256": "fbd861a2d543522bf308ca4a0449557a019c93a1e27dadc50b7a6b246120d24f"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/Fixtures/README.md",
+      "sha256": "c6182efb6c320dd348f9a377ac217bf12c8db8220608def598f4cc3a82329687"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/Fixtures/extended-test-ape-reference.wav",
+      "sha256": "44f980f96036fe9cc0bac5df75610cbd1490043e648b4f1d91764523444669fb"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/Fixtures/known-stereo-wma-reference.wav",
+      "sha256": "ee2a009146f23fab3e35bb074c17e73f48952489f76cb57cf62c7f3712d0d4b9"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/Fixtures/known-stereo.mpc",
+      "sha256": "fa5859ae1f15134d28a08b23d9719b69953eb954f380f938e4e69d42677f8675"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/Fixtures/known-stereo.wma",
+      "sha256": "0329ec0eae75e14afc74774438a1f13406bc698df82421672a7c3b341491387f"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/ImportRegistrationGate.swift",
+      "sha256": "e8650ec97a05a8820a4c4ef9f70ba719be2378f73f511389ea40b71ac1671c4a"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/LibraryBookmarkResolutionTests.swift",
+      "sha256": "3ee7a12f57c2d5298104b468365427b08a167656b54ed73fb7600fd6e6936146"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/LibraryBookmarkTestSupport.swift",
+      "sha256": "639ae8a587c04e4f15deda72f9ca8cdd5fb6905dc2dc49456bd81f15afdb0fb8"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/LibraryFileRemovalTests.swift",
+      "sha256": "812edbf6faf7121747beb698b6dab0801e074ba21f462b1a52e561e9dbbcece8"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/LibraryListProjectionTestSupport.swift",
+      "sha256": "b98087089d03ddc661ccb50135ea9d80d58d292c5f0502eb29c211a041e54b0c"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/LibraryListProjectionTests.swift",
+      "sha256": "54e692a1e83c1c4faa4580ff14d3130bc8bf3ae1617cfea6891fc51f37e39905"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/MediaImportDeduplicationTests.swift",
+      "sha256": "511c98d851e7b6786e987312d128bfd2bb6f6cebbe04dd2124a55d10b89e867e"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/MediaListRowValueTests.swift",
+      "sha256": "9806a494ef771c9a2da5fa693dae1da7f8053bfd2c3fdd23a7052bbc1cdb30e4"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/MetadataWriteInvalidationTests.swift",
+      "sha256": "3fdcc97fd7186eaa3d1c7526c63a36ff913e52687e6896df1e90f11d8bd99153"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/MusicAnalysisCacheTests.swift",
+      "sha256": "07c1461e95811d493226e305100e1cd5c61a5f562e0ee578c27407fff3a46da9"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/MusicAnalysisConversionTests.swift",
+      "sha256": "e546e34a7bf4e59444c42389fe14558b4f153d801a5b9d034d5c929a7e56df9d"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/MusicAnalysisDeferralTests.swift",
+      "sha256": "b1ab49dd9d827a3e91accbfdf05f8cb26fb5baa0cef714d359f3c7cf657559e6"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/MusicAnalysisStoreRaceTests.swift",
+      "sha256": "b0127bcd3547ec9143b7213fb3f7abb3a41e6efcec7696f6462061a74aa95339"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/MusicAnalysisTests.swift",
+      "sha256": "414e7a3682d473433e85642b38d21d1f2237010cba49d6c25521d89db2a4f13f"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/MusicLibraryAccessTests.swift",
+      "sha256": "ec783942ba5cac15d0eb85319dfdbdebb9e80acf8f369acedb400d1b99e25318"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/MusicLibraryTrackExporterLifecycleTests.swift",
+      "sha256": "6daae2d9615be137eac3cc7092c9cd6304878082fce216784dc3be7529fb84c1"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/MusicLibraryTrackExporterTests.swift",
+      "sha256": "3f46d18eab69cb977514257c277374e04b5c5d8ebff78a1b71eb38e850b204e1"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/PlaybackAudioSessionTests.swift",
+      "sha256": "556b6820ee526809013c0eeae18c6b25b91ede184e37bb5fc47eb24386c78a20"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/PlaybackClockObservationTests.swift",
+      "sha256": "adbf41cdf209c061360c26cca349c6186d03e259fe895153e10bc5b6c0e5a547"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/PlaybackTestSupport.swift",
+      "sha256": "2db61f69448167920671e5278fb13ec4471e0c0a8831d52c566402580115b02c"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/PlayerPlaybackGenerationTests.swift",
+      "sha256": "c517f25bbad5b88c85551580dc8804ca917419ed715290aca77b72d848be508b"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/PlaylistAddCandidateProjectionTests.swift",
+      "sha256": "8e060e8369d526667b3c7e6e2384cd8ca38feec8071fd99acb430e1a2dd2e83b"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/TrackSwitchPreparationTests.swift",
+      "sha256": "b165e7add9f1dadf11ed84efcd2b269f758f6cd92f6647d50acba89bdcce9053"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/VisualizationSuppressionTests.swift",
+      "sha256": "d1e561690884f7527280abf7989d263f4028966948b42cb6dc4e172b6f0c61c2"
+    },
+    {
+      "path": "SimpleMediaPlayerTests/VisualizerHostLifecycleTests.swift",
+      "sha256": "336f4520f46b31b45cb7334325e85401a3642c46be3c1035d34c16e78db32195"
+    },
+    {
+      "path": "scripts/ci-xcodebuild.sh",
+      "sha256": "65b5e000404352dfa06e7aaa6a03d768ca61c6d383434814750b2fbd3664a930"
+    },
+    {
+      "path": "scripts/select-ios-test-device.py",
+      "sha256": "4ca6a18fcc06ffe496ef74eea8d77bde4f0e02e24dc30bcd394b713c4a1e9521"
+    }
+  ]
+}
