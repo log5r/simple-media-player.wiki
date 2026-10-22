@@ -2,7 +2,7 @@
 
 指摘した競合・キャンセルのテストを強化し、iOS Simulatorの単体テストをCIへ追加した。修正後の全単体テストはmacOSとiOS Simulatorの両方で成功した。追加したPCM比較テストでWavPackのキャッシュ生成時の不具合も再現できたため、併せて修正した。
 
-対象はローカルブランチ `codex/test-coverage-hardening` の未コミット変更。比較元は [`269937a`](https://github.com/log5r/simple-media-player/commit/269937a56e0045681806f3da5ce6fd5f857012ec) で、測定時の変更ファイルとSHA-256を[ソース一覧](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/audits/test-hardening-2026-10-23/source-manifest.json)に記録した。アプリの変更はGitHubへpushしておらず、GitHub Actions上の実行は未確認。iOSではローカルでCIと同じ `build-for-testing` → `test-without-building` を実行した。
+ローカル測定のソースは [`9a884ef`](https://github.com/log5r/simple-media-player/commit/9a884ef2ba45c85582b0e199bad9824ca2c086f4) としてコミットし、[PR #107](https://github.com/log5r/simple-media-player/pull/107)へpushした。比較元は [`269937a`](https://github.com/log5r/simple-media-player/commit/269937a56e0045681806f3da5ce6fd5f857012ec)。測定時の変更ファイルとSHA-256は[ソース一覧](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/audits/test-hardening-2026-10-23/source-manifest.json)に記録した。後続の [`2af4f88`](https://github.com/log5r/simple-media-player/commit/2af4f888747590b3ed153801c1fcf8002ac38b55) はCI設定だけの修正で、アプリとテストのコードは変わっていない。iOSではローカルでもCIと同じ `build-for-testing` → `test-without-building` を実行した。
 
 | 実行先 | 変更前の成功ケース | 変更後の成功ケース | 失敗／スキップ | アプリ行カバレッジ（変更前 → 変更後） |
 | --- | ---: | ---: | --- | --- |
@@ -54,13 +54,26 @@ WMAの周波数検査は、圧縮波形に影響されるゼロ交差推定か�
 
 macOSの同じ最終実行について、LLVMでC／Objective-C++の分岐も再集計した。`FFmpegAudioBridge.m` は107/186（57.53%）から123/200（61.50%）、`PitchShiftAudioUnit.mm` は52/92（56.52%）から52/92（56.52%）だった。前者は分母も増えている。これはSwiftの分岐率を示す値ではない。[分岐集計JSON](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/audits/test-hardening-2026-10-23/branch-coverage-summary.json)と、ローカルの `branch-audit/` に手順を保存した。最終実行のプロファイルと、変更のないC／Objective-C++のオブジェクトを使ったが、プロファイルにbinary IDがないためUUID照合は行えていない。
 
+**音量測定テストのCI待機条件**
+
+初回CIでは `measurementDoesNotBlockPlaybackControlQueue` が5秒でタイムアウトした。以前のテストは測定開始とキャンセル完了の待機が同じメッセージであり、保存済み結果だけではどちらの待機かを確定できない。そこで、測定開始の待機（30秒）と制御キュー応答の待機（1秒）を分離し、各段階を失敗メッセージへ含めた。スタブ自身の非常停止期限（60秒）はテスト側の待機期限より長くし、途中の自動終了を応答性の成功と誤認しないようにした。完了・失敗・解放のテストと共通fixtureは別ファイルに分け、lintのベースラインは追加していない。
+
+測定を制御キューへ同期実行する一時変更では、setup応答の検査が1.003秒で失敗した。変更を復元した後はmacOSとiOS 27.1の対象スイートがそれぞれ11メソッドすべて成功した。負例ログは `.build-logs/loudness-negative-mutation-20261023-034342-81534.log`、正常系は `.build-logs/loudness-restored-macos-20261023-034539-83184.log` と `.build-logs/ios27.1-loudness-final-20261023-034545-83427.log`。これらのテスト改善とiOS 27.1へのCI固定は [`4ab8a78`](https://github.com/log5r/simple-media-player/commit/4ab8a7844ea8c698d3af9eaf1aea19dd874a99b9) に含まれる。上記のカバレッジ表は、その前のローカル全件実行の測定値である。
+
 **CI・lint・実行時警告**
 
-CI runnerにはXcode 27.1以降と `xcsift` が必要で、開始時に検査する。CIは利用可能なiPhone Simulatorを選び、iOSのテストをビルドして実行する。macOSとiOSは別のDerivedDataを使う。全 `xcodebuild` は `scripts/ci-xcodebuild.sh` 経由で、`pipefail`、実行ごとに異なる全ログ、`xcsift -f toon -w` を適用する。CIでは結果バンドル・ログ・カバレッジを成果物として保存する。ラッパーはビルド失敗と整形処理の失敗の両方を終了コードへ反映することも確認した。
+[GitHub Actions #201](https://github.com/log5r/simple-media-player/actions/runs/39834345972) は先頭コミット `4ab8a78` で全体が成功した。macOSの914メソッド、iOS 27.1 / iPhone Duoの902メソッドが成功し、引数展開後はmacOS 1,493ケース、iOS 1,469ケースで、失敗・スキップはいずれも0だった。SwiftLint、カバレッジ出力、結果バンドルのアップロードも成功した。PR実行ではarm64を検証し、定期実行だけで使うx86_64ビルドと失敗時専用の診断スイートは仕様どおりスキップされた。[CI集計JSON](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/audits/test-hardening-2026-10-23/ci-run-201-summary.json)にも実行環境と件数を保存した。成果物 `ci-logs-coverage-test-results`（ID `12452825142`）は14日間保存される。
+
+CIのログではXcode 27.1 / 27A9275、iOS Simulator SDK 27.1、iOS 27.1ランタイムのbuild `24A94232` と対応端末 `iPhone Duo` を確認した。アプリ名は `Xcode_27.1_Release_Candidate.app` だが、ビルド番号は[Appleの正式リリース](https://developer.apple.com/news/releases/?id=10152026a)と同じである。ランタイムは導入・端末選択後に明示的に起動し、その成功をテスト実行の条件にした。iOSのテスト本体は76.457秒だった一方、ステップ全体は約12分かかっており、本体時間とステップ全体に差がある。この時間差の原因は未確定である。
+
+
+CIはXcode 27.1正式版のビルド27A9275とiOS 27.1 SDKを明示して選択する。`xcsift` は[公式リリース1.5.2](https://github.com/ldomaradzki/xcsift/releases/tag/v1.5.2)のmacOS arm64バイナリを一時ディレクトリへ導入し、固定SHA-256とバージョンを確認してからビルドする。iOS 27.1ランタイムが未導入なら `xcodebuild -downloadPlatform iOS -buildVersion 27.1 -architectureVariant arm64` で導入する。そのランタイムが対応するiPhoneの型から端末を作成し、起動完了を待ってテストする。iOS 27.0は代用しない。ランタイム選択の5件のPythonテストもCIで実行する。macOSとiOSは別のDerivedDataを使う。全 `xcodebuild` は `scripts/ci-xcodebuild.sh` 経由で、`pipefail`、実行ごとに異なる全ログ、`xcsift -f toon -w` を適用する。CIでは結果バンドル・ログ・カバレッジを成果物として保存する。`include-hidden-files: true` を指定し、明示した `.build-logs/` 配下も保存する。ラッパーはビルド失敗と整形処理の失敗の両方を終了コードへ反映することも確認した。
 
 `./scripts/lint.sh --strict --quiet --reporter json` は0件で成功した。以前の37件を含めて解消し、ベースラインは変更していない。長い型やファイルは既存の責務に沿って分割した。SwiftLintとは別に、非推奨APIやSwift 5のテストに対するConcurrency診断などのビルド警告が残る。警告の件数は増分ビルドで変わるため、変更前との削減率比較には使わない。
 
-実行時警告はmacOS 6→2件、iOS 154→3件だった。残ったものは優先度の異なるスレッド間の待機に関する警告であり、今回解消したとは扱わない。未配置Viewの環境値参照警告と、以前iOSで147件あった同期音声セッション呼び出しの警告は、最終実行では0件だった。
+ローカル全件測定の実行時警告はmacOS 6→2件、iOS 154→3件だった。残ったものは優先度の異なるスレッド間の待機に関する警告であり、今回解消したとは扱わない。未配置Viewの環境値参照警告と、以前iOSで147件あった同期音声セッション呼び出しの警告は、最終実行では0件だった。
+
+CI #201の実行時警告はmacOS 31件、iOS 3件で、ローカル測定と件数は異なる。全件成功は、優先度逆転の警告が解消されたことを意味しない。
 
 **再現・保存先と未検証範囲**
 

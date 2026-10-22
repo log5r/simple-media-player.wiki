@@ -1,0 +1,36 @@
+{
+  "commit": "4ab8a7844ea8c698d3af9eaf1aea19dd874a99b9",
+  "workflow_run": 201,
+  "workflow_run_id": 39834345972,
+  "url": "https://github.com/log5r/simple-media-player/actions/runs/39834345972",
+  "conclusion": "success",
+  "xcode_version": "27.1",
+  "xcode_build": "27A9275",
+  "ios_simulator_sdk": "27.1",
+  "artifact_id": 12452825142,
+  "artifact_retention_days": 14,
+  "platforms": {
+    "macos": {
+      "os_version": "27.0.1",
+      "os_build": "26A434",
+      "model": "Virtual Machine",
+      "architecture": "arm64",
+      "methods_passed": 914,
+      "cases_passed": 1493,
+      "failed": 0,
+      "skipped": 0,
+      "runtime_warning_count": 31
+    },
+    "ios": {
+      "os_version": "27.1",
+      "os_build": "24A94232",
+      "model": "iPhone",
+      "architecture": "arm64",
+      "methods_passed": 902,
+      "cases_passed": 1469,
+      "failed": 0,
+      "skipped": 0,
+      "runtime_warning_count": 3
+    }
+  }
+}
