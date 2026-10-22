@@ -49,4 +49,4 @@
 
 - [大規模ライブラリの候補検索と名前入力の実測](https://github.com/log5r/simple-media-player/wiki/Large-Library-Input-Performance)
 
-- [Swift と Objective-C の性能調査・全360ファイル判定](Swift-Objective-C-Performance-Audit-2026-10-22)
+- [Swift と Objective-C の性能調査](Swift-Objective-C-Performance-Audit-2026-10-22)

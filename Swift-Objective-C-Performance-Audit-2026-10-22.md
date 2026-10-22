@@ -2,7 +2,7 @@
 
 Git 管理下の Swift **360 ファイル**を調査した。現在のコードから、**Objective-C へ全面移植すれば性能を維持・向上できる可能性が高い、と判断できるファイルはない**。限定的に比較するなら、動画の音声コールバックと EQ を、C/C++ の小さな処理部として分離する案が候補になる。これは同じ処理を Objective-C のオブジェクトへ書き換える案とは区別する。
 
-対象コミットは `269937a56e0045681806f3da5ce6fd5f857012ec`。アプリ本体202、単体テスト121、UIテスト35、開発スクリプト2。ビルド生成物、依存パッケージのチェックアウト、Git 管理外の `tmp/` は対象外とし、通常の `rg --files -g '*.swift'` と Git の一覧に差がないことを確認した。[全360ファイルの個別判定と根拠位置](Swift-Objective-C-Performance-File-Inventory-2026-10-22)を別ページに記録した。
+対象コミットは `269937a56e0045681806f3da5ce6fd5f857012ec`。アプリ本体202、単体テスト121、UIテスト35、開発スクリプト2。ビルド生成物、依存パッケージのチェックアウト、Git 管理外の `tmp/` は対象外とし、通常の `rg --files -g '*.swift'` と Git の一覧に差がないことを確認した。
 
 アプリ本体とスクリプトは実装を確認し、通常テストは宣言・アサーション・処理内容の横断確認、音声・並行処理・描画・応答性に関するテストは本文を詳しく確認した。候補については呼び出し元、処理を実行するキュー、データの寿命、既存対策も照合した。今回の調査は静的評価であり、性能比較、Instruments 記録、実機計測は実行していない。アプリのソース変更、ビルド、lint、テストの再実行も行っていない。
 
@@ -45,7 +45,7 @@ Apple の現行 SDK の `MTAudioProcessingTap.h` は、process がリアルタ�
 
 **通常音声 tap と動画の process callback は同一視しない。** [AudioEngineService.swift](https://github.com/log5r/simple-media-player/blob/269937a56e0045681806f3da5ce6fd5f857012ec/SimpleMediaPlayer/Services/AudioEngineService.swift#L818) の `AVAudioNodeTapBlock` について、[Apple の資料](https://developer.apple.com/documentation/avfaudio/avaudionodetapblock)が示すのはメイン以外のスレッドで呼ばれる可能性であり、今回確認した資料から `MTAudioProcessingTapProcessCallback` と同じ render thread・同じ締切を持つとは判断できない。コード上の `bufferSize: 512` も実際に渡されるフレーム数の保証として使わない。ロックや確保の存在だけで可聴音切れの原因と断定せず、callback の実測と出力への影響を対応付ける。
 
-上表以外の計測候補も、全件一覧に理由と操作条件を記載した。例えば LED は静的 path・ラベル・フォントをキャッシュし、VU は針と文字盤を分離し、マーキーは停止・待機・Reduce Motion 時の更新を抑制している。これらを Objective-C の AppKit/UIKit 画面へ全面的に作り直すことは、言語の変更に加えて描画構造の変更となる。Swift から同じ AppKit/UIKit/Core Graphics API を使う案と比較する必要がある。
+LED は静的 path・ラベル・フォントをキャッシュし、VU は針と文字盤を分離し、マーキーは停止・待機・Reduce Motion 時の更新を抑制している。これらを Objective-C の AppKit/UIKit 画面へ全面的に作り直すことは、言語の変更に加えて描画構造の変更となる。Swift から同じ AppKit/UIKit/Core Graphics API を使う案と比較する必要がある。
 
 ## 移植による利益を見込めない主な理由
 
