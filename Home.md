@@ -54,3 +54,5 @@
 
 - [ユニットテスト精査とコードカバレッジ（2026-10-23）](Unit-Test-Audit-and-Coverage-2026-10-23)
 - [テスト強化とカバレッジ再計測（2026-10-23）](Test-Hardening-and-Coverage-2026-10-23)
+
+- [UI テストの端末ごとの保証範囲と要素の探し方](UI-Test-Device-Coverage)
