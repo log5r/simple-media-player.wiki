@@ -760,3 +760,36 @@ issue の「一覧は横にスクロールしない」は再現しなかった�
 
 - iPhone（Duo 以外）の広いレイアウトの横向き、Book 姿勢、Closed 横向き、実機は確認していない。
 - 33 曲の一覧を開いた直後、1行目が固定の列ヘッダー（44 pt）の下に入っていた（縦向きは y = 134 pt でヘッダーと同じ位置、横向きは y = 82 pt）。3 曲では起きない。今回の差分はスクロール位置の処理を変えていない。
+
+## Closed のイコライザーのシートと Command+Option+E（2026年11月21日、#123）
+
+[#123](https://github.com/log5r/simple-media-player/issues/123) の対応（PR [#147](https://github.com/log5r/simple-media-player/pull/147)）。比較元は `c4a9c0e`。Xcode 27.2、iPhone Duo Simulator（iOS 27.1）の Closed（466 × 678 pt）で、一時的な UI テストを使って確かめた。
+
+### 確認した結果
+
+| 操作 | 修正前 | 修正後 |
+|---|---|---|
+| ライブラリで Command+Option+E | `IOSLibraryPresentations` のイコライザーのシートが開く。Close はナビゲーションバーの中にあり、ツールバーは横のバー | 同じ |
+| デッキの EQ ランプ | 「Playback Adjustments」のシート（`IPhoneAdjustmentView`、`.medium`）が開き、イコライザーはスクロールした先にある。ツールバーは横のバー | 同じ |
+| デッキで Command+Option+E | 何も起きない | デッキのイコライザーのシートを開閉する。ツールバーは横のバー |
+
+10月14日に記録した「Closed のデッキからイコライザーのシートを開けない」は再現しなかった。デッキの EQ ランプは、イコライザー専用のシートではなく再生の調整のシートを開く作りである。
+
+### 原因と変更
+
+- `CompactLibraryCommandContext` は、デッキ（`fullScreenCover`）の表示中に Command+Option+E を無効にしていた。ライブラリのシートはデッキの上に提示できないためである。デッキ専用のイコライザーのシート（`IPhoneDeckView`）は、Open の再生画面のボタンからしか開けなかった。
+- デッキのイコライザーのシートの表示状態を `LibraryBrowsingState.showsDeckEqualizer` に移し、デッキの表示中は Command+Option+E がこれを切り替えるようにした。デッキを閉じると（`fullScreenCover` の `onDismiss`）false に戻す。
+- デッキでほかの表示が出ている間に開く要求が来たら、`onChange` で false に戻して破棄する。破棄しないと、表示中のシートを閉じた後でイコライザーが勝手に開く（UI テストで確認）。
+- 子のビューが自分で開く表示（情報ページのアートワークの拡大表示、キーとスピードのポップオーバー）は、`NestedPresentationPreferenceKey`（Bool を OR で集約する PreferenceKey）でデッキへ伝える。`onPreferenceChange` は `NavigationStack` の内側で読む。
+
+### UI テストの注意
+
+- シミュレーターは、アプリを起動するたびに最初のキー入力を 1 回捨てる。起動後に 5 秒待っても、先に画面をタップしても、最初の Command+Option+E は届かなかった（各条件 2 回）。割り当てのない F19 や Escape を先に送ると、次のコマンドは届いた。`ClosedDuoEqualizerUITests` は起動後に F19 を 1 回送る。実機で同じことが起きるかは確かめていない。
+- `--ui-testing-artwork` を付けると、ライブラリの行にも `Artwork` というラベルの画像（22 pt）が並ぶ。拡大表示の画像は `app.images["Artwork"]` では区別できないため、`artworkPreviewImage` の識別子を付けた。
+- Closed のデッキでは、Space キーで再生と一時停止は切り替わらなかった（デッキの再生ボタンの表示が変わらない。2 回押して確認）。#112 と関係するかは調べていない。
+
+### 未検証の条件
+
+- デッキの表示中に Open へ開いたとき、コマンドの提供元が展開レイアウトの `DetailAreaView` に替わる。デッキのシートを閉じられない、またはライブラリ側の状態を切り替える可能性がある（[#146](https://github.com/log5r/simple-media-player/issues/146)）。
+- AirPlay の出力先の選択とツールバーのオーバーフローメニューは、SwiftUI の状態から見えないため、その表示中の要求は破棄できない。
+- イコライザーのシートでプリセット名の入力ダイアログを表示中に Command+Option+E を押すと、シートごと閉じる可能性がある。ライブラリ側のシートも同じ動作である。
