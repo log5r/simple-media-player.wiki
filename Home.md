@@ -10,6 +10,7 @@
 - [追加音声形式のデコーダーとキャッシュ](https://github.com/log5r/simple-media-player/wiki/Extended-Audio-Decoder-and-Cache)
 - [拡張音声の取り込み検証とPCMキャッシュ生成](https://github.com/log5r/simple-media-player/wiki/Extended-Audio-Cache-Import-Optimization)
 - [3000曲規模のライブラリ性能レビュー](https://github.com/log5r/simple-media-player/wiki/Large-Library-Performance-Review)
+- [大量取り込み中のライブラリ一覧の更新](Library-Import-List-Updates)
 - [性能重点のソースコードレビュー（2026-10-07）](https://github.com/log5r/simple-media-player/wiki/Performance-Code-Review-2026-10-07)
 - [再生時計の監視範囲と回帰検証](https://github.com/log5r/simple-media-player/wiki/Playback-Clock-Observation)
 - [ライブラリのアートワーク分離とメモリ使用量](https://github.com/log5r/simple-media-player/wiki/Lazy-Library-Artwork)
