@@ -1,0 +1,20 @@
+import AVFoundation
+import Foundation
+nonisolated final class BenchClock: @unchecked Sendable {
+    struct Output { let outputNode: AVAudioNode }
+    let analyzer: SpectrumAnalyzer
+    let outputProtection: Output
+    var analysisStartTime: (hostTime: UInt64, lastRenderedSample: AVAudioFramePosition?)? = (mach_absolute_time(), nil)
+    let stateLock = NSLock()
+    var displayBaseTime = 0.0
+    var displayElapsedTime = 0.0
+    var displayLatencyRemaining = 0.0
+    var displayIsPlaying = true
+    var displayRate = 1.0
+    var cachedDuration = 100.0
+    init(analyzer: SpectrumAnalyzer, outputNode: AVAudioNode) {
+        self.analyzer = analyzer
+        outputProtection = Output(outputNode: outputNode)
+    }
+__METHODS__
+}
