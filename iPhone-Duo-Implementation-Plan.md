@@ -793,3 +793,21 @@ issue の「一覧は横にスクロールしない」は再現しなかった�
 - デッキの表示中に Open へ開いたとき、コマンドの提供元が展開レイアウトの `DetailAreaView` に替わる。デッキのシートを閉じられない、またはライブラリ側の状態を切り替える可能性がある（[#146](https://github.com/log5r/simple-media-player/issues/146)）。
 - AirPlay の出力先の選択とツールバーのオーバーフローメニューは、SwiftUI の状態から見えないため、その表示中の要求は破棄できない。
 - イコライザーのシートでプリセット名の入力ダイアログを表示中に Command+Option+E を押すと、シートごと閉じる可能性がある。ライブラリ側のシートも同じ動作である。
+
+## 2026-11-24　縦向きの再生画面に Space を送る
+
+[Issue #112](https://github.com/log5r/simple-media-player/issues/112) で報告された失敗を、Xcode 27.2（27B52）、iOS 27.2 の Duo Simulator の Open 縦向きで再現した。XCTest の `app.typeKey(.space, modifierFlags: [])` を送っても、再生中の曲は一時停止しなかった。起動後に割り当てのない F19 を先に送っても同じだった。新規作成した同じランタイムの Duo でも再現した。
+
+テスト用に `UIApplication.sendEvent(_:)` へ渡る `UIPressesEvent` を記録すると、XCTest からの Command＋M と Command＋右矢印はアプリに届き、ミュートと曲送りができた。XCTest からの Space に対応する押下は記録されなかった。Device Hub に縦向きの再生画面を表示して「Capture Keyboard」を有効にし、Space を送ると、キーコード 44、文字 U+0020、修飾キーなしの押下と解放が記録された。1回目で一時停止し、2回目で同じ曲が再開した。iPad Pro 13-inch (M5) の compact 表示では、既存の XCTest からの Space で一時停止と再開ができた。
+
+| Duo 縦向きでの確認 | 結果 |
+| --- | --- |
+| Open・シーンの再生コマンド有効 | 同じ曲の一時停止・再開を確認、UI テスト成功 |
+| Book・シーンの再生コマンド有効 | 折り目が active の状態で同じ曲の一時停止・再開を確認、UI テスト成功 |
+| Open・`focusedSceneValue(\.allowsDirectPlaybackCommands, true)` を一時的に削除 | Device Hub から Space を送っても再生が続き、テストが一時停止の待機で失敗。提供元を戻すと成功 |
+
+[PR #153](https://github.com/log5r/simple-media-player/pull/153) の Space テストは、Device Hub の Open または Book 縦向きで実行する。`TEST_RUNNER_DUO_INTERACTIVE_KEYBOARD_TESTS=1` を xcodebuild の環境に指定し、`-parallel-testing-enabled NO` で姿勢を選んだ端末を使う。縦向きの再生画面が見えていることを確かめて「Capture Keyboard」を有効にし、ログの `DuoKeyboardStep Press Space for paused` と `DuoKeyboardStep Press Space for playing` でそれぞれ Space を1回押す。対話入力を指定しない Simulator 実行では、この手入力のケースを理由付きでスキップする。
+
+切り分けに使った XCTest からの Command＋右矢印は、Open では曲送りが成功したが、Book で繰り返すと次の曲に移らなかった。Book の Space の検証には Device Hub からの入力を用いた。
+
+この記録の対象は Simulator の内側画面である。Closed のデッキで報告された症状と、実機のハードウェアキーボードは今回検証していない。
