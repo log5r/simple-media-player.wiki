@@ -23,6 +23,7 @@
 - [アルバム集計キャッシュと回帰検証](https://github.com/log5r/simple-media-player/wiki/Album-Aggregation-Cache)
 
 - [音声タップのPCMバッファ再利用と実測](Audio-Tap-PCM-Buffer)
+- [スペクトラム解析のメモリ確保と CPU 時間](Spectrum-FFT-Workspace)
 - [Video real-time audio tap: buffering, snapshot lifetime, and regression validation](https://github.com/log5r/simple-media-player/wiki/Video-Realtime-Audio-Tap)
 - [Video spectrum: source continuity, low-frequency resolution, and regression validation](https://github.com/log5r/simple-media-player/wiki/Video-Spectrum-Frequency-Resolution)
 
