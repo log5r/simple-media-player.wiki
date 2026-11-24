@@ -73,8 +73,24 @@ zsh では、複数の `-only-testing:` を 1 つの変数に入れて渡すと�
 
 修正後は iPhone 18 Pro の両設定と iPhone Duo の Closed 縦向きで、このテストが1件ずつ成功しました。同じタブの探し方を使う残りの compact 向け2件も、iPhone Air で成功しました。[PR #154](https://github.com/log5r/simple-media-player/pull/154)
 
+## Duo の Open 専用のブラウズテスト（#118）
+
+`DuoBrowsingUITests` のうち、アルバム・アーティスト・ジャンルをたどるテストと、プレイリストを編集するテストは、Open の内側画面で実行します。Closed では XCTest から横向きを要求しても実画面が縦向きのままなので、回転を待つ前に `duoLayoutMetrics` を読みます。iOS 27.1 以降では、通常の iPhone と Closed は `division` が空、Book は折り目が active、Open は折り目があり inactive です。iOS 27.0 にはこの API がないため、Open 専用の2件はスキップします。[Issue #118](https://github.com/log5r/simple-media-player/issues/118)
+
+Open の確認では Device Hub で対象の Duo を開き、同じ端末を `-parallel-testing-enabled NO` で指定します。`TEST_RUNNER_DUO_INTERACTIVE_ORIENTATION_TESTS=1` を設定すると、グループのテストは `DuoOrientationStep` のたびに Device Hub で回転した後の画面寸法を待ちます。結果は対象の2件の成功数とスキップ数で確認できます。
+
+2026-11-24 に Xcode 27.2（27B52）と iOS 27.2 Simulator で確認しました。修正前の Duo Closed 縦向きでは、両方とも最初の横向きへの回転を10秒待って失敗しました。修正後の結果は次のとおりです。
+
+| 端末と姿勢 | Open 専用の2件 |
+| --- | --- |
+| iPhone Duo・Closed 縦向き | 2件スキップ。同じスイートの compact 向け3件はすべて成功 |
+| iPhone 18 Pro | 2件スキップ |
+| iPhone Duo・Book 横向き | 2件スキップ |
+| iPhone Duo・Open 横向きから開始 | 2件成功、スキップ0件 |
+
+スキップ理由は3条件とも「Expanded browsing requires iPhone Duo's Open posture in Device Hub.」です。Open ではアルバム・アーティスト・ジャンルの各一覧で横→縦→横と実画面を回転し、グループ名・再生中の曲・キューが維持されることを確認しました。プレイリストでは曲の並べ替えと取り除き、プレイリスト名の変更と削除を確認しました。
+
 ## 残っていること
 
-- Open が必要なケースの、回転を待つ前のスキップ：#118
 - iPad で続けて実行したときのタイムアウト：#120
 - 全端末での全件実行：#128
