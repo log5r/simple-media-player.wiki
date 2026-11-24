@@ -63,9 +63,18 @@ zsh では、複数の `-only-testing:` を 1 つの変数に入れて渡すと�
 
 修正前、日本語 AX5 の対象2件は Duo（iOS 27.1、Closed）で失敗し、iPhone 18 Pro（iOS 27.0）で成功しました。修正後は両端末とも2件が成功しました。Duo では外側画面の縦向きを確認するテストも成功しました。[PR #149](https://github.com/log5r/simple-media-player/pull/149)
 
+## 検索後にプレイリストを並べ替えるテスト（#119）
+
+`DuoBrowsingUITests` の compact 向けのケースは、通常の iPhone と Duo の Closed で実行します。どちらも同じ検索タブとプレイリストを使います。Open や Book など特定の姿勢を前提とするケースは、対象の姿勢で検証します。[Issue #119](https://github.com/log5r/simple-media-player/issues/119)
+
+`testCompactPlaylistMovesTheDisplayedTrackAfterSearching` は「Layout Track 2」を入力して Return で検索を確定してから、`tabButton("Playlists")` でタブを選びます。プレイリストに3曲すべてが表示されていることを確かめ、2曲目を下へ移します。検索タブに戻ると検索語が残っています。検索欄をタップし、標準の「Close」ボタンで検索を終了します。検索結果が3曲に戻ったことと、プレイリストの曲順が 1 → 3 → 2 になったことを順に確認します。
+
+2026-11-24 に Xcode 27.2（27B52）、iOS 27.2 の iPhone 18 Pro 縦向きで Device Hub の「Simulate Hardware Keyboard」を切り替えました。オフでは入力時にコンテンツの高さが 778pt から 484pt になり、検索を確定すると 778pt に戻りました。オンでは入力中も 778pt でした。この環境ではオフでも修正前のテストが成功しました。#119 に記録された iOS 27.0 の失敗は再現していません。
+
+修正後は iPhone 18 Pro の両設定と iPhone Duo の Closed 縦向きで、このテストが1件ずつ成功しました。同じタブの探し方を使う残りの compact 向け2件も、iPhone Air で成功しました。[PR #154](https://github.com/log5r/simple-media-player/pull/154)
+
 ## 残っていること
 
 - Open が必要なケースの、回転を待つ前のスキップ：#118
-- ソフトウェアキーボードがタブバーを覆う件と、`Duo*UITests` を通常の iPhone で実行するか：#119
 - iPad で続けて実行したときのタイムアウト：#120
 - 全端末での全件実行：#128
