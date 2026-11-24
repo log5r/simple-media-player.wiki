@@ -115,6 +115,14 @@ Open の確認では Device Hub で対象の Duo を開き、同じ端末を `-p
 
 横向きのデッキは、Device Hub で Closed 縦向きにしてから `testOpenLandscapeDeckShowsFullAccessibilitySeekTimes` を実行します。xcodebuild に `TEST_RUNNER_DUO_INTERACTIVE_POSE_TESTS=1` と `-parallel-testing-enabled NO` を指定し、ログに `DuoPostureStep Open landscape` が出たら Open 横向きに切り替えます。展開後はライブラリと前面のデッキの両方に同じ時刻の識別子が現れるため、デッキの `duoLandscapePlayer` 内の操作部に絞って測定します。
 
+## iPhone 横向きで大きな文字の本文とシーク時刻を測る（#143）
+
+iPhone 18 Pro を横向きにし、文字サイズを AX5 にすると、歌詞ページで経過時間 `00:11` の表示幅は 26.67 pt でした。全文には 117.67 pt 必要です。時刻をスライダーの下に移して高さ 90 pt の LED 帯を省いても、縦に積んだ配置では歌詞の表示領域が 35 pt しかなく、選択中の歌詞が上下に切れました。本文と再生操作を左右に並べた配置では、歌詞の表示領域が 200 pt になり、高さ 65.7 pt の「Second lyric」がその中に収まりました。[Issue #143](https://github.com/log5r/simple-media-player/issues/143)
+
+Xcode 27.2（27B52）と iOS 27.2 Simulator での再確認には、`IPhoneDeckLayoutUITests/testLandscapeAccessibilityPagesShowFullSeekTimesAndReadableContent` を使います。歌詞・情報・次に再生の各ページで、経過時間の表示幅は 118 pt、残り時間は 137 pt あり、AX5 のフォントで全文を描くのに足りました。シーク後は選択された歌詞が表示領域内に収まり、情報はスクロールでき、キューから曲を再生できました。キューの曲名は、半幅の列に `Layout Track 1` を2行で表示できることも確認します。ページを切り替えるメニュー自体も AX5 ではスクロールします。
+
+長い曲の確認には `SeekBarLayoutTests/testLongSeekTimesUseTwoRowsOnlyWhenTheyCannotShareTheColumn` を使います。実際のシークバーに `100:00` と `-110:00` を表示し、幅 360 pt では時刻が1行、180 pt では2行の高さを占めることを確認します。
+
 ## 残っていること
 
 - #120 で報告された個別の AX クエリの特定（今回の再実行では再現せず）
