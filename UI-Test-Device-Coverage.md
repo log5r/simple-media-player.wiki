@@ -100,6 +100,21 @@ Open の確認では Device Hub で対象の Duo を開き、同じ端末を `-p
 
 修正後の iPad Pro 13-inch（M5）、iOS 27.2 の全件実行でも、グループ検索の3件はすべて成功しました。全90件では24件成功、65件スキップ、1件失敗でした。失敗は compact 表示の Command+I で情報シートの「Close」を探すテストで、同じ端末で単独実行しても同じ箇所で失敗しました。
 
+## iPad と iPhone Duo のシーク時刻を測る（#144）
+
+アクセシビリティラベルからは、省略された時刻も全文を取得できます。そこで、再生中の経過時間と残り時間を AX5 の等幅数字の footnote で測り、それぞれの表示枠の幅と比較します。高さとスライダーとの位置関係、時刻同士が重ならないことも UI テストで確認します。[Issue #144](https://github.com/log5r/simple-media-player/issues/144)
+
+2026-11-24 に Xcode 27.2（27B52）と iOS 27.2 Simulator で測定しました。テストで表示した時刻の全文には、経過時間が 117.67 pt、先頭にマイナス記号が付く残り時間が 136.90 pt 必要でした。
+
+| 画面 | 修正前の経過時間の幅 | 修正後の経過時間の幅 | 修正後の残り時間の幅 |
+| --- | ---: | ---: | ---: |
+| iPad Pro 13-inch（M5）横向きのライブラリ | 26.50 pt | 118 pt | 137 pt |
+| iPhone Duo の Open 縦向きの再生画面 | 26.67 pt | 118 pt | 137 pt |
+| iPhone Duo の Book 縦向きの再生画面 | 26.67 pt | 118 pt | 137 pt |
+| iPhone Duo の Closed から Open 横向きに展開したデッキ | 26.67 pt | 118 pt | 137 pt |
+
+横向きのデッキは、Device Hub で Closed 縦向きにしてから `testOpenLandscapeDeckShowsFullAccessibilitySeekTimes` を実行します。xcodebuild に `TEST_RUNNER_DUO_INTERACTIVE_POSE_TESTS=1` と `-parallel-testing-enabled NO` を指定し、ログに `DuoPostureStep Open landscape` が出たら Open 横向きに切り替えます。展開後はライブラリと前面のデッキの両方に同じ時刻の識別子が現れるため、デッキの `duoLandscapePlayer` 内の操作部に絞って測定します。
+
 ## 残っていること
 
 - #120 で報告された個別の AX クエリの特定（今回の再実行では再現せず）
