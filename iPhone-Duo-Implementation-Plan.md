@@ -811,3 +811,46 @@ issue の「一覧は横にスクロールしない」は再現しなかった�
 切り分けに使った XCTest からの Command＋右矢印は、Open では曲送りが成功したが、Book で繰り返すと次の曲に移らなかった。Book の Space の検証には Device Hub からの入力を用いた。
 
 この記録の対象は Simulator の内側画面である。Closed のデッキで報告された症状と、実機のハードウェアキーボードは今回検証していない。
+
+## Closed 横向きのツールバーとデッキ（2026年11月28日、#121）
+
+[#121](https://github.com/log5r/simple-media-player/issues/121) の検証で、プレイリストの通常表示では Add Tracks が overflow に隠れることを再現した。Select で編集を始めると、Done と Add Tracks が同時に表示された。`visibilityPriority(.high)` は表示の優先順位を指定するため、表示を保つには不足していた。
+
+そこで、`IPhoneTrackListView` の Add Tracks の配置を `.topBarTrailing` から `.topBarPinnedTrailing` に変更した。Apple の [配置の仕様](https://developer.apple.com/documentation/swiftui/toolbaritemplacement/topbarpinnedtrailing)では、検索中に領域が足りない場合を除いて、固定した項目は overflow に移らない。API は iOS 27.0 以降で使え、本アプリの最低対応バージョンと一致する。変更先は compact のライブラリであり、展開した iPad と macOS は別のツールバーを使う。
+
+検証には Xcode 27.2（27B52）と iPhone Duo の iOS 27.1 Simulator を使い、Device Hub で Closed の横向きへ実際に回転させた。画面は 678 × 466 pt、コンテンツは 594 × 432 pt、右の安全領域は 84 pt、下は 34 pt だった。size class は compact／compact で、division は空だった。レイアウトの強制や XCTest の向き通知で姿勢を代用していない。
+
+### ツールバーの表示と操作
+
+| 画面 | 表示を確認した主要操作 | overflow の内容（実操作とコード照合） |
+| --- | --- | --- |
+| All Songs | Select の後の Done | Select、並べ替え項目、Export |
+| Layout Playlist | 修正後の Add Tracks、Select の後の Done と Add Tracks | Select、Export。修正前は Add Tracks も入っていた |
+| Search | Filters。ソフトウェアキーボード表示中も Filters から設定を開き、Done で閉じられた | Select、並べ替え項目、Export |
+| デッキの Display | Close | Save adjusted copy、Create AAC Version、Edit Information |
+| デッキの Lyrics | Close、Edit Lyrics | このページは歌詞編集のボタンに切り替わる |
+
+Add Tracks を固定した横向きのプレイリストでは、戻る・追加・overflow が並び、標準のタブバーが現在の Playlists アイコンにまとまる。このアイコンを押すとタブの選択メニューが開き、Search へ移動できた。非表示になったタブを直接タップする XCTest の操作では移動できなかったため、回帰テストも表示中のアイコンからメニューを開く。
+
+### スクロールなしのデッキ配置
+
+通常文字サイズの Display ページでは、操作部が左、LED が右に並んだ。シークの割り当ては x 16・y 156・幅 316・高さ 44 pt、LED の割り当て枠は x 348・y 82・幅 230・高さ 282 pt、ページ切り替えは x 16・y 380・幅 562・高さ 44 pt だった。割り当て上は、操作部と LED の間、LED とページ切り替えの間にそれぞれ 16 pt ある。
+
+ただし、添付画像を確認すると、描画した LED の板は幅 267.67 pt・x 329.17 pt まで広がり、隣の Next と AirPlay に少し重なっていた。`PhoneLEDContent` の時刻と補助情報の行には 233.67 pt（時刻 112 × 1.5、補助情報 57.67、間隔 8）が必要で、内側の余白 24 pt とベゼル 10 pt を加えると板の幅は 267.67 pt になる。背景を描画した後の `.frame(width: 230)` は、広がった板を中央に置いたまま外側の測定値だけを 230 pt にするため、割り当て枠の確認だけでは重なりを検出できなかった。情報の実測値も x 346.17・幅 233.67 pt で、割り当て枠からはみ出していた。
+
+修正では、デッキの時刻行に横方向の `ViewThatFits` を使い、1.5 倍の時刻が補助情報と一緒に収まらない場合に 1 倍を選ぶ。補助情報の大きさを保ったまま行に必要な幅を 177.67 pt にし、230 pt の板の内側（196 pt）へ収める。幅があるデッキの 1.5 倍と、小さい帯状の表示の 0.7 倍は維持する。
+
+回帰テストでは、外側の幅を指定する前の `phoneDeckRenderedDisplayMetrics` も測定する。最終コードでは、描画した板が割り当てと同じ x 348・y 82・幅 230・高さ 282 pt になった。情報は x 365・y 96・幅 196・高さ 254 pt、スペクトラムは x 365・y 288・幅 196・高さ 62 pt で、板の内側に収まる。板と操作部が重ならず、ミュート・音量スロット・AirPlay までスクロールなしで操作できることをテストと保存画像で確認した。
+
+### 検証結果
+
+[PR #163](https://github.com/log5r/simple-media-player/pull/163) の最終コミット `1633626` で確認した。
+
+- 修正前：Add Tracks が見つからず操作テストが失敗した（`.build-logs/issue-121-before.xcresult`）。描画した板を測る検証も、x 329.17 と割り当て x 348 の不一致で失敗した（`.build-logs/issue-121-led-overflow-before.xcresult`）。
+- Duo Closed 横向き／iOS 27.1：`ClosedDuoLandscapeUITests` の4件が skip なしで成功した。描画と配置、英語・日本語の主要操作とタブ選択メニュー、ソフトウェアキーボード表示中の Filters を確認した（`.build-logs/issue-121-duo-complete.xcresult`、全ログ `.build-logs/issue-121-duo-complete-20261128-013426-25466.log`）。
+- `./scripts/test-ios-simulator.sh`：同じ Duo で全982件が skip なしで成功した（`.build-logs/test-results/iOSUnitTests-20261128-013226-23361.xcresult`）。
+- iPhone 18 Pro／iOS 27.0：プレイリストの追加・変更・削除と横向きデッキの2件が成功した（`.build-logs/issue-121-iphone.xcresult`）。LED 修正後にも横向きデッキを再実行し、skip なしで成功した（`.build-logs/issue-121-iphone-led-final.xcresult`）。
+- macOS 向けビルド成功。既存の `NSAppleMusicUsageDescription` の警告が1件ある。`./scripts/lint.sh --quiet` と `git diff --check` も成功し、lint のベースラインは変更していない。
+- 最終画像と各領域の JSON は `.build-logs/issue-121-complete-evidence/` に保存した。割り当て枠だけを測った初期テストで成功と判断せず、実描画の測定と画像の確認を加えている。
+
+今回の対象は Closed 横向きの通常文字サイズである。Open／Book、アクセシビリティ文字サイズ、実機の AirPlay 接続は、この確認の対象に含めていない。
