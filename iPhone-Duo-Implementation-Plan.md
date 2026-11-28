@@ -904,3 +904,37 @@ Show／Hide は、実際の `FocusedValue` をメニューと同じ解決処理�
 操作を再開できた手順では、Device Hub の General にある `Send keyboard shortcuts to device` を元の ON に保ち、姿勢変更中は Capture Keyboard を OFF、デバイスへのキー入力時は ON にした。回転にはツールバーの Rotate Right または Device → Orientation メニューを使った。回転後にキーが反応しなくなった場合は、前面のイコライザーシートの空白部分をクリックし、F19 を送ってから Command+Option+E を実行した。姿勢・キー・メニューの操作は確認ファイルのゲートで区切り、操作完了後に XCTest の検査を再開して、項目・キュー・再生世代と実際の姿勢を照合する。
 
 切り分け中の Simulate Hardware Keyboard の変更は元に戻した。Device Hub の HIDManager は03:18:11に `changed to false`、03:19:47に `changed to true` を記録しており、最後の状態は変更前と同じ ON である。ゲストの `HardwareKeyboardLastSeen` は過去の認識履歴なので、現在の接続状態の根拠には使わない。Secure keyboard entry は変更していない。
+
+## Closed のアクセシビリティ（2026年11月28日、#113）
+
+[修正前のコミット `309b4ab`](https://github.com/log5r/simple-media-player/commit/309b4ab0ba6f75da7715c8b5ddb84364b60327a3) と [修正後のコミット `2a20ac4`](https://github.com/log5r/simple-media-player/commit/2a20ac4) を Xcode 27.2（27B52）でビルドし、iOS 27.1（24A94401）の iPhone Duo Simulator で確認した。Device Hub で Closed の外側画面を縦向きにした。外側画面は 466 × 678 pt、画像は 1398 × 2034 px だった。英語のアプリをダークモード、標準文字サイズで表示し、検証用の曲で操作した。
+
+設定のオン・オフは Xcode の `devicectl` で切り替え、各起動の前に読み返した。下記の `device` には起動中の Duo Simulator の UDID を指定する。2つの設定はそれぞれ単独で有効にした。検証後に初期値を復元した。
+
+```sh
+xcrun devicectl device info appearance --device "$device"
+xcrun devicectl device settings appearance --device "$device" \
+  --reduce-transparency on --reduce-motion off
+xcrun devicectl device settings appearance --device "$device" \
+  --reduce-transparency off --reduce-motion on
+```
+
+「透明度を下げる」を有効にしたライブラリでは、右側の More とタブに背景があり、ライブラリ・プレイリスト・ビデオ・検索のアイコンを判別できた。有効時と無効時の画像を同じ画面で比較した。デッキでも右側の Close、More、歌詞ページの編集ボタンを判別でき、Display と Lyrics を切り替えられた。ライブラリの比較画像は `.build-logs/issue113-transparency-compare.png`、デッキは `.build-logs/issue113-manual-evidence/Transparency-deck.png` に保存した。
+
+### 視差効果を減らす
+
+修正前は、この設定を有効にしても、デッキの `fullScreenCover` が下からせり上がった。再生中の長い曲名は設定に従って停止していた。約3秒おきに撮った3枚から同じ曲名領域を切り出すと、オンでは画素が一致し、オフでは文字が左へ移動した。時計は両方で進んだ。比較画像は `.build-logs/issue113-manual-evidence/marquee-comparison.png` に保存した。
+
+修正では、再生ドック、閉じるボタン、コンパクト表示のビデオコマンドなどが共通の `Binding` を通じてデッキの表示状態を更新する。設定が有効なときは、この Binding の `Transaction` でアニメーションを無効にする。[SwiftUI の Transaction](https://developer.apple.com/documentation/swiftui/transaction)
+
+修正後の開閉を外側画面の録画で比較した。30 fps にそろえた画像でデッキ上端を追うと、設定オンでは開くときも閉じるときも途中位置のフレームがなかった。設定オフでは開くときに11枚、閉じるときに10枚の途中フレームがあった。オフでデッキを開いてからアプリを再起動せず設定をオンにすると、閉じるときの途中フレームもなくなった。歌詞への切り替えとデッキを閉じた後の再生継続も確認した。修正後の録画は `.build-logs/issue113-fixed-deck-motion.mp4` に保存した。
+
+### VoiceOver
+
+`XCUIDevice.shared.voiceOverService` を有効にし、実際の読み上げ文字列を結果バンドルに保存した。ライブラリでは右側の More、曲名とアーティスト、再生ドックの Now Playing と曲名を確認した。「All Songs → Albums → All Songs」は次と前への移動で確認した。デッキでは「Stop → Previous Track → Pause」の順序と、Lyrics、Edit Lyrics、Close の読み上げを確認した。[Apple の XCTest VoiceOver API](https://developer.apple.com/documentation/xcuiautomation/xcuivoiceoverservice)
+
+読み上げを確認したコントロールをその位置でダブルタップし、曲一覧を開く、曲を再生する、デッキを開く、一時停止する、歌詞を表示する、デッキを閉じる、の各操作を確認した。試行中、XCTest から画面中央へ送ったダブルタップは、その座標にあった Genres を開いた。XCTest からの Control＋Option＋Space では曲一覧が開かなかった。対象コントロールの位置で操作した試験は1件成功、失敗とスキップは0件だった。`.build-logs/issue113-voiceover-focused.xcresult` に読み上げと操作を保存した。XCTest の実行時警告が1件あった。
+
+修正後は「視差効果を減らす」も有効にして `ClosedDuoAccessibilityUITests` を再実行した。1件成功、失敗とスキップは0件。結果は `.build-logs/issue113-final-voiceover.xcresult` に保存した。再実行する場合は Device Hub で Closed 縦向きを選び、`TEST_RUNNER_DUO_VOICEOVER_TESTS=1` を指定して `-only-testing:SimpleMediaPlayerUITests/ClosedDuoAccessibilityUITests` を実行する。
+
+修正版で `./scripts/test-ios-simulator.sh` を実行し、987件成功、失敗とスキップは0件だった。結果は `.build-logs/test-results/iOSUnitTests-20261128-123239-46786.xcresult` に保存した。macOS arm64 ビルド、SwiftLint の strict モード、`git diff --check` も成功した。検証後は `devicectl` で「透明度を下げる」、「視差効果を減らす」、VoiceOver がいずれも初期値のオフに戻ったことを確認した。
