@@ -869,7 +869,7 @@ Closed でデッキを開いたまま Duo を展開すると、Command+Option+E 
 
 保存値の確認では、起動引数の `-showEqualizerPanel YES` を使わない。起動引数は書き込みより優先され、誤った設定変更を隠すおそれがあるため、`--ui-testing-inline-equalizer` で変更可能な保存値を初期化する。メニューの診断値も期待値から作らず、実際の `FocusedValue` を読み、メニューと同じ解決処理から取得する。
 
-### 検証結果と未確認の条件
+### 検証結果
 
 [コミット `7fb2690`](https://github.com/log5r/simple-media-player/commit/7fb2690)、Xcode 27.2（27B52）で確認した。iOS 27.1 の Duo Simulator を正立した Closed 縦向きに戻すと、`./scripts/test-ios-simulator.sh` の単体テスト987件が skip なしで成功した（`.build-logs/test-results/iOSUnitTests-20261128-024939-56622.xcresult`）。macOS の988件と両プラットフォームのビルド、SwiftLint も成功した。新しい単体テストは5件・11パラメーターケースである。lint のベースラインは変更していない。
 
@@ -877,6 +877,30 @@ Closed でデッキを開いたまま Duo を展開すると、Command+Option+E 
 
 姿勢テストの直後の全件実行では、既存の `SeekBarLayoutTests.testLongSeekTimesUseTwoRowsOnlyWhenTheyCannotShareTheColumn` が1件・2アサーションで失敗した。同テストのビューは有効な折り目領域を差し引くため、指定幅だけでは実際の表示幅が決まらない。Closed に戻した同じコミットでは成功したが、失敗時のローカルな折り目の寸法は記録していない。xcsift はこの実行で最後の Swift Testing のケースも未完了と表示したが、xcresult の全987件中の失敗は上記1件だけで、最後のケースは成功していた。失敗数は保存した xcresult と照合する。
 
-3姿勢の実遷移は未検証として残す。初回の横向きテストは成功したが、保存した最終診断値は `hasActiveDivision: true` だった。姿勢変更中に一度だけ期待値を満たした可能性があるため、この実行を Open 横向きの検証完了には数えず、姿勢の連続一致と操作ごとの再確認をテストへ加えた。XCTest の画像は非表示の外側画面を取得して黒くなり、内側画面の目視確認にも使えなかった。
+同日11時台に、[テスト追補 `f526fe5`](https://github.com/log5r/simple-media-player/commit/f526fe5813fc8ba2ee4f12bc1de59df7de88a97e) の手順で Device Hub から実際に姿勢を切り替え、次の3件すべてが成功した。アプリの修正コードは上記 `7fb2690` から変えていない。どのケースも Closed で開いた EQ シートの維持、Command+Option+E による非表示→再表示→非表示、デッキ終了を確認した。各段階で項目 ID・キュー・再生世代・一時停止状態が変わらず、ライブラリの EQ シートは非表示、変更可能な保存済みパネル設定は有効のままだった。
 
-その後の Book と縦向きの実行は、姿勢の待機でタイムアウトした。Device Hub の自動操作も展開後に `noWindowsAvailable` や `timeoutReached` で停止した。キー入力による機能の失敗と、目的の姿勢へ到達できない失敗を区別し、これらの実行を機能検証の成功として扱わない。3姿勢の実操作と、システムが描画したメニューの Show／Hide 表示は、Device Hub を操作できる環境で引き続き確認する。
+| 実遷移 | 成功したケース | 最終姿勢の診断 | 結果バンドル |
+| --- | --- | --- | --- |
+| Closed → Open 横向き | `testDeckEqualizerSurvivesOpeningToLandscape`（148.651秒） | expanded・portrait=false・active division=false | `.build-logs/issue-146-three-postures-unlocked.xcresult` |
+| Closed → Open 縦向き | `testDeckEqualizerSurvivesOpeningToPortrait`（233.227秒） | expanded・portrait=true・active division=false | 同上 |
+| Closed → Book 縦向き | `testDeckEqualizerSurvivesOpeningToBook`（148.033秒） | expanded・portrait=true・active division=true | `.build-logs/issue-146-book-verified.xcresult` |
+
+最初のバンドル全体は2件成功・1件失敗・skip 0であり、Book は展開前のキー入力待機で失敗した。その時点のショートカット転送は OFF だった。設定と回転後のホスト側フォーカスを整えた Book の再実行は1件成功・失敗0・skip 0だった。合計の成功ケースを、単一の実行ですべて成功した結果と混同しない。最終診断の JSON と一覧は `.build-logs/issue-146-unlocked-evidence/completed-postures.json` に保存した。
+
+シートと内側画面は CUA の Device Hub 画像で目視確認し、姿勢は XCTest の寸法・折り目領域でも確認した。XCTest の標準画像は非表示の外側画面を取得して黒くなるため、目視の証拠には使わなかった。初期の弱い横向きテストも最終診断が Book だったため成功数には含めず、姿勢の3回連続一致と各操作後の再確認を加えたテストで上表の結果を得た。
+
+Show／Hide は、実際の `FocusedValue` をメニューと同じ解決処理に渡した値が、シートの表示と一致することを全姿勢で確認した。これはシステムが描画したメニューそのものの目視確認とは区別する。この Duo 環境では Command を保持してもショートカット一覧が表示されず、その一覧の描画は確認していない。
+
+検証後は Duo を Closed 縦向きへ戻し、General のショートカット転送 ON、ハードウェアキーボードの既定 ON、Secure keyboard entry OFF と、Capture Keyboard OFF を実画面で再確認した。端末個別のハードウェアキーボードも下記ログのとおり ON に復元済みである。
+
+復元後に最終ソースで `./scripts/test-ios-simulator.sh` を再実行し、987件成功・失敗0・skip 0を xcresult で確認した（`.build-logs/test-results/iOSUnitTests-20261128-111930-10084.xcresult`）。追補中の macOS arm64 ビルドも成功し（`.build-logs/issue-146-followup-macos-build-20261128-033606-76716.log`）、最終の `./scripts/lint.sh --quiet` と `git diff --check` も成功した。
+
+### Device Hub の AX 応答停止の調査
+
+03:05:31 に Device Hub を3秒間サンプリングすると、主スレッドの2055サンプルはすべて AX 階層の取得中だった。`_XCopyHierarchy` から `AXPMacPlatformElement`、`AXPTranslator`、SimulatorKit を経由し、2053サンプルでセマフォの期限付き待機に入っていた。`SimDevice.sendAccessibilityRequestAsync` も記録されている。証跡は `.build-logs/issue-146-devicehub-hang-sample-immediate.txt` に保存した。確認できたのは、埋め込み Simulator の AX 問い合わせが Device Hub の主スレッドを占有する状態である。
+
+この状態は、XCTest の AX 取得をファイルゲートで止めていても発生した。OS ログには、表示情報の更新に続いて SimulatorKit の `failed to get accessibility response for request` が記録された試行もある。折り操作後にテスト側の向きは変化していたため、CUA の `noWindowsAvailable` だけでは操作が未実行だったとは判断できない。ゲートだけでは Device Hub の AX 応答停止を避けられなかった。
+
+操作を再開できた手順では、Device Hub の General にある `Send keyboard shortcuts to device` を元の ON に保ち、姿勢変更中は Capture Keyboard を OFF、デバイスへのキー入力時は ON にした。回転にはツールバーの Rotate Right または Device → Orientation メニューを使った。回転後にキーが反応しなくなった場合は、前面のイコライザーシートの空白部分をクリックし、F19 を送ってから Command+Option+E を実行した。姿勢・キー・メニューの操作は確認ファイルのゲートで区切り、操作完了後に XCTest の検査を再開して、項目・キュー・再生世代と実際の姿勢を照合する。
+
+切り分け中の Simulate Hardware Keyboard の変更は元に戻した。Device Hub の HIDManager は03:18:11に `changed to false`、03:19:47に `changed to true` を記録しており、最後の状態は変更前と同じ ON である。ゲストの `HardwareKeyboardLastSeen` は過去の認識履歴なので、現在の接続状態の根拠には使わない。Secure keyboard entry は変更していない。
