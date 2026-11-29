@@ -109,3 +109,22 @@ SFBAudioEngine 0.14 の Monkey's Audio のエンコーダーは、書き込み�
 解析時に残る utility 開始遅延の再現と、効果がなかった executor preference 候補は [MusicAnalysis-Executor-Trace](MusicAnalysis-Executor-Trace) に記録する。#76 の調査結果を、#75 の切り替え改善と混同しない。
 
 実compile sourceとcommandは同じbenchmarksの `source-snapshots/`、差替え内容は `source-provenance.md`、SHA-256は `SHA256SUMS` に保存した。
+
+## 音量の自動調整を使った曲切り替え
+
+2026-11-29 に macOS 27.0.1、Xcode 27.2（27B52）で `6889bd1` と `08863cf` の Release 版を比較した。前の曲を再生中に、同じ PCM を持つ WAV と WavPack に切り替えた。形式ごとに、自動調整オフ、補正値未計測、補正値保存済みを各1回録音した。WavPack のデコード済み CAF は全条件で事前に作成し、音量補正値のキャッシュだけを変えた。アプリの `AudioEngineService` を呼び、旧版はメインミキサー、現行版は出力保護処理後のタップから出力を記録した。
+
+| 入力 | 自動調整 | `6889bd1` | `08863cf` |
+| --- | --- | --- | --- |
+| WAV | オフ | −44.9 dBFS で一定 | −44.9 dBFS で一定 |
+| WAV | 補正値未計測 | 最初の計測区間から −32.9 dBFS で一定 | 冒頭は −44.9 dBFS。約0.76秒後に補正が始まり、−32.9 dBFS に達した |
+| WAV | 補正値保存済み | 最初の計測区間から −32.9 dBFS で一定 | 最初の計測区間から −32.9 dBFS で一定 |
+| WavPack | オフ | 下記参照 | −44.9 dBFS で一定 |
+| WavPack | 補正値未計測 | 下記参照 | 冒頭は −44.9 dBFS。約0.75秒後に補正が始まり、−32.9 dBFS に達した |
+| WavPack | 補正値保存済み | 下記参照 | 最初の計測区間から −32.9 dBFS で一定 |
+
+表の音量は左チャンネルの 970 Hz 成分を示す。曲の冒頭以降 0.12〜0.35 秒と、切り替え操作後 2〜3.5 秒の中央値を比較した。現行版の未計測時には WAV と WavPack の両方で 12 dB 上がった。変化量の 10% から 90% までは WAV で 53 ms、WavPack で 58 ms だった。使用した合成音では補正量が上限の +12 dB に達した。
+
+旧版の WavPack はデコード済み CAF の段階で左チャンネルが無音になり、右チャンネルの周波数成分も変わった。現行版の CAF は入力 PCM と全サンプルが一致した。旧版の変換不具合は `9a884ef` で修正済みで、表の WavPack は現行版の条件間の比較に限った。 [変換不具合と修正の記録](Test-Hardening-and-Coverage-2026-10-23)
+
+実曲と画面操作での聴き比べは未実施。冒頭の雑音と補正時の音量変化がどう聞こえるかは引き続き [Issue #126](https://github.com/log5r/simple-media-player/issues/126) で確認する。 [録音と測定の再現手順](https://raw.githubusercontent.com/wiki/log5r/simple-media-player/benchmarks/issue-126-loudness-playback/README.md)

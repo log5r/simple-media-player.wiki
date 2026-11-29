@@ -1,0 +1,438 @@
+{
+  "after": {
+    "wav-off": {
+      "steadyDominantFrequencyHz": [
+        970.0,
+        1330.0
+      ],
+      "steadyRMS": [
+        0.004030449781566858,
+        0.004030661657452583
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 60,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.7066619583333333
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.8168425833333334
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.8228212083333334
+        }
+      ],
+      "onsetFromSwitchMs": 379.3,
+      "earlyLevelDbFS": -44.882,
+      "steadyLevelDbFS": -44.882,
+      "gainChangeDb": 0.0,
+      "onsetHighPassPeakDbFS": -108.4
+    },
+    "wav-cold": {
+      "steadyDominantFrequencyHz": [
+        970.0,
+        1330.0
+      ],
+      "steadyRMS": [
+        0.016045618802309036,
+        0.016046345233917236
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 59,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.7077920416666668
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.8151138750000001
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.8227174583333334
+        },
+        {
+          "decibels": 12,
+          "event": "gain",
+          "timeSeconds": 1.8355435416666668
+        }
+      ],
+      "onsetFromSwitchMs": 390.2,
+      "earlyLevelDbFS": -44.882,
+      "steadyLevelDbFS": -32.882,
+      "gainChangeDb": 12.0,
+      "gainRampMsAfterOnset": [
+        758.0,
+        811.0
+      ],
+      "onsetHighPassPeakDbFS": -108.4,
+      "earlyGainVersusOffDb": -0.0,
+      "steadyGainVersusOffDb": 12.0
+    },
+    "wav-warm": {
+      "steadyDominantFrequencyHz": [
+        970.0,
+        1330.0
+      ],
+      "steadyRMS": [
+        0.016045700758695602,
+        0.01604633592069149
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 58,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.7180514583333334
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.826917
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.8335912916666667
+        },
+        {
+          "decibels": 12,
+          "event": "gain",
+          "timeSeconds": 0.83362475
+        }
+      ],
+      "onsetFromSwitchMs": 378.9,
+      "earlyLevelDbFS": -32.883,
+      "steadyLevelDbFS": -32.883,
+      "gainChangeDb": 0.0,
+      "onsetHighPassPeakDbFS": -95.5,
+      "earlyGainVersusOffDb": 11.999,
+      "steadyGainVersusOffDb": 11.999
+    },
+    "wv-off": {
+      "steadyDominantFrequencyHz": [
+        970.0,
+        1330.0
+      ],
+      "steadyRMS": [
+        0.004030449781566858,
+        0.004030659329146147
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 58,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.7155456666666667
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.8192456250000001
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.8229678333333333
+        }
+      ],
+      "onsetFromSwitchMs": 370.5,
+      "earlyLevelDbFS": -44.882,
+      "steadyLevelDbFS": -44.882,
+      "gainChangeDb": 0.0,
+      "onsetHighPassPeakDbFS": -108.4
+    },
+    "wv-cold": {
+      "steadyDominantFrequencyHz": [
+        970.0,
+        1330.0
+      ],
+      "steadyRMS": [
+        0.016045773401856422,
+        0.01604633405804634
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 59,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.6851285
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.78675375
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.7908092083333333
+        },
+        {
+          "decibels": 12,
+          "event": "gain",
+          "timeSeconds": 1.7980209583333335
+        }
+      ],
+      "onsetFromSwitchMs": 380.9,
+      "earlyLevelDbFS": -44.883,
+      "steadyLevelDbFS": -32.883,
+      "gainChangeDb": 12.0,
+      "gainRampMsAfterOnset": [
+        753.0,
+        811.0
+      ],
+      "onsetHighPassPeakDbFS": -108.5,
+      "earlyGainVersusOffDb": -0.001,
+      "steadyGainVersusOffDb": 11.999
+    },
+    "wv-warm": {
+      "steadyDominantFrequencyHz": [
+        970.0,
+        1330.0
+      ],
+      "steadyRMS": [
+        0.016045717522501945,
+        0.016046354547142982
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 60,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.6945440833333334
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.8061730833333334
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.8122335416666667
+        },
+        {
+          "decibels": 12,
+          "event": "gain",
+          "timeSeconds": 0.8122510833333334
+        }
+      ],
+      "onsetFromSwitchMs": 381.5,
+      "earlyLevelDbFS": -32.882,
+      "steadyLevelDbFS": -32.882,
+      "gainChangeDb": -0.0,
+      "onsetHighPassPeakDbFS": -95.8,
+      "earlyGainVersusOffDb": 12.0,
+      "steadyGainVersusOffDb": 12.0
+    }
+  },
+  "before": {
+    "wav-off": {
+      "steadyDominantFrequencyHz": [
+        970.0,
+        1330.0
+      ],
+      "steadyRMS": [
+        0.004030521027743816,
+        0.004030641168355942
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 60,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.7313846666666667
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.8349942916666667
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.8452450833333334
+        }
+      ],
+      "onsetFromSwitchMs": 255.6,
+      "earlyLevelDbFS": -44.883,
+      "steadyLevelDbFS": -44.883,
+      "gainChangeDb": 0.0,
+      "onsetHighPassPeakDbFS": -107.8
+    },
+    "wav-cold": {
+      "steadyDominantFrequencyHz": [
+        970.0,
+        1330.0
+      ],
+      "steadyRMS": [
+        0.01604578271508217,
+        0.016046343371272087
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 60,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.7298392916666667
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.8356495
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.845245125
+        },
+        {
+          "decibels": 12,
+          "event": "gain",
+          "timeSeconds": 0.845251375
+        }
+      ],
+      "onsetFromSwitchMs": 257.2,
+      "earlyLevelDbFS": -32.883,
+      "steadyLevelDbFS": -32.883,
+      "gainChangeDb": 0.0,
+      "onsetHighPassPeakDbFS": -96.0,
+      "earlyGainVersusOffDb": 12.0,
+      "steadyGainVersusOffDb": 12.0
+    },
+    "wav-warm": {
+      "steadyDominantFrequencyHz": [
+        970.0,
+        1330.0
+      ],
+      "steadyRMS": [
+        0.01604562997817993,
+        0.016046345233917236
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 59,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.6965749583333334
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.8092985416666667
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.8132836666666667
+        },
+        {
+          "decibels": 12,
+          "event": "gain",
+          "timeSeconds": 0.8132980833333334
+        }
+      ],
+      "onsetFromSwitchMs": 258.4,
+      "earlyLevelDbFS": -32.883,
+      "steadyLevelDbFS": -32.883,
+      "gainChangeDb": 0.0,
+      "onsetHighPassPeakDbFS": -96.4,
+      "earlyGainVersusOffDb": 12.0,
+      "steadyGainVersusOffDb": 12.0
+    },
+    "wv-off": {
+      "steadyDominantFrequencyHz": [
+        null,
+        665.3
+      ],
+      "steadyRMS": [
+        0.0,
+        0.0028648667503148317
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 59,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.7422025833333333
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.8517306250000001
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.8559642083333334
+        }
+      ],
+      "targetToneMissingInLeftChannel": true
+    },
+    "wv-cold": {
+      "steadyDominantFrequencyHz": [
+        null,
+        665.3
+      ],
+      "steadyRMS": [
+        0.0,
+        0.011417333967983723
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 59,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.7025503750000001
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.811838375
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.813325375
+        },
+        {
+          "decibels": 12,
+          "event": "gain",
+          "timeSeconds": 0.8203334583333334
+        }
+      ],
+      "targetToneMissingInLeftChannel": true
+    },
+    "wv-warm": {
+      "steadyDominantFrequencyHz": [
+        null,
+        665.3
+      ],
+      "steadyRMS": [
+        0.0,
+        0.011418418027460575
+      ],
+      "sampleRate": 48000,
+      "capturedBuffers": 59,
+      "events": [
+        {
+          "event": "switch",
+          "timeSeconds": 0.7022560416666667
+        },
+        {
+          "decibels": 0,
+          "event": "gain",
+          "timeSeconds": 0.8053486666666667
+        },
+        {
+          "event": "play",
+          "timeSeconds": 0.8134172083333334
+        },
+        {
+          "decibels": 12,
+          "event": "gain",
+          "timeSeconds": 0.8134445833333334
+        }
+      ],
+      "targetToneMissingInLeftChannel": true
+    }
+  }
+}
