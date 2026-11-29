@@ -949,6 +949,8 @@ Duo を Open 横向きにしたときのライブラリ下部パネルを対象�
 
 ### 確認方法
 
+残り時間と LED 板の右端がそろうという記述は #114 時点のもの。現在の右端の検証方法は [#175 の記録](#open-横向きのスペクトラムとセーフエリア2026年11月30日175) を参照する。
+
 - `AdaptiveBottomPanelTests` で、操作部と LED を左右に並べる幅、上下に並べる幅の双方について、予約領域を避けた配置からシークバーの左右端を求めることを確かめる。
 - Device Hub で Duo を Open 横向きにし、`DuoPlayerDesignUITests/testLandscapeLEDConsumesRightHalf` を実行する。経過時間の左端を操作領域の左端＋8 pt、残り時間の右端を LED 板の右端と照合する。音量行の並びとタッチ領域、シークスライダーに触れられることも確認する。
 - `IPadLayoutUITests` と macOS の `SimpleMediaPlayerUITests/testMainPlayerScreenExposesEveryAppOwnedButton` で、ライブラリに音量の増減ボタンがあることを確認する。
@@ -1007,3 +1009,13 @@ TEST_RUNNER_DUO_INTERACTIVE_POSE_TESTS=1 \
 姿勢変更中に XCTest のアクセシビリティ問い合わせを止めるには、`TEST_RUNNER_DUO_INTERACTIVE_GATE_TOKEN=issue122` も指定する。切り替えを終えてから、ログの `DuoInteractiveGate` に出たパスに `touch` でファイルを作るとテストが再開する。検証時はこの待機中に `xcrun simctl io <Duo UDID> screenshot --display=LCD-1 <path>` で内側画面を撮影した。
 
 配置の UI テストと、同じ姿勢切り替えを共用する最大アクセシビリティ文字サイズのシーク時刻テストが各1件成功した。後者の初回は横向きで起動して skip したため、Device Hub で Closed のまま Device → Orientation → Portrait を選び直して再実行した。iOS Simulator の単体テストは988件成功し、失敗・skip は0件だった。
+
+## Open 横向きのスペクトラムとセーフエリア（2026年11月30日、#175）
+
+Duo を完全に開いて横向きにしたとき、ライブラリの下部パネルはセーフエリア内の寸法から LED を配置していた。縦ツールバーの下でも右側の余白が残り、スペクトラムは画面下側の余白にも届かなかった。 [Issue #175](https://github.com/log5r/simple-media-player/issues/175)
+
+シークバーと操作部はセーフエリア内のパネル寸法で配置する。LED の描画領域を測る `GeometryReader` では、コンテナの右端と下端のセーフエリアまで提案サイズを広げる。表示領域がパネルの境界に接していて、追加分がシステムの予約領域に重ならない辺だけを広げる。狭いウィンドウで LED と操作部が上下に並ぶ場合は、LED の下端を操作部の上端に合わせる。ソフトウェアキーボードは引き続き SwiftUI のレイアウトに反映する。 [SwiftUI の ignoresSafeArea](https://developer.apple.com/documentation/swiftui/view/ignoressafearea(_:edges:)) · [PR #176](https://github.com/log5r/simple-media-player/pull/176)
+
+Xcode 27.2（27B52）と iOS 27.1（24A94401）の iPhone Duo Simulator を用いた。Open 横向きで `DuoPlayerDesignUITests/testLandscapeLEDConsumesRightHalf` を実行すると、修正前の LED 領域の右端は 867 pt で、期待値 951 pt に 84 pt 届かなかった。修正後は LED 領域とスペクトラムが右側・下側のセーフエリアに広がり、シークの残り時間はセーフエリアの右端から 7 pt 内側に収まった。44 pt の再生操作とシークスライダーにも触れられることをテストで確認した。内側画面の比較画像はローカルの `.build-logs/issue-175-duo-open-before.jpg` と `.build-logs/issue-175-duo-open-after.jpg` に保存した。
+
+半折り横向きでは `testPartiallyFoldedLandscapePanelsMeetTheDivisionFrame` が成功した。iPadOS 27.0 の再生パネルと最大文字サイズのシーク時刻の UI テストは 2 件、macOS arm64 の配置テストは 15 件、iOS Simulator の単体テストは 990 件成功した。SwiftLint の strict モードでも違反は 0 件だった。iPhone Duo 実機と Open 横向きのソフトウェアキーボード表示中の動作は未確認。
