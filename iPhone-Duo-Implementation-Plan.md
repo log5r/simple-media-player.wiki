@@ -974,3 +974,36 @@ Book 横向きでは、診断値で折り目の `division` が active、領域�
 Simulator では内側カメラに対応する `occlusion` は inactive だった。右端のシステム表示に対応する active 領域は観測した。内側カメラ使用中の操作部との重なりは実機で未確認である。
 
 修正後は Split View の左右で編集シートを開き、アートワークのプレビューの下に画像追加と削除が各1行で表示されることを確認した。比較画像はローカルの `.build-logs/issue-124/` に保存した。iPhone 18 Pro の英語・日本語の画面テストは2件、iPad Pro 13-inch（M5、iPadOS 27.0）の一括編集テストは1件成功した。iOS Simulator 単体テスト988件、macOS の配置単体テスト25件、SwiftLint strict も成功した。[PR #167](https://github.com/log5r/simple-media-player/pull/167)
+
+## Closed から Open 横向きに切り替えたデッキ（2026年11月29日、#122）
+
+Xcode 27.2（27B52）と iOS 27.1 の iPhone Duo Simulator を用いた。Closed 縦向きで再生ドックを押してデッキを開き、そのまま Device Hub で Open 横向きに切り替えた。英語・標準文字サイズの音声再生画面で、操作列とページ切り替えの位置を計測した。 [Issue #122](https://github.com/log5r/simple-media-player/issues/122) · [PR #168](https://github.com/log5r/simple-media-player/pull/168)
+
+| 測定箇所 | 画面上の x 座標（pt） |
+| --- | ---: |
+| 左の操作領域の左端 | 0 |
+| シークの左端 | 16.08 |
+| 再生操作行の左端 | 16.67 |
+| 音量行の左端 | 15.50 |
+| 画面移動ボタン列の左端 | 16 |
+| ページ切り替えの左端・右端 | 16、851 |
+| LED 板の右端 | 851 |
+
+Library・Equalizer・Details・Settings の4個は、幅約96 pt、高さ44 ptのセルで横一列に並んだ。内側画面の撮影画像で再生・音量の操作部と同じ輪郭・影を確認した。ビューでは共通の `iPhoneDeckControlFrame` が角丸3 pt、輪郭、影を描く。実測値は左の余白16 ptおよび右端の一致を満たしたため、デッキの表示実装には測定用の DEBUG 診断を加えた。
+
+### 再実行
+
+Device Hub で Closed 縦向きを選ぶ。次のコマンドで診断付きの UI テストを起動し、ログに `DuoPostureStep Open landscape` が出たら Open を選んで横向きに回す。画面が縦向きに戻る場合は、回転ボタンを押して実画面が横向きになることを確かめる。テストはデッキを閉じた後に、展開レイアウト、横向き、折り目による分割が無効であることも確認する。
+
+```sh
+TEST_RUNNER_DUO_INTERACTIVE_POSE_TESTS=1 \
+  ./scripts/ci-xcodebuild.sh duo-deck-alignment \
+  -project SimpleMediaPlayer.xcodeproj -scheme SimpleMediaPlayer \
+  -destination 'platform=iOS Simulator,id=<Duo UDID>' \
+  -only-testing:SimpleMediaPlayerUITests/DuoPlayerDesignUITests/testOpenLandscapeDeckAlignsControlsAndPageSwitcher \
+  -parallel-testing-enabled NO test
+```
+
+姿勢変更中に XCTest のアクセシビリティ問い合わせを止めるには、`TEST_RUNNER_DUO_INTERACTIVE_GATE_TOKEN=issue122` も指定する。切り替えを終えてから、ログの `DuoInteractiveGate` に出たパスに `touch` でファイルを作るとテストが再開する。検証時はこの待機中に `xcrun simctl io <Duo UDID> screenshot --display=LCD-1 <path>` で内側画面を撮影した。
+
+配置の UI テストと、同じ姿勢切り替えを共用する最大アクセシビリティ文字サイズのシーク時刻テストが各1件成功した。後者の初回は横向きで起動して skip したため、Device Hub で Closed のまま Device → Orientation → Portrait を選び直して再実行した。iOS Simulator の単体テストは988件成功し、失敗・skip は0件だった。
