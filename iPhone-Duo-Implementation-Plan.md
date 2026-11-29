@@ -938,3 +938,25 @@ xcrun devicectl device settings appearance --device "$device" \
 修正後は「視差効果を減らす」も有効にして `ClosedDuoAccessibilityUITests` を再実行した。1件成功、失敗とスキップは0件。結果は `.build-logs/issue113-final-voiceover.xcresult` に保存した。再実行する場合は Device Hub で Closed 縦向きを選び、`TEST_RUNNER_DUO_VOICEOVER_TESTS=1` を指定して `-only-testing:SimpleMediaPlayerUITests/ClosedDuoAccessibilityUITests` を実行する。
 
 修正版で `./scripts/test-ios-simulator.sh` を実行し、987件成功、失敗とスキップは0件だった。結果は `.build-logs/test-results/iOSUnitTests-20261128-123239-46786.xcresult` に保存した。macOS arm64 ビルド、SwiftLint の strict モード、`git diff --check` も成功した。検証後は `devicectl` で「透明度を下げる」、「視差効果を減らす」、VoiceOver がいずれも初期値のオフに戻ったことを確認した。
+
+## Open 横向きのライブラリにあるシークバーと音量行（2026年11月29日、#114）
+
+Duo を Open 横向きにしたときのライブラリ下部パネルを対象とする。従来のシークバーはライブラリ全幅を使うため、残り時間の右端がパネル内の LED 板の右端とずれる。音量行は、Duo のデッキで使っている既存のミュート、音量スロット、AirPlay の順にそろえる。[Issue #114](https://github.com/log5r/simple-media-player/issues/114)
+
+適用条件は、ライブラリが広い画面の表示を使い、画面分割領域が報告され、その分割領域が非アクティブで、画面が横向きであること。画面の向きはソフトウェアキーボードの影響を除いた寸法で判定する。検索時に表示領域の高さが減っても、シークバーや音量行が切り替わらないようにするためである。
+
+シークバーは下部パネルに配置する。左右端は `AdaptiveBottomPanelPlacement` が求めた領域から算出し、左端を操作領域の左端から 8 pt、右端を LED 領域の右端から 7 pt 内側とする。8 pt は操作部の余白、7 pt は LED 板の外側の余白に当たる。シーク行の高さは文字サイズに応じて測定し、その下に操作部と LED 板を置く。音量行は既存のデッキと同じ部品を使い、操作領域の 8 pt の余白内に配置する。
+
+### 確認方法
+
+- `AdaptiveBottomPanelTests` で、操作部と LED を左右に並べる幅、上下に並べる幅の双方について、予約領域を避けた配置からシークバーの左右端を求めることを確かめる。
+- Device Hub で Duo を Open 横向きにし、`DuoPlayerDesignUITests/testLandscapeLEDConsumesRightHalf` を実行する。経過時間の左端を操作領域の左端＋8 pt、残り時間の右端を LED 板の右端と照合する。音量行の並びとタッチ領域、シークスライダーに触れられることも確認する。
+- `IPadLayoutUITests` と macOS の `SimpleMediaPlayerUITests/testMainPlayerScreenExposesEveryAppOwnedButton` で、ライブラリに音量の増減ボタンがあることを確認する。
+
+### 検証結果
+
+Xcode 27.2（27B52）と iOS 27.1 の iPhone Duo Simulator で、修正前の `0cf7615` と修正後の `e0fd1cd` を同じ Open 横向きで起動した。画面は 951 × 669 pt、ライブラリのコンテンツ領域は 867 × 635 pt だった。3 倍解像度の画像で文字の明るい画素を比較すると、経過時間の左端は約 29 pt から約 9 pt、残り時間の右端は約 837 pt から約 858 pt に移った。UI テストでは文字のアクセシビリティフレームを使い、経過時間の左端と操作部、残り時間の右端と LED 板が 2 pt 以内でそろうことを確認した。最大アクセシビリティ文字サイズでも、経過時間・残り時間の全文がスライダーの下に表示された。[PR #166](https://github.com/log5r/simple-media-player/pull/166)
+
+- Duo の Open 横向きと半折り横向きで UI テストが各 1 件、iPad Pro 13-inch (M5)（iPadOS 27.0）で音量ボタンと最大文字サイズのシーク時刻の UI テストが 2 件成功した。失敗とスキップは 0 件だった。
+- `./scripts/test-ios-simulator.sh` は 988 件成功した。macOS arm64 の `AdaptiveBottomPanelTests`、SwiftLint strict、`git diff --check` も成功した。
+- GitHub ホスト上の Xcode 27.1（27A9275）で macOS UI テストが 26 件成功した。PR の Swift CI も macOS と iOS Simulator の両方が成功した。 [macOS UI Tests](https://github.com/log5r/simple-media-player/actions/runs/46237522470) · [Swift CI](https://github.com/log5r/simple-media-player/actions/runs/46237491935)
