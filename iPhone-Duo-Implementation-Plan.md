@@ -960,3 +960,17 @@ Xcode 27.2（27B52）と iOS 27.1 の iPhone Duo Simulator で、修正前の `0
 - Duo の Open 横向きと半折り横向きで UI テストが各 1 件、iPad Pro 13-inch (M5)（iPadOS 27.0）で音量ボタンと最大文字サイズのシーク時刻の UI テストが 2 件成功した。失敗とスキップは 0 件だった。
 - `./scripts/test-ios-simulator.sh` は 988 件成功した。macOS arm64 の `AdaptiveBottomPanelTests`、SwiftLint strict、`git diff --check` も成功した。
 - GitHub ホスト上の Xcode 27.1（27A9275）で macOS UI テストが 26 件成功した。PR の Swift CI も macOS と iOS Simulator の両方が成功した。 [macOS UI Tests](https://github.com/log5r/simple-media-player/actions/runs/46237522470) · [Swift CI](https://github.com/log5r/simple-media-player/actions/runs/46237491935)
+
+## Open の Split View と Book のシート（2026年11月29日、#124）
+
+Xcode 27.2（27B52）と iOS 27.1 の iPhone Duo Simulator を用いた。Device Hub で Open 横向きにし、ホーム画面で SimpleMediaPlayer のアイコンを長押しして「Split View で開く」を選び、Safari を開く。左右の入れ替えには、SimpleMediaPlayer のホームインジケータから上へドラッグし、いったん止めてから反対側へ移す操作を使った。撮影には `simctl io <UDID> screenshot --display=LCD-1 <path>` を使い、`--ui-testing-duo-layout` の診断値も記録した。[Issue #124](https://github.com/log5r/simple-media-player/issues/124) · [Apple の Split View の操作手順](https://support.apple.com/en-ie/guide/iphone/iphrj13y9uxz/ios)
+
+左右とも横のサイズクラスは compact だった。左側では縦ツールバーとタブバーが左外側、右側では右外側へ移った。右側のコンテンツ幅は385 pt、右の安全領域は84 ptだった。どちら側でも「Select」で曲を選ぶと「Edit Selected」が再生ドックの上に出て、縦タブバーと重ならなかった。分割ペアを解除した Open 横向きでは横のサイズクラスは regular、コンテンツ幅は867 ptで、右側の縦ツールバーと下部パネルの操作部に重なりはなかった。この環境の Split View では左右とも広い画面用の下部パネルは表示されなかった。
+
+右側の「Edit Selected」から編集シートを開くと、アートワークの「Add Image…」と「Remove」が数文字ずつ改行された。トグルと固定幅の見出しに加え、プレビューが同じ行の幅を使うためである。プレビューの横に操作を置ける場合は横に並べ、入りきらない場合はプレビューの下にボタンを並べる。iPhone 18 Pro（iOS 27.0）の `CompactSelectionToolbarUITests` でも修正前の「Add Image…」が幅35 pt、高さ約86 ptになり、回帰チェックが失敗した。
+
+Book 横向きでは、診断値で折り目の `division` が active、領域の中央が画面の x=475.5 pt と確認できた。Settings、Filters（Advanced Search）、曲のコンテキストメニューから開いた Get Info、再生パネルの Key ポップオーバーは、いずれも折り目の中央を越えなかった。設定、フィルター、曲情報は SwiftUI の標準シート、Key は標準ポップオーバーで表示している。[Apple の予約領域と標準コンテナの解説](https://developer.apple.com/videos/play/tech-talks/111463/)
+
+Simulator では内側カメラに対応する `occlusion` は inactive だった。右端のシステム表示に対応する active 領域は観測した。内側カメラ使用中の操作部との重なりは実機で未確認である。
+
+修正後は Split View の左右で編集シートを開き、アートワークのプレビューの下に画像追加と削除が各1行で表示されることを確認した。比較画像はローカルの `.build-logs/issue-124/` に保存した。iPhone 18 Pro の英語・日本語の画面テストは2件、iPad Pro 13-inch（M5、iPadOS 27.0）の一括編集テストは1件成功した。iOS Simulator 単体テスト988件、macOS の配置単体テスト25件、SwiftLint strict も成功した。[PR #167](https://github.com/log5r/simple-media-player/pull/167)
