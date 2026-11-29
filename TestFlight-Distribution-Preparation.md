@@ -69,6 +69,10 @@ SDK 組み込み後の macOS の既存 LocalizationTests、ExtendedAudioSourceTe
 
 他の iPhone の行と異なり、Duo の行には不足時に代わりに使うサイズの記載がない。他機種の画像の縮小で代用できるとは扱わない。形式は他機種と同じで、1サイズにつき10枚まで、`.jpeg`／`.jpg`／`.png`、アルファチャンネルなし。
 
-Simulator で撮影するときは、`xcrun simctl io <device> enumerate` で表示先を確認する。外側画面は既定の LCD、内側画面は `--display=LCD-1` で撮影する（[実装記録](iPhone-Duo-Implementation-Plan)を参照）。撮影した画像の画素数を上の表と照合し、合わない場合は縮小や切り抜きではなく撮影条件を見直す。
+Simulator で撮影するときは、Device Hub で姿勢を選んでから向きを設定する。`xcrun simctl io <device> enumerate` で外側の `LCD` と内側の `LCD-1` を確認し、`screenshot` に両方とも `--display` を指定する。Xcode 27.2 の検証では外側の指定に `--display=1`、内側の指定に `--display=LCD-1` を使った。画面の指定を省略すると `Cannot choose between 2 displays` で失敗した。開閉の直後は、撮影する画面の向きを確認し直す。[撮影手順](https://github.com/log5r/simple-media-player/blob/main/docs/iphone-duo.ja.md#app-store-用スクリーンショットの撮影)
 
-App Store Connect には、スクリーンショット・製品ページのヘッダー・その他のメタデータを Duo の製品ページで確認するプレビューツールが追加された。提出前にこのツールで外側・内側の見え方を確認する。現時点で Duo の撮影、App Store Connect への登録、プレビューツールの確認はいずれも未実施である。
+### 2026年11月29日の撮影結果
+
+Xcode 27.2（27B52）と iOS 27.1 の iPhone Duo Simulator で、`7772783` の Release ビルドを撮影した。外側は Closed、内側は Open で縦向きと横向きを1枚ずつ撮った。`--type=jpeg --mask=ignored` で直接出力した4枚は、`sips -g pixelWidth -g pixelHeight -g hasAlpha` で表の画素数と一致し、すべて `hasAlpha: no` だった。画像を開き、各画面にアプリが正しい向きで表示されていることも確認した。比較用に撮った PNG は、`--mask=ignored` を付けても `hasAlpha: yes` だった。[Issue #127](https://github.com/log5r/simple-media-player/issues/127)
+
+今回の4枚は撮影条件の確認用である。提出時には、登録する画像を App Store Connect の製品ページでプレビューし、外側・内側と各向きで表示を確認する。このプレビューは未実施である。[App Store Connect のプレビュー手順](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-your-app-store-assets)
