@@ -4,13 +4,21 @@ Issue #31 を PR #55 で修正したときの設計判断と検証方法をま�
 
 ## 設計
 
-- **ホストビューの再評価**: `TimelineView(paused:)` に渡す値は、変化したときだけ代入する `PlayerViewModel.isVisualizerIdle` にします。フレームごとに変わる `audioFrame`・fps・EQ 状態は Canvas の中でだけ読みます。旧コードの `isPlaying == false && audioFrame.isSilent` は短絡評価されるので、フレームごとの再評価は再生中ではなく、一時停止・停止後の減衰（最大約 3 秒）の間に起きていました。
+- **ホストビューの再評価**: `TimelineView(paused:)` に渡す値は、変化したときだけ代入する `PlayerViewModel.isVisualizerIdle` にします。スペクトラムでは、フレームごとに変わる `audioFrame`・fps・EQ 状態を Canvas の中でだけ読みます。旧コードの `isPlaying == false && audioFrame.isSilent` は短絡評価されるので、フレームごとの再評価は再生中ではなく、一時停止・停止後の減衰（最大約 3 秒）の間に起きていました。
 - **解析の抑制**: `VisualizationConsumer` モディファイアは、`audioFrame` を描画するビューが表示中であることを登録します。登録しているのはスペクトラム、VU 針、DEBUG の Duo 診断です。consumer がいないとき、または App レベルの `scenePhase == .background` のときは、`SpectrumAnalyzer.setAnalysisEnabled(false)` を呼びます。
   - 抑制すると世代が進み、予約済みのチャンク・減衰・未配送のフレームは無効になります。
   - 再開時は無音フレームを 1 回発行して表示を初期化します。
   - 背面で再生中は、再生クロックを 1Hz にします。
 - **マーキー**: `MarqueeTimelineSchedule` は、スクロール中だけ 1/60 秒間隔のエントリを返し、保持区間では境界の 1 エントリだけを返します。
 - **VU 針**: `Ballistics.step` は経過時間を 1/60 秒以下の等分ステップで積分します。上限は 0.2 秒です。これで 10／30／60fps の応答が一致します。
+
+## VU 針と数値表示
+
+各チャンネルの針と LED は、同じフレームの針位置を使います。目盛りの間隔は均等ではないため、`VUMeterScale.indicatedVU(at:)` は針を挟む 2 つの目盛りの間で VU 値を補間し、最も近い整数に丸めます。停止時は針が戻る途中の値も表示し、左端で −20 VU になります。「視差効果を減らす」が有効な場合は、静止した針と LED がともに左端の値を示します。
+
+盤面の設計寸法は 211 × 96 です。LED 窓の左上は (7.5, 76.5)、幅は 36、高さは 14 です。左右のチャンネル名は各盤面の右下に置きます。DSEG7 Classic Mini にはプラスの字形がないため、符号は数字と別に描きます。
+
+目盛りを変更したら、`VUMeterScaleTests` で −20〜+3 VU の全整数から針位置への変換と、その逆変換を確認します。盤面の変更は、幅 211 pt と 115 pt のそれぞれで明色・暗色を描画し、符号や 2 桁の数字が窓に収まることと、左端の針が窓に重ならないことを確認します。
 
 ## scenePhase の挙動（App レベル）
 
