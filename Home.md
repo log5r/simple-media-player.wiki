@@ -4,6 +4,7 @@
 - [Signalsmith Stretch と Apple TimePitch の比較分析](Signalsmith-Pitch-Shifting-Algorithm-Analysis)
 - [キーを下げたときの音の荒れの調査](https://github.com/log5r/simple-media-player/wiki/Pitch-Shift-Audio-Quality-Investigation)
 - [TestFlight 配布前の準備と確認方法](https://github.com/log5r/simple-media-player/wiki/TestFlight-Distribution-Preparation)
+- [iPhone 実機への Release ビルドのインストール](iPhone-Release-Installation)
 - [Ogg Vorbis の読み込み検証（iOS 27）](https://github.com/log5r/simple-media-player/wiki/Ogg-Vorbis-Readability-on-iOS-27)
 - [CI の単体テスト失敗（exit code 65）](https://github.com/log5r/simple-media-player/wiki/Xcode-Project-CI)
 - [GitHub Actions へのテスト集約](https://github.com/log5r/simple-media-player/wiki/GitHub-Actions-Test-Offloading)
