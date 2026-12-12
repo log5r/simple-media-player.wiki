@@ -1,5 +1,41 @@
 # CI の単体テスト失敗（exit code 65）
 
+## macOS でテスト開始前に署名エラーが出る場合
+
+[Issue #199](https://github.com/log5r/simple-media-player/issues/199) では、ローカルでビルドが成功しても、アプリがテストバンドルを読み込めずに終了した。Xcode 27.2（27B52）では、`xcsift` の失敗件数が 0 件でもコマンドの終了コードは 65 で、保存ログに `different Team IDs` と記録されていた。署名を省略する CI ではこの不一致を検出できない。
+
+アプリの Debug と Release に直接指定した `DEVELOPMENT_TEAM` が、プロジェクトの署名設定より優先されていた。[PR #214](https://github.com/log5r/simple-media-player/pull/214) でこの既定値を `Configs/Signing.xcconfig` の `#include?` より前に移し、アプリ、単体テスト、UI テストで共有するようにした。別のチームを使う場合は、Git 管理外の `Configs/Signing.local.xcconfig` に Team ID を設定する。
+
+既定値を削除するだけでも Debug のテストは通ったが、個人設定のない環境で Release がアドホック署名になり、起動時に `dyld` が `wavpack.framework` の読み込みを拒否した。`codesign --verify` には成功していたため、起動も確認する。共通の既定値を使うと Hardened Runtime を維持したまま、アプリとフレームワークを同じチームで署名して起動できた。
+
+### 確認手順
+
+1. `DEVELOPMENT_TEAM` や `CODE_SIGNING_ALLOWED` をコマンドラインで上書きせず、次のテストを実行する。署名の問題は 1 スイートでも再現できる。
+
+   ```sh
+   ./scripts/ci-xcodebuild.sh macOS-signing \
+     -project SimpleMediaPlayer.xcodeproj -scheme SimpleMediaPlayer \
+     -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/DerivedData \
+     -only-testing:SimpleMediaPlayerTests/BookmarkResolutionRecorderTests test
+   ```
+
+2. 生成物の署名を比較する。修正前はアプリにだけ Team ID があり、テストはアドホック署名だった。修正後は両方の `TeamIdentifier` が設定した Team ID と一致する。以前の生成物が残っている場合は、未使用の `-derivedDataPath` を指定して再ビルドし、確認対象のパスも合わせる。
+
+   ```sh
+   app=.build/DerivedData/Build/Products/Debug/SimpleMediaPlayer.app
+   codesign -dv "$app" 2>&1 | grep TeamIdentifier
+   codesign -dv "$app/Contents/PlugIns/SimpleMediaPlayerTests.xctest" 2>&1 | grep TeamIdentifier
+   ```
+
+3. 個人設定を読み込んだ状態で、次の出力にある 3 ターゲットの `DEVELOPMENT_TEAM` を比べる。`Debug` と `Release`、`macosx` と `iphoneos` と `iphonesimulator` の全組み合わせで確認できる。
+
+   ```sh
+   xcodebuild -project SimpleMediaPlayer.xcodeproj -alltargets -configuration Debug \
+     -sdk macosx -showBuildSettings | grep -E 'Build settings for action|DEVELOPMENT_TEAM ='
+   ```
+
+## CI で単体テストの待機がタイムアウトした事例
+
 検証日: 2026年9月27日
 
 ## 確認できた失敗内容
