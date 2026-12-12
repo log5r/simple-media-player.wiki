@@ -17,6 +17,7 @@
 - [性能重点のソースコードレビュー（2026-10-07）](https://github.com/log5r/simple-media-player/wiki/Performance-Code-Review-2026-10-07)
 - [再生時計の監視範囲と回帰検証](https://github.com/log5r/simple-media-player/wiki/Playback-Clock-Observation)
 - [動画の切り替えと遅れて届く終端通知](Video-Playback-Requests)
+- [音声と動画の再生失敗後の再試行](Playback-Retry)
 - [ライブラリのアートワーク分離とメモリ使用量](https://github.com/log5r/simple-media-player/wiki/Lazy-Library-Artwork)
 - [iPhone の LED Dock レイアウトと検証](https://github.com/log5r/simple-media-player/wiki/iPhone-LED-Dock-Layout)
 - [iPhone Duo 対応の仕様調査と実装計画](https://github.com/log5r/simple-media-player/wiki/iPhone-Duo-Implementation-Plan)
