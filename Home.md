@@ -67,3 +67,5 @@
 - [起動時にライブラリを開けない場合の再試行](Library-Startup-Retry)
 
 - [長時間の音声の再生区間と終了通知](Long-Audio-Playback)
+
+- [iPhone・iPad での共有の中断と書き出し対象](Interrupted-Export-Sharing)
