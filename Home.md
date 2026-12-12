@@ -12,6 +12,7 @@
 - [拡張音声の取り込み検証とPCMキャッシュ生成](https://github.com/log5r/simple-media-player/wiki/Extended-Audio-Cache-Import-Optimization)
 - [3000曲規模のライブラリ性能レビュー](https://github.com/log5r/simple-media-player/wiki/Large-Library-Performance-Review)
 - [大量取り込み中のライブラリ一覧の更新](Library-Import-List-Updates)
+- [取り込み中に元ファイルが変わったときの重複判定と曲情報](Import-File-Consistency)
 - [遅いファイルを取り込むときの画面操作とキャンセル](Slow-File-Import-Responsiveness)
 - [性能重点のソースコードレビュー（2026-10-07）](https://github.com/log5r/simple-media-player/wiki/Performance-Code-Review-2026-10-07)
 - [再生時計の監視範囲と回帰検証](https://github.com/log5r/simple-media-player/wiki/Playback-Clock-Observation)
