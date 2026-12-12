@@ -63,3 +63,5 @@
 - [UI テストの端末ごとの保証範囲と要素の探し方](UI-Test-Device-Coverage)
 
 - [ライブラリからの削除と中断後のファイル回収](Library-File-Removal)
+
+- [長時間の音声の再生区間と終了通知](Long-Audio-Playback)
