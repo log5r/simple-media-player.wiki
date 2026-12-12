@@ -61,3 +61,5 @@
 - [テスト強化とカバレッジ再計測（2026-10-23）](Test-Hardening-and-Coverage-2026-10-23)
 
 - [UI テストの端末ごとの保証範囲と要素の探し方](UI-Test-Device-Coverage)
+
+- [ライブラリからの削除と中断後のファイル回収](Library-File-Removal)
