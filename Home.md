@@ -67,6 +67,7 @@
 - [UI テストの端末ごとの保証範囲と要素の探し方](UI-Test-Device-Coverage)
 
 - [ライブラリからの削除と中断後のファイル回収](Library-File-Removal)
+- [コンテナ移動後の管理ファイルの参照](Managed-File-Bookmarks)
 
 - [起動時にライブラリを開けない場合の再試行](Library-Startup-Retry)
 
