@@ -64,4 +64,6 @@
 
 - [ライブラリからの削除と中断後のファイル回収](Library-File-Removal)
 
+- [起動時にライブラリを開けない場合の再試行](Library-Startup-Retry)
+
 - [長時間の音声の再生区間と終了通知](Long-Audio-Playback)
