@@ -10,7 +10,7 @@
 
 ## 取り込み操作ごとの情報取得
 
-取り込み操作ごとに照合用のセッションを作り、最初の対象音声でだけ Music ライブラリ情報を取得する。固定 AppleScript の `properties of every file track of library playlist 1` でレコードをまとめて読み、Swift の値へ復号した後、ファイルの場所とソート用曲名の索引を作る。以後の曲は手元の索引で照合する。元ファイルの場所を優先し、一致しない場合はソート用曲名、必要なアーティスト・アルバム、1 秒未満の長さの差を確認する。重複する候補の最初の曲を採用する順序も維持した。
+取り込み操作ごとに照合用のセッションを作り、最初の対象音声でだけ Music ライブラリ情報を取得する。固定 AppleScript の `properties of every file track of library playlist 1` でレコードをまとめて読み、Swift の値へ復号した後、ファイルの場所とソート用曲名の索引を作る。以後の曲は手元の索引で照合する。元ファイルの場所を優先し、一致しない場合はソート用曲名、必要なアーティスト・アルバム、1 秒未満の長さの差を確認する。PR #41 の時点では候補が複数あると先頭の曲を採用していたが、[Issue #190](https://github.com/log5r/simple-media-player/issues/190) でこの扱いを変更した。
 
 セッションは取得中の Task を共有するため、並行した要求も一度の取得を待つ。未起動時の空結果と読み取り失敗もその取り込み内では保持する。次の取り込みでは新しいセッションを作り、Music の変更を読めるようにする。キャンセル済みの要求は取得を開始せず、待機中にキャンセルされた要求にも結果を返して適用しない。他の要求が共有している取得そのものは取り消さない。
 
@@ -18,13 +18,23 @@ AppleScript の生成・実行、レコード復号、索引作成は、専用�
 
 macOS の起動中アプリ一覧を確認し、Music が未起動ならスクリプトを実行しない。スクリプトにも実行直前の起動状態の確認を入れ、通常の取り込みによる Music の起動を避ける。オートメーション権限の拒否やタイムアウトでは埋め込み値へ戻り、同じ取り込みで繰り返し問い合わせない。iPhone と iPad では Music の AppleScript 連携を使わず、従来どおり埋め込み値を使う。
 
+## パスが一致せず、複数の録音が候補に残る場合（2026-12-12）
+
+元ファイルにアーティスト名やアルバム名がないと、その項目では候補を絞れない。同名で長さも近い曲が複数あると、以前は Music が先に返した曲のタイトルやコメントをライブラリに保存していた。AAC 版の作成時にはライブラリのコメントを使うため、別の録音に付けたコメントが新しいファイルにも残った。
+
+元ファイルのパスが一致する場合は、その曲を引き続き優先する。パスが一致しない場合、`MusicLibraryMetadataSnapshot.lookup` はソート用の曲名、元ファイルにあるアーティスト名とアルバム名、再生時間の差で候補を絞る。条件に合う曲が 1 曲だけなら Music の値を使う。2 曲目が見つかった時点で照合を打ち切り、候補がないときと同じく `.notFound` を返す。これにより取り込み時に元ファイルのタグを使う。過去に取り込んだ曲や作成済みのコピーの値は変わらない。
+
+`MusicLibraryMetadataEditingTests.ambiguousMusicMatchesKeepFileTagsThroughAACExport` では、同じソート用曲名と再生時間でコメントが異なる 2 曲を用意した。候補の順序と元ファイルのコメントの有無を組み合わせ、4 通りで M4A を取り込む。別の `ModelContext` で曲を読み直し、そこから作成した AAC 版のタグを `MP4MetadataReader` で確認する。修正前は候補の順序に応じてライブラリと AAC 版のコメントが変わった。修正後は全条件で元のコメントが残り、コメントがない場合も空のままだった。
+
+[PR #209](https://github.com/log5r/simple-media-player/pull/209) では Xcode 27.2 で macOS の単体テスト 1,024 件、iPhone Duo（iOS 27.1）の単体テスト 1,025 件、iPad Air（iPadOS 27.0）の関連テスト 9 件が成功した。iPhone と iPad は Simulator を使用した。Music の照合にはテスト用のデータを使い、実際の Music ライブラリは操作していない。
+
 ## 外部形式の確認
 
 Music.app に同梱された `com.apple.Music.sdef` で、各プロパティの 4 バイトコードと長さの単位（秒）を確認した。レコードは `NSAppleEventDescriptor` から復号し、ファイルの場所は File URL へ変換する。テストでは Music を操作せず、`using terms from application "Music"` によるローカルレコードを生成して、実際の AppleScript の返却形式を確認した。真偽値には `typeBoolean` に加えて `typeTrue` / `typeFalse` が返るため、三つを処理する。`missing value`、空白だけの値、0 の年・番号は値がない状態を維持する。
 
 参照: [NSAppleScript](https://developer.apple.com/documentation/foundation/nsapplescript)、[NSAppleEventDescriptor](https://developer.apple.com/documentation/foundation/nsappleeventdescriptor)、[AppleScript のアプリケーションオブジェクトと running プロパティ](https://developer.apple.com/library/archive/documentation/AppleScript/Conceptual/AppleScriptLangGuide/reference/ASLR_classes.html)。
 
-## 修正前後の検証
+## PR #41 の修正前後の検証
 
 | 条件 | 確認方法 | 結果 |
 | --- | --- | --- |
