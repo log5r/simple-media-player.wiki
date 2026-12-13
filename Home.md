@@ -74,3 +74,5 @@
 - [長時間の音声の再生区間と終了通知](Long-Audio-Playback)
 
 - [iPhone・iPad での共有の中断と書き出し対象](Interrupted-Export-Sharing)
+
+- [埋め込みタグとライブラリの保存失敗からの復旧](Metadata-Save-Recovery)
