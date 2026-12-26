@@ -1,5 +1,7 @@
 # Simple Media Player Wiki
 
+- [メディアプレーヤーの技術調査と導入候補（2026年12月）](https://github.com/log5r/simple-media-player/wiki/Media-Player-Technology-2026)
+- [開発ロードマップと機能別Issue（全5段階・36件）](https://github.com/log5r/simple-media-player/wiki/Development-Roadmap-2026)
 - [Signalsmith Stretch によるピッチ処理と検証](Pitch-Shifting-with-Signalsmith-Stretch)
 - [Signalsmith Stretch と Apple TimePitch の比較分析](Signalsmith-Pitch-Shifting-Algorithm-Analysis)
 - [キーを下げたときの音の荒れの調査](https://github.com/log5r/simple-media-player/wiki/Pitch-Shift-Audio-Quality-Investigation)
